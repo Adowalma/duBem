@@ -1,4 +1,5 @@
 ---
+import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 
 const steps = [
@@ -23,8 +24,8 @@ const steps = [
         FAZEM <span class="highlight">A DIFERENÇA.</span>
       </h1>
 
-      <span class="hero-decoration decoration-one">✳</span>
-      <span class="hero-decoration decoration-two">+</span>
+      <span class="hero-decoration decoration-one"><Icon name="asterisk" /></span>
+      <span class="hero-decoration decoration-two"><Icon name="plus" /></span>
     </div>
 
     <div class="hero-visual">
@@ -45,7 +46,7 @@ const steps = [
 
     <div class="hero-actions">
       <Button href="#casos">
-        Explorar casos <span>↗</span>
+        Explorar casos <span><Icon name="arrow-up-right" /></span>
       </Button>
       <Button href="#como-funciona" variant="secondary">
         Como funciona
@@ -71,7 +72,7 @@ const steps = [
 
 <div class="ribbon" aria-hidden="true">
   <div class="ribbon-track">
-    {Array.from({ length: 4 }, () => <span>PESSOAS ✳ IDEIAS ✳ POSSIBILIDADES ✳</span>)}
+    {Array.from({ length: 4 }, () => <span>PESSOAS <Icon name="asterisk" /> IDEIAS <Icon name="asterisk" /> POSSIBILIDADES <Icon name="asterisk" /></span>)}
   </div>
 </div>
 
@@ -91,10 +92,35 @@ const steps = [
     font-size: clamp(22px, 3vw, 38px);
     font-weight: 700;
     white-space: nowrap;
-    translate: calc(var(--scroll, 0) * -0.35px) 0;
   }
 
-  .hero-decoration { rotate: calc(var(--scroll, 0) * 0.3deg); }
+  /* Ligado ao scroll apenas por CSS, para não pesar em mobile */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ribbon-track {
+        animation: ribbon-slide linear both;
+      }
+
+      /* Regra à parte: o minificador juntaria a timeline ao atalho e invalidava-o */
+      .ribbon > .ribbon-track {
+        animation-timeline: scroll(root);
+        animation-range: 0 2000px;
+      }
+
+      .hero-decoration {
+        animation: decoration-spin linear both;
+      }
+
+      /* Regra à parte: o minificador juntaria a timeline ao atalho e invalidava-o */
+      .hero-title > .hero-decoration {
+        animation-timeline: scroll(root);
+        animation-range: 0 1200px;
+      }
+    }
+  }
+
+  @keyframes ribbon-slide { to { translate: -700px 0; } }
+  @keyframes decoration-spin { to { rotate: 360deg; } }
 
   .hero {
     width: min(1440px, calc(100% - 112px));
@@ -325,9 +351,11 @@ const steps = [
     }
 
     .decoration-two {
-      right: -4px;
-      bottom: 280px;
-      font-size: 55px;
+      top: calc(100% + 45px);
+      right: auto;
+      bottom: auto;
+      left: 0;
+      font-size: 40px;
     }
 
     .hero-bottom {

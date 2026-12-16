@@ -1,3 +1,6 @@
+---
+import Icon from '../ui/Icon.astro';
+---
 
 <section class="about" id="sobre">
   <div class="section-top">
@@ -12,7 +15,7 @@
         <span>oportunidades.</span>
       </h2>
 
-      <div class="heading-decoration">✳</div>
+      <div class="heading-decoration"><Icon name="asterisk" /></div>
     </div>
 
     <div class="about-description" data-reveal>
@@ -37,7 +40,7 @@
               onde podemos acrescentar valor.
             </p>
           </div>
-          <span class="principle-symbol">↗</span>
+          <span class="principle-symbol"><Icon name="arrow-up-right" /></span>
         </article>
 
         <article class="principle">
@@ -49,7 +52,7 @@
               desafios identificados.
             </p>
           </div>
-          <span class="principle-symbol">↗</span>
+          <span class="principle-symbol"><Icon name="arrow-up-right" /></span>
         </article>
       </div>
     </div>
@@ -115,7 +118,6 @@
   }
 
   .heading-decoration {
-    rotate: calc(var(--scroll, 0) * 0.2deg);
     position: absolute;
     right: 5%;
     bottom: -65px;
@@ -123,6 +125,21 @@
     font-size: 65px;
     transform: rotate(-15deg);
   }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .heading-decoration {
+        animation: decoration-spin linear both;
+      }
+
+      /* Regra à parte: o minificador juntaria a timeline ao atalho e invalidava-o */
+      .about-heading > .heading-decoration {
+        animation-timeline: view();
+      }
+    }
+  }
+
+  @keyframes decoration-spin { to { rotate: 180deg; } }
 
   .about-description {
     padding-top: 12px;

@@ -1,5 +1,5 @@
-
 ---
+import Icon from '../ui/Icon.astro';
 const steps = [
   {
     number: '01',
@@ -75,13 +75,13 @@ const steps = [
           <p>{step.description}</p>
         </div>
 
-        <span class="step-arrow">↗</span>
+        <span class="step-arrow"><Icon name="arrow-up-right" /></span>
       </article>
     ))}
   </div>
 
   <div class="process-note">
-    <span class="note-symbol">✳</span>
+    <span class="note-symbol"><Icon name="asterisk" /></span>
     <p>
       Cada proposta é desenvolvida de forma independente.
       A sua concretização depende sempre da validação e do acordo

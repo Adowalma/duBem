@@ -47,15 +47,6 @@ const {
         }
       });
       document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
-
-      // Posição de leitura, usada pelo CSS na faixa e nos símbolos
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const update = () => {
-        const scroll = reduced.matches ? 0 : window.scrollY;
-        document.documentElement.style.setProperty('--scroll', String(scroll));
-      };
-      window.addEventListener('scroll', update, { passive: true });
-      update();
     </script>
   </body>
 </html>

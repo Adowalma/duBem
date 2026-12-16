@@ -1,3 +1,6 @@
+---
+import Icon from '../ui/Icon.astro';
+---
 
 <footer class="footer">
   <div class="footer-main">
@@ -25,9 +28,9 @@
       <div class="footer-column">
         <span class="footer-label">CONTACTO</span>
 
-        <a href="mailto:ola@dobem.ao">E-mail <span>↗</span></a>
-        <a href="#">Instagram <span>↗</span></a>
-        <a href="#">LinkedIn <span>↗</span></a>
+        <a href="mailto:ola@dobem.ao">E-mail <span><Icon name="arrow-up-right" /></span></a>
+        <a href="#">Instagram <span><Icon name="arrow-up-right" /></span></a>
+        <a href="#">LinkedIn <span><Icon name="arrow-up-right" /></span></a>
       </div>
     </div>
   </div>
@@ -35,7 +38,7 @@
   <div class="footer-bottom">
     <span>© {new Date().getFullYear()} DoBem AO</span>
     <span>UMA INICIATIVA ABERTA, FEITA DE CONTRIBUTOS.</span>
-    <a href="#top">VOLTAR AO TOPO ↑</a>
+    <a href="#top">VOLTAR AO TOPO <Icon name="arrow-up" /></a>
   </div>
 </footer>
 

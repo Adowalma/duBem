@@ -1,4 +1,5 @@
 ---
+import Icon from '../ui/Icon.astro';
 const navigation = [
   { label: 'Sobre', href: '#sobre' },
   { label: 'Como funciona', href: '#como-funciona' },
@@ -17,11 +18,18 @@ const navigation = [
   </nav>
 
   <a href="#contribuir" class="nav-cta">
-    Quero contribuir <span>↗</span>
+    Quero contribuir <span><Icon name="arrow-up-right" /></span>
   </a>
 
-  <button type="button" class="menu-toggle" aria-controls="menu-principal" aria-expanded="false">
-    Menu
+  <button
+    type="button"
+    class="menu-toggle"
+    aria-controls="menu-principal"
+    aria-expanded="false"
+    aria-label="Abrir menu"
+  >
+    <Icon name="menu" />
+    <Icon name="close" />
   </button>
   </div>
 </header>
@@ -33,7 +41,7 @@ const navigation = [
   const setMenu = (open: boolean) => {
     header.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Fechar' : 'Menu';
+    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   };
   toggle.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
   header.querySelectorAll('nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
@@ -139,14 +147,29 @@ const navigation = [
     nav { display: none; }
 
     :global(.js) .menu-toggle {
-      display: block;
-      padding: 10px 12px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
       border: 1px solid #c9c9c1;
-      border-radius: 50px;
+      border-radius: 50%;
       background: none;
       color: inherit;
-      font: 600 11px var(--font-body);
+      font-size: 20px;
       cursor: pointer;
+    }
+
+    .menu-toggle :global(.icon-close),
+    .menu-open .menu-toggle :global(.icon-menu) { display: none; }
+
+    .menu-open .menu-toggle :global(.icon-close) { display: block; }
+
+    /* Sem desfoque em mobile: é pesado de redesenhar durante o scroll */
+    .site-header.is-scrolled,
+    .site-header.menu-open {
+      background: var(--color-background);
+      backdrop-filter: none;
     }
 
     .navbar { flex-wrap: wrap; gap: 8px; }
@@ -158,12 +181,29 @@ const navigation = [
       flex-direction: column;
       align-items: flex-start;
       gap: 8px;
-      width: 100%;
-      padding-bottom: 18px;
+      /* A folga lateral evita que o contorno de foco seja cortado */
+      width: calc(100% + 10px);
+      margin: -4px -5px 0;
+      padding: 4px 5px 18px;
+      overflow: hidden;
     }
 
     .menu-open nav a { font-size: 16px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .menu-open nav { animation: menu-down 300ms ease-out; }
+    }
     .nav-cta { padding: 11px 14px; font-size: 11px; }
+  }
+
+  @keyframes menu-down {
+    from {
+      max-height: 0;
+      padding-block: 0;
+      opacity: 0;
+      translate: 0 -8px;
+    }
+    to { max-height: 180px; }
   }
 
   @media (max-width: 380px) {

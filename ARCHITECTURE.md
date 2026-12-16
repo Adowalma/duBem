@@ -40,6 +40,7 @@ src/
 │   │
 │   └── ui/
 │       ├── Button.astro
+│       ├── Icon.astro
 │       └── SectionHeading.astro
 │
 ├── layouts/
@@ -169,7 +170,13 @@ Não criar componentes apenas porque um bloco HTML possui poucas linhas.
 ### Interactividade
 
 - JavaScript nativo, em `<script>` no próprio componente, sem bibliotecas.
-- O `MainLayout.astro` disponibiliza o atributo `data-reveal` (entrada suave) e a variável CSS `--scroll`.
+- O `MainLayout.astro` disponibiliza o atributo `data-reveal` (entrada suave).
+- Efeitos ligados ao scroll são feitos em CSS (`animation-timeline`), sem JavaScript.
+
+### Ícones
+
+- Todos os ícones são SVG definidos em `components/ui/Icon.astro` e usados com `<Icon name=\"...\" />`.
+- Não usar caracteres como setas ou asteriscos no código: cada dispositivo desenha-os de forma diferente.
 
 ### Dados e conteúdos
 

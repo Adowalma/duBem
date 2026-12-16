@@ -1,5 +1,5 @@
-
 ---
+import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 
 const contributions = [
@@ -45,7 +45,7 @@ const contributions = [
       </p>
 
       <Button href="mailto:ola@dobem.ao">
-        Quero contribuir <span>↗</span>
+        Quero contribuir <span><Icon name="arrow-up-right" /></span>
       </Button>
     </div>
 
@@ -59,7 +59,7 @@ const contributions = [
             <p>{item.description}</p>
           </div>
 
-          <span class="contribution-symbol">↗</span>
+          <span class="contribution-symbol"><Icon name="arrow-up-right" /></span>
         </article>
       ))}
     </div>
@@ -67,7 +67,7 @@ const contributions = [
 
   <div class="contribute-bottom">
     <span>UMA IDEIA PODE SER O PRIMEIRO PASSO.</span>
-    <span class="bottom-symbol">✳</span>
+    <span class="bottom-symbol"><Icon name="asterisk" /></span>
   </div>
 </section>
 
@@ -162,6 +162,11 @@ const contributions = [
   .contribution-symbol {
     color: var(--color-primary);
     font-size: 18px;
+    transition: transform 180ms ease;
+  }
+
+  .contribution-item:hover .contribution-symbol {
+    transform: translate(3px, -3px);
   }
 
   .contribute-bottom {

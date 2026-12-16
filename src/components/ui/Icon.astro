@@ -1,0 +1,39 @@
+---
+// Todos os ícones do site vivem aqui: desenhados em SVG, iguais em qualquer dispositivo.
+const icons = {
+  'arrow-up-right': 'M6 18 18 6M8 6h10v10',
+  'arrow-up': 'M12 20V4M5 11l7-7 7 7',
+  asterisk: 'M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4',
+  plus: 'M12 4v16M4 12h16',
+  menu: 'M3 7h18M3 12h18M3 17h18',
+  close: 'M5 5l14 14M19 5 5 19',
+};
+
+interface Props {
+  name: keyof typeof icons;
+}
+
+const { name } = Astro.props;
+---
+
+<svg
+  class={`icon icon-${name}`}
+  viewBox="0 0 24 24"
+  width="1em"
+  height="1em"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.4"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={icons[name]} />
+</svg>
+
+<style>
+  .icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+  }
+</style>

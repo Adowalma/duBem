@@ -145,7 +145,7 @@ Botões e links devem ter áreas de interacção adequadas e estados visuais per
 O movimento deve ser discreto e ajudar a perceber o que é interactivo.
 
 - Entrada suave e simples nos blocos principais.
-- Ligados ao deslocamento, apenas a faixa verde e a rotação dos símbolos. Sem efeitos que sigam o cursor.
+- Ligados ao deslocamento, apenas a faixa verde e a rotação dos símbolos. Sem efeitos que sigam o cursor. Em navegadores sem suporte para animações ligadas ao scroll, ficam estáticos.
 - Respeitar a preferência de movimento reduzido (`prefers-reduced-motion`).
 - O conteúdo deve continuar legível sem JavaScript.
 
