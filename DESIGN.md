@@ -1,0 +1,160 @@
+# DESIGN.md
+
+# Guia de Design — DoBem AO
+
+## 1. Objectivo
+
+Este documento define as orientações visuais, de experiência e comunicação do DoBem AO.
+
+O objectivo é manter consistência entre as diferentes secções e páginas do website, sem limitar a evolução natural do projecto.
+
+O design deve servir a mensagem e facilitar a compreensão. Não deve acrescentar complexidade sem uma razão concreta.
+
+## 2. Identidade visual
+
+### Cores
+
+A identidade utiliza uma combinação de tons claros, escuros e cores de destaque.
+
+| Token      | Valor     | Utilização                                    |
+| ---------- | --------- | --------------------------------------------- |
+| Primary    | `#315bdb` | Cor principal, elementos de destaque e acções |
+| Accent     | `#D5F36A` | Destaques pontuais e elementos gráficos       |
+| Background | `#f5f5f0` | Fundo principal                               |
+| Dark       | `#191919` | Texto principal e fundos escuros              |
+| Muted      | `#777770` | Texto secundário e informação complementar    |
+
+As cores devem ser utilizadas através das variáveis CSS existentes.
+
+Não introduzir novas cores sem necessidade. Quando for necessário um novo tom, avaliar primeiro se pode ser obtido a partir da paleta actual.
+
+### Tipografia
+
+A identidade utiliza:
+
+- **Space Grotesk:** títulos e elementos de maior destaque.
+- **DM Sans:** texto corrido, navegação, botões e informação complementar.
+
+A tipografia deve criar hierarquia visual clara.
+
+Os títulos podem ser expressivos e ocupar espaço, mas devem manter boa legibilidade e adaptar-se aos diferentes ecrãs.
+
+Evitar utilizar demasiados tamanhos, pesos ou famílias tipográficas sem necessidade.
+
+## 3. Direcção visual
+
+O website deve transmitir uma identidade contemporânea, criativa e acessível.
+
+Características principais:
+
+- Tipografia forte e expressiva.
+- Composições editoriais e alguma assimetria.
+- Fundos claros e contraste com elementos escuros.
+- Utilização pontual de azul e verde-lima.
+- Fotografia e elementos gráficos como apoio à comunicação.
+- Espaçamento generoso entre conteúdos.
+
+A composição não deve parecer excessivamente corporativa, institucional ou semelhante a um marketplace.
+
+### Referências visuais
+
+As referências utilizadas durante a definição da identidade foram:
+
+- Lomo EdTech — https://dribbble.com/shots/27809468-Website-for-a-Edtech-Company-Lomo
+- ROX Healthcare — https://dribbble.com/shots/27531985-Website-for-a-Healthcare-Company-ROX
+- Stay Insurance — https://dribbble.com/shots/27464254-Landing-Page-for-Insurance-Services-Stay
+- Loop Marketplace — https://dribbble.com/shots/27689800-Loop-Marketplace-Local-Brands-Landing-Page
+- FLEXY — https://dribbble.com/shots/27681291-FLEXY-Buy-Now-Pay-Later-Mobile-App
+
+Estas referências servem para inspiração de composição, tipografia, hierarquia e utilização de elementos visuais. Não devem ser reproduzidas directamente.
+
+## 4. Utilização de elementos visuais
+
+### Fotografia
+
+As imagens devem reforçar o contexto do conteúdo apresentado.
+
+Dar preferência a imagens relacionadas com:
+
+- Trabalho e colaboração entre pessoas.
+- Organizações e iniciativas sociais.
+- Planeamento e desenvolvimento de soluções.
+- Tecnologia e processos de criação.
+- Actividades comunitárias.
+
+Evitar imagens meramente decorativas ou que possam transmitir uma realidade diferente da apresentada.
+
+Não utilizar fotografias de crianças ou beneficiários como elementos decorativos. Respeitar sempre a privacidade e o contexto das organizações.
+
+### Elementos gráficos
+
+Elementos decorativos, símbolos e formas geométricas podem ser utilizados para dar personalidade à interface.
+
+No entanto:
+
+- Não devem competir com o conteúdo.
+- Não devem ser adicionados apenas para preencher espaços.
+- Devem manter coerência com a identidade.
+- Devem ser utilizados com moderação.
+
+### Cartões e separadores
+
+Os cartões devem ser utilizados quando ajudam a agrupar ou distinguir informação.
+
+Evitar transformar todos os conteúdos em cartões.
+
+Linhas horizontais e bordas devem ajudar a organizar a página, não separar automaticamente todos os elementos.
+
+Uma secção não precisa de uma linha no início e outra no final. O espaçamento pode ser suficiente para estabelecer separação visual.
+
+## 5. Componentes e consistência
+
+Os componentes visuais existentes devem ser reutilizados sempre que fizer sentido.
+
+Actualmente, destacam-se:
+
+- `Button.astro`: botões com variantes `primary` e `secondary`.
+- `SectionHeading.astro`: estrutura de títulos de secção.
+- Componentes de layout e secções: estrutura principal da página.
+
+Antes de criar um novo componente visual, verificar se já existe um componente com responsabilidade semelhante.
+
+Novas variantes devem ser adicionadas quando representam uma necessidade real, não apenas para resolver uma ocorrência isolada.
+
+## 6. Experiência e responsividade
+
+O website deve funcionar correctamente em computadores, tablets e dispositivos móveis.
+
+A adaptação não deve consistir apenas em reduzir tamanhos.
+
+Deve preservar:
+
+- Hierarquia da informação.
+- Legibilidade.
+- Espaçamento adequado.
+- Navegação intuitiva.
+- Acesso claro às acções principais.
+- Boa apresentação das imagens.
+
+Evitar elementos que provoquem deslocamento horizontal indesejado.
+
+Botões e links devem ter áreas de interacção adequadas e estados visuais perceptíveis.
+
+## 7. Linguagem e comunicação
+
+A comunicação deve manter um tom:
+
+- Directo.
+- Humano.
+- Claro.
+- Positivo.
+- Próximo, sem perder profissionalismo.
+
+Utilizar português de Portugal, respeitando a realidade e o contexto angolano.
+
+Evitar:
+
+- Linguagem excessivamente institucional.
+- Expressões genéricas de marketing.
+- Promessas de impacto que não possam ser demonstradas.
+- Textos longos quando uma

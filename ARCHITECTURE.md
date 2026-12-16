@@ -1,0 +1,230 @@
+# ARCHITECTURE.md — DoBem AO
+
+## 1. Visão geral
+
+O DoBem AO utiliza Astro para construir um website institucional leve, organizado por páginas e componentes reutilizáveis.
+
+A arquitectura segue uma abordagem simples: as páginas organizam o conteúdo, os layouts definem estruturas partilhadas e os componentes concentram elementos visuais ou funcionais com responsabilidades específicas.
+
+O objectivo é manter o código legível, evitar duplicação e permitir a evolução do website sem introduzir complexidade desnecessária.
+
+## 2. Stack tecnológica
+
+| Tecnologia | Responsabilidade                                     |
+| ---------- | ---------------------------------------------------- |
+| Astro      | Framework principal do website                       |
+| HTML       | Estrutura e semântica do conteúdo                    |
+| CSS        | Estilização e responsividade                         |
+| JavaScript | Comportamentos e interactividade, quando necessários |
+| TypeScript | Tipagem, de acordo com a configuração existente      |
+
+Não adicionar novas tecnologias ou bibliotecas sem uma necessidade concreta.
+
+## 3. Estrutura de pastas
+
+A organização actual do código segue esta estrutura:
+
+```text
+src/
+├── components/
+│   ├── layout/
+│   │   ├── Header.astro
+│   │   └── Footer.astro
+│   │
+│   ├── sections/
+│   │   ├── HeroSection.astro
+│   │   ├── AboutSection.astro
+│   │   ├── HowItWorksSection.astro
+│   │   ├── CasesSection.astro
+│   │   └── ContributeSection.astro
+│   │
+│   └── ui/
+│       ├── Button.astro
+│       └── SectionHeading.astro
+│
+├── layouts/
+│   └── MainLayout.astro
+│
+└── pages/
+    └── index.astro
+```
+
+A estrutura poderá evoluir à medida que forem adicionadas páginas e funcionalidades.
+
+Não criar pastas ou subestruturas antecipadamente sem uma necessidade real.
+
+## 4. Responsabilidades
+
+### 4.1. Pages — `src/pages/`
+
+Responsáveis pelas páginas e rotas do website.
+
+O Astro utiliza o sistema de encaminhamento baseado em ficheiros, pelo que a localização e o nome dos ficheiros determinam as respectivas rotas.
+
+Exemplos:
+
+- `index.astro` — página inicial (`/`).
+- `casos/index.astro` — listagem de casos (`/casos`).
+- `casos/[slug].astro` — página individual de um caso (`/casos/:slug`).
+
+As páginas devem concentrar-se na composição do conteúdo e não acumular a implementação de todos os elementos visuais.
+
+### 4.2. Layouts — `src/layouts/`
+
+Responsáveis pelas estruturas partilhadas entre páginas.
+
+O `MainLayout.astro` centraliza os elementos comuns à apresentação do website, como:
+
+- Estrutura HTML principal.
+- Metadados da página.
+- Carregamento de estilos e fontes globais.
+- Cabeçalho e rodapé, quando aplicável.
+- Área de conteúdo da página.
+
+Evitar repetir a mesma estrutura em várias páginas.
+
+### 4.3. Components — `src/components/`
+
+Os componentes estão organizados por responsabilidade.
+
+**`layout/`**
+
+Elementos estruturais utilizados em diferentes páginas.
+
+Exemplos: `Header.astro` e `Footer.astro`.
+
+**`sections/`**
+
+Secções que representam blocos de conteúdo de uma página.
+
+Exemplos: `HeroSection.astro`, `AboutSection.astro` e `CasesSection.astro`.
+
+Cada secção deve manter a sua própria estrutura e estilos específicos, sempre que isso facilite a manutenção.
+
+**`ui/`**
+
+Elementos de interface reutilizáveis e independentes do conteúdo de uma secção específica.
+
+Exemplos: `Button.astro` e `SectionHeading.astro`.
+
+Antes de criar um novo componente, verificar se já existe algum que cumpra a mesma função.
+
+## 5. Composição das páginas
+
+As páginas devem utilizar os layouts e componentes existentes para construir a interface.
+
+Exemplo simplificado da composição da homepage:
+
+```astro
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+import HeroSection from '../components/sections/HeroSection.astro';
+import AboutSection from '../components/sections/AboutSection.astro';
+import HowItWorksSection from '../components/sections/HowItWorksSection.astro';
+import CasesSection from '../components/sections/CasesSection.astro';
+import ContributeSection from '../components/sections/ContributeSection.astro';
+---
+
+<MainLayout>
+  <HeroSection />
+  <AboutSection />
+  <HowItWorksSection />
+  <CasesSection />
+  <ContributeSection />
+</MainLayout>
+```
+
+O exemplo representa a organização pretendida, não substitui a implementação actual sem necessidade.
+
+## 6. Convenções de implementação
+
+### Componentes Astro
+
+- Utilizar ficheiros `.astro` para componentes de apresentação.
+- Manter a lógica de preparação de dados na secção de frontmatter (`---`).
+- Utilizar props quando um componente precisar de receber informação externa.
+- Evitar lógica complexa directamente no template.
+- Manter os componentes focados numa responsabilidade.
+
+### Reutilização
+
+Um elemento deve ser extraído para um componente quando:
+
+- É utilizado em diferentes secções ou páginas.
+- Possui uma responsabilidade própria e identificável.
+- A reutilização facilita a manutenção ou consistência.
+- Existe uma necessidade concreta de configuração através de props.
+
+Não criar componentes apenas porque um bloco HTML possui poucas linhas.
+
+### Estilos
+
+- Manter os estilos próximos dos componentes quando forem específicos desses componentes.
+- Utilizar os estilos globais para regras verdadeiramente partilhadas.
+- Reutilizar as variáveis CSS e tokens já definidos.
+- Evitar duplicar regras ou introduzir valores visuais inconsistentes.
+- Considerar os diferentes tamanhos de ecrã durante a implementação.
+
+### Dados e conteúdos
+
+Para conteúdos estáticos, podem ser utilizados objectos e arrays no frontmatter dos componentes ou páginas.
+
+Exemplo:
+
+```astro
+---
+const items = [
+  {
+    title: 'Exemplo',
+    description: 'Descrição do conteúdo.',
+  },
+];
+---
+
+<div>
+  {items.map((item) => (
+    <article>
+      <h2>{item.title}</h2>
+      <p>{item.description}</p>
+    </article>
+  ))}
+</div>
+```
+
+Quando os dados começarem a ser utilizados em diferentes páginas ou componentes, avaliar a necessidade de os centralizar.
+
+Não introduzir uma camada de gestão de conteúdos sem necessidade.
+
+## 7. Evolução da arquitectura
+
+A arquitectura deve acompanhar as necessidades reais do website.
+
+Ao adicionar uma nova página:
+
+1. Criar o ficheiro correspondente em `src/pages/`.
+2. Reutilizar o layout existente quando adequado.
+3. Aproveitar componentes já disponíveis.
+4. Criar novos componentes apenas quando existir uma responsabilidade clara.
+5. Manter a consistência com as convenções existentes.
+
+Ao adicionar uma nova funcionalidade, avaliar primeiro se pode ser resolvida com os recursos nativos do Astro.
+
+Interactividade mais complexa poderá justificar JavaScript no cliente ou uma biblioteca específica, mas essa decisão deve ser fundamentada.
+
+## 8. Critérios de manutenção
+
+Qualquer alteração à arquitectura deve procurar:
+
+- Preservar a simplicidade da estrutura.
+- Evitar duplicação de responsabilidades.
+- Facilitar a localização e compreensão do código.
+- Manter a coerência entre páginas e componentes.
+- Não introduzir abstracções prematuras.
+- Actualizar este documento quando a organização técnica mudar de forma relevante.
+
+## 9. Princípio arquitectural
+
+A arquitectura existe para facilitar o desenvolvimento e a manutenção do DoBem AO.
+
+**A estrutura deve servir o projecto, e não o projecto servir a estrutura.**
