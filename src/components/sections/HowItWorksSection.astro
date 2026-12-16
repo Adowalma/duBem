@@ -1,7 +1,331 @@
+
 ---
-import SectionHeading from '../ui/SectionHeading.astro';
+const steps = [
+  {
+    number: '01',
+    title: 'Identificar',
+    description:
+      'Encontramos organizações e necessidades que podem beneficiar de novas ideias e soluções.',
+    tag: 'OBSERVAR',
+  },
+  {
+    number: '02',
+    title: 'Investigar',
+    description:
+      'Pesquisamos o contexto, reunimos informação e procuramos compreender melhor o desafio.',
+    tag: 'COMPREENDER',
+  },
+  {
+    number: '03',
+    title: 'Desenvolver',
+    description:
+      'Transformamos o que aprendemos numa proposta prática, acompanhada de um conceito ou protótipo.',
+    tag: 'CRIAR',
+  },
+  {
+    number: '04',
+    title: 'Apresentar',
+    description:
+      'Partilhamos a proposta e aproximamos pessoas com competências e vontade de contribuir.',
+    tag: 'PARTILHAR',
+  },
+  {
+    number: '05',
+    title: 'Colaborar',
+    description:
+      'Com o interesse e acordo da organização, validamos a proposta e podemos avançar para a sua concretização.',
+    tag: 'CONCRETIZAR',
+  },
+];
 ---
 
-<section id="como-funciona" class="placeholder-section">
-  <SectionHeading number="02" title="COMO FUNCIONA" />
+<section class="how-it-works" id="como-funciona">
+  <div class="section-top">
+    <span class="section-label">02 — COMO FUNCIONA</span>
+    <span class="section-note">DO PRIMEIRO OLHAR À COLABORAÇÃO</span>
+  </div>
+
+  <div class="section-intro">
+    <h2>
+      Da necessidade<br />
+      à <span>acção.</span>
+    </h2>
+
+    <p>
+      Cada proposta começa com uma necessidade observada.
+      A partir daí, seguimos um percurso que transforma
+      investigação em ideias e ideias em possibilidades concretas.
+    </p>
+  </div>
+
+  <div class="steps">
+    {steps.map((step, index) => (
+      <article class:list={['step', { 'step-featured': index === 2 }]}>
+        <div class="step-top">
+          <span class="step-number">{step.number}</span>
+          <span class="step-tag">{step.tag}</span>
+        </div>
+
+        <div class="step-content">
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </div>
+
+        <span class="step-arrow">↗</span>
+      </article>
+    ))}
+  </div>
+
+  <div class="process-note">
+    <span class="note-symbol">✳</span>
+    <p>
+      Cada proposta é desenvolvida de forma independente.
+      A sua concretização depende sempre da validação e do acordo
+      da organização envolvida.
+    </p>
+  </div>
 </section>
+
+<style>
+  .how-it-works {
+    width: min(1440px, calc(100% - 112px));
+    margin: 0 auto;
+    padding: 100px 0 85px;
+    border-top: 1px solid #deded7;
+  }
+
+  .section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .section-label,
+  .section-note {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  .section-note {
+    color: var(--color-muted);
+  }
+
+  .section-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin: 65px 0 55px;
+  }
+
+  .section-intro h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(65px, 9vw, 120px);
+    line-height: 0.85;
+    letter-spacing: -0.085em;
+  }
+
+  .section-intro h2 span {
+    color: var(--color-primary);
+  }
+
+  .section-intro > p {
+    max-width: 370px;
+    margin: 0 0 5px;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid #deded7;
+    border-bottom: 1px solid #deded7;
+  }
+
+  .step {
+    position: relative;
+    min-height: 260px;
+    padding: 22px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid #deded7;
+    transition: background 180ms ease;
+  }
+
+  .step:first-child {
+    border-left: 1px solid #deded7;
+  }
+
+  .step:hover {
+    background: #eeeee8;
+  }
+
+  .step-featured {
+    background: var(--color-accent);
+  }
+
+  .step-featured:hover {
+    background: var(--color-accent);
+  }
+
+  .step-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-number {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .step-tag {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--color-muted);
+  }
+
+  .step-content h3 {
+    margin: 0 0 12px;
+    font-family: var(--font-heading);
+    font-size: 25px;
+    letter-spacing: -0.06em;
+  }
+
+  .step-content p {
+    max-width: 230px;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .step-arrow {
+    align-self: flex-end;
+    color: var(--color-primary);
+    font-size: 20px;
+  }
+
+  .process-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    max-width: 600px;
+    margin: 30px 0 0 auto;
+  }
+
+  .note-symbol {
+    color: var(--color-primary);
+    font-size: 22px;
+  }
+
+  .process-note p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1050px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .step {
+      border-bottom: 1px solid #deded7;
+    }
+
+    .step:nth-child(3) {
+      border-right: 1px solid #deded7;
+    }
+
+    .step:nth-child(4) {
+      border-left: 1px solid #deded7;
+    }
+
+    .step:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .how-it-works {
+      width: calc(100% - 40px);
+      padding: 70px 0;
+    }
+
+    .section-note {
+      display: none;
+    }
+
+    .section-intro {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 25px;
+      margin: 50px 0 40px;
+    }
+
+    .section-intro h2 {
+      font-size: clamp(65px, 13vw, 95px);
+    }
+
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .step {
+      min-height: 230px;
+      padding: 18px 13px;
+      border-bottom: 1px solid #deded7 !important;
+    }
+
+    .step:nth-child(odd) {
+      border-left: 1px solid #deded7;
+    }
+
+    .step:nth-child(even) {
+      border-right: 1px solid #deded7;
+    }
+
+    .step:last-child {
+      grid-column: 1 / -1;
+      min-height: 190px;
+      border-bottom: 0 !important;
+    }
+
+    .step-content h3 {
+      font-size: 22px;
+    }
+
+    .step-content p {
+      font-size: 11px;
+    }
+
+    .step-tag {
+      font-size: 7px;
+    }
+
+    .process-note {
+      margin-top: 25px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .step {
+      min-height: 245px;
+    }
+
+    .step-tag {
+      letter-spacing: 0;
+    }
+  }
+</style>
