@@ -1,16 +1,618 @@
+
 ---
+const navigation = [
+  { label: "Sobre", href: "#sobre" },
+  { label: "Como funciona", href: "#como-funciona" },
+  { label: "Casos", href: "#casos" },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="A DuBem AO aproxima necessidades reais de pessoas que podem contribuir com propostas e soluções práticas para o terceiro sector angolano."
+    />
+    <meta name="theme-color" content="#f5f5f0" />
+    <title>DuBem AO — Ideias que transformam realidades</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <a href="/" class="logo" aria-label="DuBem AO - Página inicial">
+        du<span>bem</span><small>AO</small>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        {navigation.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </nav>
+
+      <a href="#contribuir" class="nav-cta">
+        Fazer parte <span>↗</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-topline">
+          <span class="eyebrow">
+            <span class="status-dot"></span>
+            IDEIAS ABERTAS. IMPACTO REAL.
+          </span>
+          <span class="hero-location">ANGOLA · AO</span>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-copy">
+            <h1>
+              Boas ideias<br />
+              transformam<br />
+              <span>realidades<span class="period">.</span></span>
+            </h1>
+
+            <div class="hero-description">
+              <p>
+                Aproximamos necessidades reais de pessoas com vontade e
+                competências para criar soluções práticas para o terceiro
+                sector em Angola.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#casos" class="button button-primary">
+                  Explorar casos <span>↗</span>
+                </a>
+                <a href="#como-funciona" class="button button-secondary">
+                  Como funciona
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-stage" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="visual-note note-top">
+              <span>01 / IDENTIFICAR</span>
+              Necessidades reais
+            </div>
+
+            <div class="visual-core">
+              <span class="core-symbol">✳</span>
+              <span class="core-label">IDEIAS EM MOVIMENTO</span>
+            </div>
+
+            <div class="visual-card card-blue">
+              <span>02</span>
+              <strong>Ideias</strong>
+              <span class="card-symbol">↗</span>
+            </div>
+
+            <div class="visual-card card-lime">
+              <span>03</span>
+              <strong>Acção</strong>
+              <span class="card-symbol">✳</span>
+            </div>
+
+            <div class="visual-note note-bottom">
+              <span>04 / TRANSFORMAR</span>
+              Propostas práticas
+            </div>
+
+            <span class="floating-star star-one">✳</span>
+            <span class="floating-star star-two">✳</span>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <span>UMA INICIATIVA ABERTA E INDEPENDENTE</span>
+          <a href="#sobre">DESCUBRA O QUE NOS MOVE ↓</a>
+        </div>
+      </section>
+
+      <section class="intro" id="sobre">
+        <span class="eyebrow">01 — O NOSSO PROPÓSITO</span>
+        <h2>
+          O talento existe.<br />
+          As necessidades também.<br />
+          <span>Vamos aproximá-los.</span>
+        </h2>
+      </section>
+
+      <div id="como-funciona"></div>
+      <div id="casos"></div>
+      <div id="contribuir"></div>
+    </main>
+  </body>
 </html>
+
+<style>
+  :root {
+    font-family: "DM Sans", sans-serif;
+    color: #191919;
+    background: #f5f5f0;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .navbar {
+    width: min(1440px, 100%);
+    margin: auto;
+    padding: 28px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -2px;
+  }
+
+  .logo span {
+    color: #315bdb;
+  }
+
+  .logo small {
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 0;
+    margin-left: 3px;
+    vertical-align: top;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+  }
+
+  nav a {
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 180ms ease;
+  }
+
+  nav a:hover {
+    color: #315bdb;
+  }
+
+  .nav-cta {
+    padding: 13px 19px;
+    background: #191919;
+    color: white;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .nav-cta span {
+    margin-left: 12px;
+  }
+
+  .hero {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 60px 6% 26px;
+    min-height: 680px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-topline,
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .eyebrow,
+  .hero-location,
+  .hero-bottom {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #315bdb;
+    margin-right: 8px;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 20px;
+    min-height: 515px;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  h1,
+  h2 {
+    font-family: "Space Grotesk", sans-serif;
+    letter-spacing: -0.075em;
+  }
+
+  h1 {
+    font-size: clamp(64px, 8.3vw, 116px);
+    line-height: 0.91;
+    font-weight: 700;
+    margin: 0 0 34px;
+  }
+
+  h1 > span {
+    color: #315bdb;
+  }
+
+  .period {
+    color: #D5F36A;
+  }
+
+  .hero-description {
+    max-width: 390px;
+    margin-left: 5px;
+  }
+
+  .hero-description p {
+    color: #626262;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .button {
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 100px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 180ms ease;
+  }
+
+  .button:hover {
+    transform: translateY(-3px);
+  }
+
+  .button-primary {
+    background: #315bdb;
+    color: white;
+  }
+
+  .button-secondary {
+    border: 1px solid #d4d4ce;
+  }
+
+  /* Visual composition */
+
+  .visual-stage {
+    height: 440px;
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .orbit {
+    position: absolute;
+    border: 1px dashed #cecec5;
+    border-radius: 50%;
+    aspect-ratio: 1;
+  }
+
+  .orbit-one {
+    width: 390px;
+  }
+
+  .orbit-two {
+    width: 285px;
+  }
+
+  .visual-core {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    background: #D5F36A;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transform: rotate(-12deg);
+    box-shadow: 0 20px 50px #19191912;
+    z-index: 1;
+  }
+
+  .core-symbol {
+    font-size: 72px;
+    line-height: 1;
+  }
+
+  .core-label {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .visual-card {
+    position: absolute;
+    width: 145px;
+    height: 155px;
+    border-radius: 17px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 15px 35px #19191910;
+  }
+
+  .visual-card > span:first-child {
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .visual-card strong {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 28px;
+    letter-spacing: -2px;
+  }
+
+  .card-symbol {
+    align-self: flex-end;
+    font-size: 22px;
+  }
+
+  .card-blue {
+    background: #315bdb;
+    color: white;
+    left: 0;
+    top: 45px;
+    transform: rotate(-13deg);
+  }
+
+  .card-lime {
+    background: #D5F36A;
+    right: 0;
+    bottom: 45px;
+    transform: rotate(12deg);
+  }
+
+  .visual-note {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 2;
+  }
+
+  .visual-note span {
+    font-family: "DM Sans", sans-serif;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .note-top {
+    top: 10px;
+    right: 0;
+  }
+
+  .note-bottom {
+    bottom: 0;
+    left: 0;
+  }
+
+  .floating-star {
+    position: absolute;
+    color: #315bdb;
+    font-size: 28px;
+  }
+
+  .star-one {
+    top: 85px;
+    right: 65px;
+  }
+
+  .star-two {
+    bottom: 60px;
+    left: 75px;
+    color: #e5a2d5;
+  }
+
+  .hero-bottom {
+    border-top: 1px solid #deded7;
+    padding-top: 20px;
+    color: #777;
+  }
+
+  .hero-bottom a {
+    color: #191919;
+  }
+
+  .intro {
+    max-width: 1440px;
+    margin: auto;
+    padding: 120px 6%;
+    background: #191919;
+    color: #f5f5f0;
+  }
+
+  .intro h2 {
+    font-size: clamp(40px, 6vw, 78px);
+    line-height: 1.05;
+    margin: 30px 0 0;
+  }
+
+  .intro h2 span {
+    color: #D5F36A;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 850px) {
+    .navbar {
+      padding: 22px 5%;
+    }
+
+    nav {
+      gap: 16px;
+    }
+
+    nav a {
+      font-size: 11px;
+    }
+
+    .hero {
+      padding: 55px 5% 24px;
+    }
+
+    .hero-content {
+      grid-template-columns: 1fr;
+      padding-top: 55px;
+    }
+
+    .hero-copy {
+      text-align: center;
+    }
+
+    .hero-description {
+      margin: auto;
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
+
+    .visual-stage {
+      width: min(100%, 500px);
+      margin: auto;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .navbar {
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid #deded7;
+      padding-top: 15px;
+    }
+
+    nav a {
+      font-size: 11px;
+    }
+
+    .logo {
+      font-size: 27px;
+    }
+
+    .nav-cta {
+      padding: 11px 15px;
+    }
+
+    .hero {
+      padding-top: 40px;
+    }
+
+    .hero-content {
+      padding-top: 45px;
+    }
+
+    h1 {
+      font-size: clamp(54px, 12vw, 72px);
+    }
+
+    .hero-description p {
+      font-size: 14px;
+    }
+
+    .visual-stage {
+      height: 340px;
+      transform: scale(0.85);
+      transform-origin: center;
+      margin-top: -10px;
+      margin-bottom: -15px;
+    }
+
+    .orbit-one {
+      width: 320px;
+    }
+
+    .orbit-two {
+      width: 230px;
+    }
+
+    .visual-card {
+      width: 115px;
+      height: 125px;
+    }
+
+    .visual-core {
+      width: 135px;
+      height: 135px;
+    }
+
+    .hero-bottom {
+      font-size: 8px;
+      gap: 15px;
+    }
+
+    .intro {
+      padding: 85px 6%;
+    }
+  }
+</style>

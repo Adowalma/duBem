@@ -1,0 +1,495 @@
+
+---
+const navigation = [
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'Como funciona', href: '#como-funciona' },
+  { label: 'Casos', href: '#casos' },
+];
+
+const steps = [
+  { number: '01', label: 'Necessidade', color: 'blue' },
+  { number: '02', label: 'Proposta', color: 'lime' },
+  { number: '03', label: 'Contributo', color: 'dark' },
+];
+---
+
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#f5f5f0" />
+    <meta name="description" content="DoBem AO — Ideias e propostas práticas para necessidades reais do terceiro sector angolano." />
+    <title>DoBem AO — Ideias que fazem a diferença</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <a href="/" class="logo" aria-label="DoBem AO - Página inicial">
+        do<span>bem</span><small>AO</small>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+
+      <a href="#contribuir" class="nav-cta">
+        Quero contribuir <span>↗</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-top">
+          <p class="hero-intro">
+            Uma iniciativa aberta que aproxima necessidades reais de
+            pessoas com vontade de contribuir.
+          </p>
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-title">
+            <h1>
+              IDEIAS QUE<br />
+              FAZEM <span class="highlight">A DIFERENÇA.</span>
+            </h1>
+
+            <span class="hero-decoration decoration-one">✳</span>
+            <span class="hero-decoration decoration-two">+</span>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1200&q=85"
+              alt="Jovens reunidos numa actividade colaborativa"
+            />
+            <span class="image-note">PESSOAS. IDEIAS. POSSIBILIDADES.</span>
+            <span class="image-index">01</span>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <p>
+            Transformamos necessidades observáveis do terceiro sector
+            em propostas práticas e oportunidades de colaboração.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#casos" class="button button-primary">
+              Explorar casos <span>↗</span>
+            </a>
+            <a href="#como-funciona" class="button button-secondary">
+              Como funciona
+            </a>
+          </div>
+        </div>
+
+        <div class="process">
+          <span class="process-label">DO PROBLEMA À POSSIBILIDADE</span>
+
+          <div class="process-steps">
+            {steps.map((step) => (
+              <div class={`process-card ${step.color}`}>
+                <span>{step.number}</span>
+                <strong>{step.label}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <span class="hero-index">01 / UMA INICIATIVA ABERTA</span>
+      </section>
+
+      <section id="sobre" class="placeholder-section">
+        <span>01 — SOBRE A DOBEM AO</span>
+      </section>
+      <section id="como-funciona" class="placeholder-section">
+        <span>02 — COMO FUNCIONA</span>
+      </section>
+      <section id="casos" class="placeholder-section">
+        <span>03 — CASOS DE ESTUDO</span>
+      </section>
+      <section id="contribuir" class="placeholder-section">
+        <span>04 — CONTRIBUIR</span>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  :root {
+    --color-primary: #315bdb;
+    --color-accent: #D5F36A;
+    --color-background: #f5f5f0;
+    --color-dark: #191919;
+    --color-muted: #777770;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-dark);
+    font-family: var(--font-body);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .navbar {
+    width: min(1440px, calc(100% - 112px));
+    min-height: 100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .logo {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -2px;
+  }
+
+  .logo span { color: var(--color-primary); }
+
+  .logo small {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0;
+    vertical-align: top;
+    margin-left: 3px;
+  }
+
+  nav { display: flex; gap: 36px; }
+
+  nav a {
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 180ms ease;
+  }
+
+  nav a:hover { color: var(--color-primary); }
+
+  .nav-cta {
+    padding: 13px 19px;
+    background: var(--color-dark);
+    color: white;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .nav-cta span, .button span { margin-left: 10px; }
+
+  .hero {
+    width: min(1440px, calc(100% - 112px));
+    margin: 0 auto;
+    padding: 45px 0 35px;
+    position: relative;
+    border-top: 1px solid #deded7;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hero-intro {
+    max-width: 275px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  .hero-main {
+    position: relative;
+    min-height: 440px;
+    margin-top: 35px;
+  }
+
+  .hero-title {
+    position: relative;
+    z-index: 2;
+    padding-top: 45px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(76px, 10.7vw, 150px);
+    line-height: 0.84;
+    letter-spacing: -0.095em;
+    font-weight: 700;
+  }
+
+  .highlight { color: var(--color-primary); }
+
+  .hero-visual {
+    position: absolute;
+    z-index: 1;
+    width: 34%;
+    height: 330px;
+    right: 2%;
+    top: 10px;
+    transform: rotate(3deg);
+    background: var(--color-accent);
+    padding: 10px;
+  }
+
+  .hero-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .image-note {
+    position: absolute;
+    left: 10px;
+    bottom: -27px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .image-index {
+    position: absolute;
+    top: -17px;
+    right: -15px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .hero-decoration {
+    position: absolute;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    pointer-events: none;
+  }
+
+  .decoration-one {
+    top: -55px;
+    right: 35%;
+    font-size: 75px;
+    color: var(--color-accent);
+    transform: rotate(-15deg);
+  }
+
+  .decoration-two {
+    right: 0;
+    bottom: 5px;
+    font-size: 75px;
+    color: var(--color-primary);
+    transform: rotate(15deg);
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-top: 25px;
+  }
+
+  .hero-bottom p {
+    max-width: 390px;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .button {
+    padding: 16px 22px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 180ms ease;
+  }
+
+  .button:hover { transform: translateY(-3px); }
+
+  .button-primary {
+    background: var(--color-dark);
+    color: white;
+  }
+
+  .button-secondary { border: 1px solid #c9c9c1; }
+
+  .process {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-top: 75px;
+    padding-top: 25px;
+    border-top: 1px solid #deded7;
+  }
+
+  .process-label, .hero-index {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  .process-steps { display: flex; gap: 10px; }
+
+  .process-card {
+    width: 145px;
+    min-height: 75px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 12px;
+  }
+
+  .process-card span { font-size: 10px; }
+
+  .process-card strong {
+    font-family: var(--font-heading);
+    font-size: 15px;
+  }
+
+  .process-card.blue { background: var(--color-primary); color: white; }
+  .process-card.lime { background: var(--color-accent); }
+  .process-card.dark { background: var(--color-dark); color: white; }
+
+  .hero-index {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    color: var(--color-muted);
+  }
+
+  .placeholder-section {
+    min-height: 240px;
+    padding: 65px max(56px, calc((100% - 1440px) / 2));
+    border-top: 1px solid #deded7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-main { min-height: 390px; }
+    .hero-visual {
+      width: 38%;
+      height: 270px;
+      right: 1%;
+      top: 45px;
+    }
+    h1 { font-size: clamp(70px, 10.5vw, 105px); }
+  }
+
+  @media (max-width: 760px) {
+    .navbar, .hero { width: calc(100% - 40px); }
+    .navbar { min-height: 80px; }
+    nav { display: none; }
+
+    .nav-cta { padding: 11px 14px; font-size: 11px; }
+
+    .hero { padding-top: 35px; }
+
+    .hero-top { justify-content: flex-start; }
+
+    .hero-intro { max-width: 320px; }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      min-height: unset;
+      margin-top: 50px;
+    }
+
+    .hero-title { padding-top: 0; }
+
+    h1 {
+      font-size: clamp(58px, 11.8vw, 88px);
+      letter-spacing: -0.09em;
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 82%;
+      height: 260px;
+      top: auto;
+      right: auto;
+      align-self: flex-end;
+      margin: 35px 12px 30px 0;
+    }
+
+    .decoration-one {
+      top: -38px;
+      right: 12%;
+      font-size: 55px;
+    }
+
+    .decoration-two {
+      right: -4px;
+      bottom: 280px;
+      font-size: 55px;
+    }
+
+    .hero-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-top: 10px;
+    }
+
+    .hero-bottom p { font-size: 14px; }
+
+    .process {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-top: 50px;
+    }
+
+    .process-steps { width: 100%; }
+
+    .process-card {
+      flex: 1;
+      min-width: 0;
+      min-height: 70px;
+    }
+
+    .process-card strong { font-size: 12px; }
+
+    .hero-index { display: none; }
+
+    .placeholder-section { padding: 45px 20px; }
+  }
+
+  @media (max-width: 380px) {
+    .logo { font-size: 25px; }
+    .nav-cta { font-size: 10px; }
+    h1 { font-size: 55px; }
+    .button { padding: 14px 16px; }
+    .hero-visual { height: 220px; }
+  }
+</style>
