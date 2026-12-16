@@ -104,8 +104,6 @@ const cases = [
   }
 
   <div class="cases-footer">
-    <span>03 / PROJECTOS E PROPOSTAS</span>
-
     {cases.length > 0 ? (
       <a href="/casos" class="all-cases">
         Ver todos os casos <span>↗</span>
@@ -350,19 +348,14 @@ const cases = [
 
   .cases-footer {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-top: 35px;
-    padding-top: 20px;
-    border-top: 1px solid #deded7;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
+    justify-content: flex-end;
+    margin-top: 30px;
   }
 
   .all-cases {
     color: var(--color-dark);
+    font-size: 11px;
+    font-weight: 700;
     text-decoration: none;
   }
 
@@ -373,6 +366,9 @@ const cases = [
 
   .footer-note {
     color: var(--color-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
   }
 
   @media (max-width: 900px) {
@@ -449,7 +445,7 @@ const cases = [
     }
 
     .cases-footer {
-      font-size: 8px;
+      margin-top: 25px;
     }
   }
 </style>
