@@ -69,7 +69,33 @@ const steps = [
   <span class="hero-index">01 / UMA INICIATIVA ABERTA</span> -->
 </section>
 
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    {Array.from({ length: 4 }, () => <span>PESSOAS ✳ IDEIAS ✳ POSSIBILIDADES ✳</span>)}
+  </div>
+</div>
+
 <style>
+  .ribbon {
+    overflow: hidden;
+    margin-top: 25px;
+    padding: 18px 0;
+    background: var(--color-accent);
+  }
+
+  .ribbon-track {
+    display: flex;
+    gap: 30px;
+    width: max-content;
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 700;
+    white-space: nowrap;
+    translate: calc(var(--scroll, 0) * -0.35px) 0;
+  }
+
+  .hero-decoration { rotate: calc(var(--scroll, 0) * 0.3deg); }
+
   .hero {
     width: min(1440px, calc(100% - 112px));
     margin: 0 auto;

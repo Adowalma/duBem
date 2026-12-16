@@ -6,7 +6,7 @@
   </div>
 
   <div class="about-content">
-    <div class="about-heading">
+    <div class="about-heading" data-reveal>
       <h2>
         Há necessidades que podem transformar-se em
         <span>oportunidades.</span>
@@ -15,7 +15,7 @@
       <div class="heading-decoration">✳</div>
     </div>
 
-    <div class="about-description">
+    <div class="about-description" data-reveal>
       <p class="description-lead">
         O primeiro passo é olhar para elas de outra forma.
       </p>
@@ -115,6 +115,7 @@
   }
 
   .heading-decoration {
+    rotate: calc(var(--scroll, 0) * 0.2deg);
     position: absolute;
     right: 5%;
     bottom: -65px;

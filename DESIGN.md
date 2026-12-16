@@ -140,6 +140,15 @@ Evitar elementos que provoquem deslocamento horizontal indesejado.
 
 Botões e links devem ter áreas de interacção adequadas e estados visuais perceptíveis.
 
+### Movimento e interacção
+
+O movimento deve ser discreto e ajudar a perceber o que é interactivo.
+
+- Entrada suave e simples nos blocos principais.
+- Ligados ao deslocamento, apenas a faixa verde e a rotação dos símbolos. Sem efeitos que sigam o cursor.
+- Respeitar a preferência de movimento reduzido (`prefers-reduced-motion`).
+- O conteúdo deve continuar legível sem JavaScript.
+
 ## 7. Linguagem e comunicação
 
 A comunicação deve manter um tom:

@@ -45,7 +45,7 @@ const steps = [
     <span class="section-note">DO PRIMEIRO OLHAR À COLABORAÇÃO</span>
   </div>
 
-  <div class="section-intro">
+  <div class="section-intro" data-reveal>
     <h2>
       Da necessidade<br />
       à <span>acção.</span>
@@ -67,7 +67,11 @@ const steps = [
         </div>
 
         <div class="step-content">
-          <h3>{step.title}</h3>
+          <h3>
+            <button type="button" class="step-select" aria-pressed={index === 2 ? 'true' : 'false'}>
+              {step.title}
+            </button>
+          </h3>
           <p>{step.description}</p>
         </div>
 
@@ -86,7 +90,43 @@ const steps = [
   </div>
 </section>
 
+<script>
+  const steps = document.querySelectorAll<HTMLElement>('.step');
+
+  steps.forEach((active) => {
+    active.querySelector('.step-select')!.addEventListener('click', () => {
+      steps.forEach((step) => {
+        step.classList.toggle('step-featured', step === active);
+        step.querySelector('.step-select')!.setAttribute('aria-pressed', String(step === active));
+      });
+    });
+  });
+</script>
+
 <style>
+  .step-select {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+  }
+
+  /* Torna todo o cartão clicável */
+  .step-select::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .step-arrow { transition: rotate 300ms ease; }
+  .step:hover .step-arrow { rotate: 15deg; }
+  .step.step-featured .step-arrow { rotate: 45deg; }
+  .step.step-featured p,
+  .step.step-featured .step-tag { color: var(--color-dark); }
+
   .how-it-works {
     width: min(1440px, calc(100% - 112px));
     margin: 0 auto;

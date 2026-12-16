@@ -166,6 +166,11 @@ Não criar componentes apenas porque um bloco HTML possui poucas linhas.
 - Evitar duplicar regras ou introduzir valores visuais inconsistentes.
 - Considerar os diferentes tamanhos de ecrã durante a implementação.
 
+### Interactividade
+
+- JavaScript nativo, em `<script>` no próprio componente, sem bibliotecas.
+- O `MainLayout.astro` disponibiliza o atributo `data-reveal` (entrada suave) e a variável CSS `--scroll`.
+
 ### Dados e conteúdos
 
 Para conteúdos estáticos, podem ser utilizados objectos e arrays no frontmatter dos componentes ou páginas.
