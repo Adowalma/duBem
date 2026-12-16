@@ -1,7 +1,223 @@
+
 ---
-import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+
+const contributions = [
+  {
+    number: '01',
+    title: 'Identificar',
+    description:
+      'Partilha necessidades ou desafios que observaste em organizações do terceiro sector.',
+  },
+  {
+    number: '02',
+    title: 'Desenvolver',
+    description:
+      'Contribui com ideias, conhecimentos e competências para criar propostas.',
+  },
+  {
+    number: '03',
+    title: 'Colaborar',
+    description:
+      'Ajuda a transformar propostas em soluções, em articulação com a organização envolvida.',
+  },
+];
 ---
 
-<section id="contribuir" class="placeholder-section">
-  <SectionHeading number="04" title="CONTRIBUIR" />
+<section class="contribute" id="contribuir">
+  <div class="contribute-top">
+    <span class="section-label">04 — PARTICIPA</span>
+    <span class="section-note">HÁ VÁRIAS FORMAS DE CONTRIBUIR</span>
+  </div>
+
+  <div class="contribute-main">
+    <div class="contribute-heading">
+      <h2>
+        O que sabes<br />
+        fazer pode<br />
+        <span>fazer a diferença.</span>
+      </h2>
+
+      <p>
+        Podes contribuir com ideias, conhecimentos ou tempo.
+        O importante é encontrar formas de aplicar as tuas
+        competências em desafios que merecem atenção.
+      </p>
+
+      <Button href="mailto:ola@dobem.ao">
+        Quero contribuir <span>↗</span>
+      </Button>
+    </div>
+
+    <div class="contributions">
+      {contributions.map((item) => (
+        <article class="contribution-item">
+          <span class="contribution-number">{item.number}</span>
+
+          <div class="contribution-content">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+
+          <span class="contribution-symbol">↗</span>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <div class="contribute-bottom">
+    <span>UMA IDEIA PODE SER O PRIMEIRO PASSO.</span>
+    <span class="bottom-symbol">✳</span>
+  </div>
 </section>
+
+<style>
+  .contribute {
+    width: min(1440px, calc(100% - 112px));
+    margin: 0 auto;
+    padding: 100px 0 45px;
+  }
+
+  .contribute-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .section-label,
+  .section-note {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  .section-note {
+    color: var(--color-muted);
+  }
+
+  .contribute-main {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 90px;
+    align-items: center;
+    padding: 75px 0;
+  }
+
+  .contribute-heading h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(65px, 8vw, 108px);
+    line-height: 0.9;
+    letter-spacing: -0.085em;
+  }
+
+  .contribute-heading h2 span {
+    color: var(--color-primary);
+  }
+
+  .contribute-heading > p {
+    max-width: 420px;
+    margin: 30px 0;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .contributions {
+    border-top: 1px solid #deded7;
+  }
+
+  .contribution-item {
+    display: grid;
+    grid-template-columns: 40px 1fr 25px;
+    align-items: start;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid #deded7;
+  }
+
+  .contribution-number {
+    padding-top: 5px;
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .contribution-content h3 {
+    margin: 0 0 9px;
+    font-family: var(--font-heading);
+    font-size: 25px;
+    letter-spacing: -0.05em;
+  }
+
+  .contribution-content p {
+    max-width: 330px;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .contribution-symbol {
+    color: var(--color-primary);
+    font-size: 18px;
+  }
+
+  .contribute-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid #deded7;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+  }
+
+  .bottom-symbol {
+    color: var(--color-primary);
+    font-size: 25px;
+  }
+
+  @media (max-width: 900px) {
+    .contribute-main {
+      grid-template-columns: 1fr;
+      gap: 55px;
+    }
+
+    .contribute-heading h2 {
+      font-size: clamp(65px, 10vw, 95px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .contribute {
+      width: calc(100% - 40px);
+      padding-top: 70px;
+    }
+
+    .section-note {
+      display: none;
+    }
+
+    .contribute-main {
+      padding: 50px 0;
+      gap: 45px;
+    }
+
+    .contribute-heading h2 {
+      font-size: clamp(55px, 12vw, 80px);
+    }
+
+    .contribution-item {
+      grid-template-columns: 30px 1fr 20px;
+      gap: 12px;
+      padding: 23px 0;
+    }
+
+    .contribution-content h3 {
+      font-size: 22px;
+    }
+  }
+</style>
