@@ -1,0 +1,78 @@
+---
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'DoBem AO — Ideias que fazem a diferença',
+  description = 'DoBem AO — Ideias e propostas práticas para necessidades reais do terceiro sector angolano.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#f5f5f0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <Header />
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --color-primary: #315bdb;
+    --color-accent: #D5F36A;
+    --color-background: #f5f5f0;
+    --color-dark: #191919;
+    --color-muted: #777770;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-dark);
+    font-family: var(--font-body);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Partilhado pelas secções ainda por preencher */
+  .placeholder-section {
+    min-height: 240px;
+    padding: 65px max(56px, calc((100% - 1440px) / 2));
+    border-top: 1px solid #deded7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 760px) {
+    .placeholder-section { padding: 45px 20px; }
+  }
+</style>
