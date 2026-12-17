@@ -56,11 +56,13 @@ const mosaic = await Promise.all(
 
 <style>
   .hero-visual {
-    position: absolute;
+    grid-area: 1 / 1;
+    justify-self: end;
+    align-self: start;
+    position: relative;
     z-index: 1;
     width: 43%;
-    right: 0;
-    top: -45px;
+    margin-top: -45px;
   }
 
   svg {
@@ -105,9 +107,6 @@ const mosaic = await Promise.all(
 
   @media (max-width: 760px) {
     .hero-visual {
-      position: relative;
-      top: auto;
-      right: auto;
       align-self: flex-end;
       width: 100%;
       margin: 25px 0 45px;
