@@ -1,0 +1,115 @@
+---
+import { getImage } from 'astro:assets';
+import conversa from '../../assets/hero/conversa.jpg';
+import dupla from '../../assets/hero/dupla.jpg';
+import foco from '../../assets/hero/foco.jpg';
+import musica from '../../assets/hero/musica.jpg';
+import reuniao from '../../assets/hero/reuniao.jpg';
+
+// Mosaico: col e row em passos da grelha; fx e fy indicam o ponto da foto a centrar
+const cells = [
+  { col: 1, row: 0, photo: conversa, fx: 0.42, fy: 0.45, zoom: 1.15 },
+  { col: 2, row: 0, photo: foco, fx: 0.28, fy: 0.44, zoom: 1.15 },
+  { col: 0.5, row: 1, color: 'var(--color-accent)' },
+  { col: 1.5, row: 1, photo: dupla, fx: 0.52, fy: 0.45, zoom: 1.2 },
+  { col: 2.5, row: 1, color: 'var(--color-primary)' },
+  { col: 1, row: 2, photo: musica, fx: 0.34, fy: 0.5, zoom: 1 },
+  { col: 2, row: 2, photo: reuniao, fx: 0.25, fy: 0.52, zoom: 1.9 },
+];
+const hexagon = 'M-13-92.5Q0-100 13-92.5L73.6-57.5Q86.6-50 86.6-35V35Q86.6 50 73.6 57.5L13 92.5Q0 100-13 92.5L-73.6 57.5Q-86.6 50-86.6 35V-35Q-86.6-50-73.6-57.5Z';
+const mosaic = await Promise.all(
+  cells.map(async ({ col, row, color, photo, fx = 0, fy = 0, zoom = 1 }) => {
+    const height = 200 * zoom;
+    const width = height * 1.5;
+    return {
+      x: (col - 0.5) * 183 + 87,
+      y: row * 158.5 + 100,
+      color,
+      src: photo && (await getImage({ src: photo, width: 720 })).src,
+      image: { x: -fx * width, y: -fy * height, width, height },
+    };
+  }),
+);
+---
+
+<div class="hero-visual">
+  <svg viewBox="0 0 540 517" role="img" aria-label="Pessoas a trabalhar e a colaborar">
+    <clipPath id="hexagono"><path d={hexagon} /></clipPath>
+    {mosaic.map((cell) => (
+      <g transform={`translate(${cell.x} ${cell.y})`}>
+        {cell.src ? (
+          <image href={cell.src} {...cell.image} clip-path="url(#hexagono)" />
+        ) : (
+          <path d={hexagon} fill={cell.color} />
+        )}
+      </g>
+    ))}
+    <path
+      class="asterisk"
+      d="M453 226v65M420.500 258.500h65M430 235.500l46 46M476 235.500l-46 46"
+      stroke="var(--color-accent)"
+      stroke-width="9"
+    />
+  </svg>
+  <a class="image-note" href="https://www.flickr.com/photos/136629440@N06">FOTO: WOCINTECH CHAT · CC BY 2.0</a>
+</div>
+
+<style>
+  .hero-visual {
+    position: absolute;
+    z-index: 1;
+    width: 43%;
+    right: 0;
+    top: -45px;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .asterisk {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* O asterisco roda com o scroll, só com CSS */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .asterisk {
+        animation: asterisk-spin linear both;
+      }
+
+      /* Regra à parte: o minificador juntaria a timeline ao atalho e invalidava-o */
+      svg > .asterisk {
+        animation-timeline: scroll(root);
+        animation-range: 0 1200px;
+      }
+    }
+  }
+
+  @keyframes asterisk-spin { to { rotate: 360deg; } }
+
+  .image-note {
+    position: absolute;
+    right: 0;
+    bottom: -20px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .image-note:hover { text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .hero-visual {
+      position: relative;
+      top: auto;
+      right: auto;
+      align-self: flex-end;
+      width: 100%;
+      margin: 25px 0 45px;
+    }
+  }
+</style>

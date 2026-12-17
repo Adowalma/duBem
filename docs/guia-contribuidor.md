@@ -3,7 +3,7 @@
 **dobem.ao · #DoBemAO**
 
 ## O que é
-Uma iniciativa aberta para transformar necessidades reais de organizações angolanas sem fins lucrativos em casos de estudo e propostas digitais. Ganhas experiência e portfólio; a organização ganha a oportunidade de adoptar uma solução. Se os dois interesses chocarem, a organização pesa mais.
+Uma iniciativa aberta para transformar necessidades observáveis de organizações angolanas sem fins lucrativos em casos de estudo e propostas digitais. Ganhas experiência e portfólio; a organização ganha a oportunidade de adoptar uma solução. Se os dois interesses chocarem, a organização pesa mais.
 
 Não há inscrição, admissão nem aprovação. Contribuis com o que sabes: UX/UI, websites, sistemas, dados, dashboards, automação, comunicação, fotografia, vídeo, design.
 
@@ -26,6 +26,8 @@ Não precisas de contactar a organização. Se tiveres contacto directo, podes t
 - [ ] Crédito a quem fez a proposta que usaste como base.
 
 Sem a checklist podes publicar à mesma, mas o caso não aparece em dobem.ao.
+
+Se a organização pedir a retirada, o caso sai de dobem.ao e avisamos-te do pedido.
 
 ## Crédito
 O caso é teu: autoria, créditos e portfólio. A DoBem AO pode repostar e listar. Várias propostas para o mesmo caso são bem-vindas, e podes partir do trabalho de outros desde que dês crédito.

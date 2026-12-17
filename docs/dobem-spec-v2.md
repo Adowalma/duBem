@@ -2,7 +2,7 @@
 
 > **Status:** v2 · 20/11/2026 · substitui o "Tecnologia para o Bem — Overview & Spec" (v1)
 > **Identidade:** DoBem AO · domínio **dobem.ao** (a registar) · hashtag **#DoBemAO**
-> **Natureza:** iniciativa aberta e descentralizada que transforma necessidades reais do terceiro sector angolano em casos de estudo e propostas práticas.
+> **Natureza:** iniciativa aberta e descentralizada que transforma necessidades observáveis do terceiro sector angolano em casos de estudo e propostas práticas.
 > **Público deste documento:** o núcleo da iniciativa e agentes de IA. Os contribuidores lêem só o *Guia do Contribuidor*.
 
 ---
@@ -220,6 +220,8 @@ Descoberta → Contexto → Diagnóstico → Proposta/Protótipo → Caso public
 - [ ] **Crédito** a propostas anteriores usadas como base.
 
 Quem não cumprir a checklist pode publicar no seu perfil à mesma, mas o caso não aparece em dobem.ao. É o único controlo de qualidade, e não há aprovação.
+
+**Pedido da organização:** a organização pode pedir alterações ou a retirada de um caso de dobem.ao. O caso é retirado sem exigir justificação, e o pedido é transmitido ao autor, que responde pelo que publicou no seu perfil.
 
 ### Formato sugerido de post
 1. A organização e o que faz (facto, com fonte).
@@ -462,3 +464,4 @@ Os pontos em aberto e os candidatos ao primeiro caso estão em [Decisões e conf
 - **Removido:** pipeline específico do piloto do Portal (§18 e §30 da v1).
 - **Novo:** Guia do Contribuidor de uma página; este spec fica para o núcleo e para os agentes.
 - **17/12/2026:** a lista de pontos em aberto (§24) passa para o registo de decisões.
+- **17/12/2026:** a organização pode pedir alterações ou a retirada de um caso de dobem.ao (§10); "necessidades reais" passa a "necessidades observáveis".

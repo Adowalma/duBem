@@ -5,21 +5,21 @@ import Button from '../ui/Button.astro';
 const contributions = [
   {
     number: '01',
-    title: 'Identificar',
+    title: 'Traz o que sabes',
     description:
-      'Partilha necessidades ou desafios que observaste em organizações do terceiro sector.',
+      'Design, websites, dados, automação, comunicação, fotografia ou vídeo: tudo pode servir.',
   },
   {
     number: '02',
-    title: 'Desenvolver',
+    title: 'Começa quando quiseres',
     description:
-      'Contribui com ideias, conhecimentos e competências para criar propostas.',
+      'A participação é livre. Escolhes o caso, o ritmo e a forma de contribuir.',
   },
   {
     number: '03',
-    title: 'Colaborar',
+    title: 'Assina o teu trabalho',
     description:
-      'Ajuda a transformar propostas em soluções, em articulação com a organização envolvida.',
+      'A autoria é tua. Publicas no teu perfil e usas o caso no teu portfólio.',
   },
 ];
 ---
@@ -33,15 +33,14 @@ const contributions = [
   <div class="contribute-main">
     <div class="contribute-heading" data-reveal>
       <h2>
-        O que sabes<br />
-        fazer pode<br />
-        <span>fazer a diferença.</span>
+        Faz a <br />
+        <span>tua parte.</span>
       </h2>
 
       <p>
-        Podes contribuir com ideias, conhecimentos ou tempo.
-        O importante é encontrar formas de aplicar as tuas
-        competências em desafios que merecem atenção.
+        Escreve-nos a dizer o que sabes fazer ou que organização
+        tens em mente. Também podes partir de uma proposta que já
+        exista, dando crédito a quem a fez.
       </p>
 
       <Button href="mailto:ola@dobem.ao">
@@ -65,9 +64,14 @@ const contributions = [
     </div>
   </div>
 
-  <div class="contribute-bottom">
-    <span>UMA IDEIA PODE SER O PRIMEIRO PASSO.</span>
-    <span class="bottom-symbol"><Icon name="asterisk" /></span>
+  <div class="organizations" id="organizacoes">
+    <h3>És de uma organização?</h3>
+    <p>
+      Se encontrares aqui uma proposta para a tua organização, podes usá-la
+      como ponto de partida, pedir alterações ou pedir que a retiremos do
+      dobem.ao.
+    </p>
+    <Button href="mailto:ola@dobem.ao" variant="secondary">Falar connosco</Button>
   </div>
 </section>
 
@@ -169,20 +173,28 @@ const contributions = [
     transform: translate(3px, -3px);
   }
 
-  .contribute-bottom {
-    display: flex;
-    justify-content: space-between;
+  .organizations {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr auto;
     align-items: center;
-    padding-top: 20px;
+    gap: 40px;
+    padding-top: 35px;
     border-top: 1px solid #deded7;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.3px;
   }
 
-  .bottom-symbol {
-    color: var(--color-primary);
+  .organizations h3 {
+    margin: 0;
+    font-family: var(--font-heading);
     font-size: 25px;
+    letter-spacing: -0.05em;
+  }
+
+  .organizations p {
+    max-width: 470px;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.7;
   }
 
   @media (max-width: 900px) {
@@ -204,6 +216,12 @@ const contributions = [
 
     .section-note {
       display: none;
+    }
+
+    .organizations {
+      grid-template-columns: 1fr;
+      justify-items: start;
+      gap: 18px;
     }
 
     .contribute-main {

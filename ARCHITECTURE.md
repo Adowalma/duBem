@@ -26,6 +26,9 @@ A organização actual do código segue esta estrutura:
 
 ```text
 src/
+├── assets/
+│   └── hero/
+│
 ├── components/
 │   ├── layout/
 │   │   ├── Header.astro
@@ -33,6 +36,7 @@ src/
 │   │
 │   ├── sections/
 │   │   ├── HeroSection.astro
+│   │   ├── HeroVisual.astro
 │   │   ├── AboutSection.astro
 │   │   ├── HowItWorksSection.astro
 │   │   ├── CasesSection.astro
@@ -42,6 +46,9 @@ src/
 │       ├── Button.astro
 │       ├── Icon.astro
 │       └── SectionHeading.astro
+│
+├── data/
+│   └── cases.ts
 │
 ├── layouts/
 │   └── MainLayout.astro
@@ -207,6 +214,8 @@ const items = [
 ```
 
 Quando os dados começarem a ser utilizados em diferentes páginas ou componentes, avaliar a necessidade de os centralizar.
+
+Os casos possíveis em destaque estão em `src/data/cases.ts`, para servirem a página inicial e a futura página `/casos`.
 
 Não introduzir uma camada de gestão de conteúdos sem necessidade.
 

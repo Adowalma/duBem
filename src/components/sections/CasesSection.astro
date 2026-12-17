@@ -1,116 +1,60 @@
 ---
 import Icon from '../ui/Icon.astro';
-const cases = [
-  {
-    category: 'GESTÃO ORGANIZACIONAL',
-    title: 'Organização e gestão de processos',
-    description:
-      'Uma proposta para simplificar processos internos e melhorar a organização de uma instituição.',
-    image:
-      'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=85',
-    slug: 'gestao-organizacional',
-  },
-  {
-    category: 'ACÇÃO COMUNITÁRIA',
-    title: 'Aproximar iniciativas das comunidades',
-    description:
-      'Uma proposta para melhorar a comunicação e a participação em iniciativas comunitárias.',
-    image:
-      'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=85',
-    slug: 'iniciativas-comunitarias',
-  },
-  {
-    category: 'TRANSFORMAÇÃO DIGITAL',
-    title: 'Simplificar a presença digital',
-    description:
-      'Uma proposta para melhorar a forma como uma organização apresenta o seu trabalho online.',
-    image:
-      'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85',
-    slug: 'presenca-digital',
-  },
-];
+import { cases } from '../../data/cases';
 ---
 
 <section class="cases" id="casos">
   <div class="section-top">
-    <span class="section-label">03 — CASOS DE ESTUDO</span>
-    <span class="section-note">NECESSIDADES, IDEIAS E PROPOSTAS</span>
+    <span class="section-label">03 — CASOS POSSÍVEIS</span>
+    <span class="section-note">PARA ESTUDAR E PROPOR</span>
   </div>
 
   <div class="cases-heading" data-reveal>
-    <h2>
-      Ideias que<br />
-      ganham <span>forma.</span>
-    </h2>
+    <h2>Escolhe <br /><span>um caso.</span></h2>
 
     <p>
-      Exploramos desafios reais e desenvolvemos propostas que
-      aproximam necessidades de soluções práticas.
+      Organizações angolanas que podes estudar. As ideias são hipóteses
+      nossas, ainda por validar, sem afiliação às organizações.
     </p>
   </div>
 
-  {
-    cases.length > 0 ? (
-      <div class="cases-grid">
-        {cases.map((item, index) => (
-          <a
-            class={`case-card ${index === 0 ? 'case-featured' : ''}`}
-            href={`/casos/${item.slug}`}
-          >
-            <div class="case-image">
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-              />
-
-              <span class="case-index">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-
-              <span class="case-arrow"><Icon name="arrow-up-right" /></span>
-            </div>
-
-            <div class="case-info">
-              <span class="case-category">{item.category}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-
-              <span class="case-link">
-                Explorar caso <span><Icon name="arrow-up-right" /></span>
-              </span>
-            </div>
-          </a>
-        ))}
-      </div>
-    ) : (
-      <div class="cases-empty">
-        <div class="empty-graphic">
-          <span class="graphic-circle"></span>
-          <span class="graphic-cross"><Icon name="asterisk" /></span>
-          <span class="graphic-number">01</span>
+  <div class="cases-grid">
+    {cases.map((item) => (
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-area">{item.area}</span>
+          <span class="case-status">{item.status}</span>
         </div>
 
-        <div class="empty-content">
-          <span class="empty-label">NOVOS CASOS EM PREPARAÇÃO</span>
-          <h3>As próximas ideias estão a ganhar forma.</h3>
-          <p>
-            Estamos a trabalhar na identificação de necessidades e
-            no desenvolvimento de propostas que mereçam ser partilhadas.
+        <h3>{item.organization}</h3>
+        <p class="case-context">{item.context}</p>
+
+        <p class="case-hypothesis">
+          <strong>Hipótese</strong>
+          {item.hypothesis}
+        </p>
+
+        <div class="case-bottom">
+          <p class="case-skills">
+            <span>Competências úteis</span>
+            {item.skills.join(' · ')}
           </p>
+
+          <a
+            class="case-link"
+            href={`mailto:ola@dobem.ao?subject=${encodeURIComponent(`Quero estudar o caso: ${item.organization}`)}`}
+            aria-label={`Escolher o caso ${item.organization}`}
+          >
+            <Icon name="arrow-up-right" />
+          </a>
         </div>
-      </div>
-    )
-  }
+      </article>
+    ))}
+  </div>
 
   <div class="cases-footer">
-    {cases.length > 0 ? (
-      <a href="/casos" class="all-cases">
-        Ver todos os casos <span><Icon name="arrow-up-right" /></span>
-      </a>
-    ) : (
-      <span class="footer-note">NOVAS PUBLICAÇÕES EM BREVE</span>
-    )}
+    {/* Passa a link para /casos quando a página da lista existir */}
+    <span class="all-cases">Ver todos os casos <small>EM BREVE</small></span>
   </div>
 </section>
 
@@ -136,9 +80,7 @@ const cases = [
     letter-spacing: 1.4px;
   }
 
-  .section-note {
-    color: var(--color-muted);
-  }
+  .section-note { color: var(--color-muted); }
 
   .cases-heading {
     display: flex;
@@ -156,9 +98,7 @@ const cases = [
     letter-spacing: -0.085em;
   }
 
-  .cases-heading h2 span {
-    color: var(--color-primary);
-  }
+  .cases-heading h2 span { color: var(--color-primary); }
 
   .cases-heading > p {
     max-width: 370px;
@@ -170,180 +110,100 @@ const cases = [
 
   .cases-grid {
     display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
   }
 
   .case-card {
-    min-width: 0;
-    color: inherit;
-    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 390px;
+    padding: 26px;
+    background: #eaeae3;
+    transition: background 180ms ease;
   }
 
-  .case-image {
-    position: relative;
-    height: 260px;
-    overflow: hidden;
-    background: #e8e8df;
+  .case-card:hover { background: var(--color-accent); }
+
+  .case-card:hover :is(.case-status, .case-skills span) { color: var(--color-dark); }
+
+  .case-top,
+  .case-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
   }
 
-  .case-featured .case-image {
-    height: 320px;
-  }
-
-  .case-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 300ms ease;
-  }
-
-  .case-card:hover .case-image img {
-    transform: scale(1.04);
-  }
-
-  .case-index {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    font-size: 11px;
+  .case-area {
+    font-size: 12px;
     font-weight: 700;
   }
 
-  .case-arrow {
-    position: absolute;
-    right: 15px;
-    bottom: 15px;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
+  .case-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+
+  .case-status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--color-primary);
-    color: white;
-    font-size: 18px;
   }
 
-  .case-info {
-    padding-top: 20px;
-  }
-
-  .case-category {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.3px;
-    color: var(--color-primary);
-  }
-
-  .case-info h3 {
-    margin: 10px 0;
+  .case-card h3 {
+    margin: 45px 0 12px;
     font-family: var(--font-heading);
-    font-size: 24px;
-    line-height: 1.15;
+    font-size: clamp(25px, 2.3vw, 32px);
+    line-height: 1.05;
     letter-spacing: -0.05em;
   }
 
-  .case-info p {
-    max-width: 360px;
+  .case-context,
+  .case-hypothesis {
     margin: 0;
-    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .case-hypothesis { margin: 20px 0 30px; }
+
+  .case-hypothesis strong {
+    display: block;
+    color: var(--color-primary);
     font-size: 12px;
-    line-height: 1.7;
+  }
+
+  .case-bottom { margin-top: auto; }
+
+  .case-skills {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .case-skills span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--color-muted);
   }
 
   .case-link {
-    display: inline-flex;
-    gap: 10px;
-    align-items: center;
-    margin-top: 20px;
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .case-link span {
-    color: var(--color-primary);
-  }
-
-  .cases-empty {
-    min-height: 310px;
     display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    align-items: center;
-    gap: 50px;
-    padding: 45px 8%;
-    background: #eeeee8;
-  }
-
-  .empty-graphic {
-    position: relative;
-    width: 190px;
-    height: 190px;
-    margin: auto;
-    display: grid;
+    flex-shrink: 0;
     place-items: center;
-  }
-
-  .graphic-circle {
-    position: absolute;
-    width: 155px;
-    height: 155px;
-    border: 1px solid var(--color-primary);
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-  }
-
-  .graphic-cross {
-    position: absolute;
-    font-size: 85px;
-    color: var(--color-primary);
-    transform: rotate(-15deg);
-  }
-
-  .graphic-number {
-    position: absolute;
-    right: 0;
-    bottom: 5px;
-    display: grid;
-    place-items: center;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .empty-content {
-    max-width: 460px;
-  }
-
-  .empty-label {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.3px;
-    color: var(--color-primary);
-  }
-
-  .empty-content h3 {
-    margin: 15px 0;
-    font-family: var(--font-heading);
-    font-size: clamp(30px, 4vw, 45px);
-    line-height: 1;
-    letter-spacing: -0.06em;
-  }
-
-  .empty-content p {
-    max-width: 390px;
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 13px;
-    line-height: 1.8;
+    background: var(--color-primary);
+    color: white;
+    font-size: 19px;
   }
 
   .cases-footer {
@@ -353,42 +213,23 @@ const cases = [
   }
 
   .all-cases {
-    color: var(--color-dark);
-    font-size: 11px;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .all-cases span {
-    display: inline-block;
-    margin-left: 8px;
-    color: var(--color-primary);
-    transition: transform 180ms ease;
-  }
-
-  .all-cases:hover span {
-    transform: translate(3px, -3px);
-  }
-
-  .footer-note {
     color: var(--color-muted);
-    font-size: 9px;
+    font-size: 13px;
     font-weight: 700;
+  }
+
+  .all-cases small {
+    margin-left: 8px;
+    font-size: 9px;
     letter-spacing: 1.2px;
   }
 
   @media (max-width: 900px) {
-    .cases-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .cases-grid { grid-template-columns: 1fr; }
 
-    .case-featured {
-      grid-column: 1 / -1;
-    }
+    .case-card { min-height: 0; }
 
-    .case-featured .case-image {
-      height: 320px;
-    }
+    .case-card h3 { margin-top: 30px; }
   }
 
   @media (max-width: 760px) {
@@ -397,61 +238,13 @@ const cases = [
       padding: 70px 0;
     }
 
-    .section-note {
-      display: none;
-    }
+    .section-note { display: none; }
 
     .cases-heading {
       align-items: flex-start;
       flex-direction: column;
       gap: 25px;
       margin: 50px 0 40px;
-    }
-
-    .cases-heading h2 {
-      font-size: clamp(65px, 13vw, 95px);
-    }
-
-    .cases-grid {
-      grid-template-columns: 1fr;
-      gap: 35px;
-    }
-
-    .case-featured {
-      grid-column: auto;
-    }
-
-    .case-image,
-    .case-featured .case-image {
-      height: 260px;
-    }
-
-    .cases-empty {
-      grid-template-columns: 1fr;
-      gap: 25px;
-      padding: 35px 25px;
-    }
-
-    .empty-graphic {
-      width: 145px;
-      height: 145px;
-    }
-
-    .graphic-circle {
-      width: 120px;
-      height: 120px;
-    }
-
-    .graphic-cross {
-      font-size: 65px;
-    }
-
-    .empty-content h3 {
-      font-size: 34px;
-    }
-
-    .cases-footer {
-      margin-top: 25px;
     }
   }
 </style>

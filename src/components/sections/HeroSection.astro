@@ -1,4 +1,5 @@
 ---
+import HeroVisual from './HeroVisual.astro';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 
@@ -12,41 +13,32 @@ const steps = [
 <section class="hero">
   <div class="hero-top">
     <p class="hero-intro">
-      Uma iniciativa aberta que aproxima necessidades reais de
-      pessoas com vontade de contribuir.
+      Uma iniciativa aberta para organizações angolanas
+      sem fins lucrativos.
     </p>
   </div>
 
   <div class="hero-main">
     <div class="hero-title">
       <h1>
-        IDEIAS QUE<br />
-        FAZEM <span class="highlight">A DIFERENÇA.</span>
+        O QUE SABES <br />
+        <span class="highlight">FAZ BEM.</span>
       </h1>
 
-      <span class="hero-decoration decoration-one"><Icon name="asterisk" /></span>
-      <span class="hero-decoration decoration-two"><Icon name="plus" /></span>
     </div>
 
-    <div class="hero-visual">
-      <img
-        src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1200&q=85"
-        alt="Jovens reunidos numa actividade colaborativa"
-      />
-      <span class="image-note">PESSOAS. IDEIAS. POSSIBILIDADES.</span>
-      <span class="image-index">01</span>
-    </div>
+    <HeroVisual />
   </div>
 
   <div class="hero-bottom">
     <p>
-      Transformamos necessidades observáveis do terceiro sector
-      em propostas práticas e oportunidades de colaboração.
+      Escolhe uma organização, estuda o contexto e cria uma proposta
+      digital. Ganhas portfólio; ela ganha uma ideia que pode adoptar.
     </p>
 
     <div class="hero-actions">
       <Button href="#casos">
-        Explorar casos <span><Icon name="arrow-up-right" /></span>
+        Escolher um caso <span><Icon name="arrow-up-right" /></span>
       </Button>
       <Button href="#como-funciona" variant="secondary">
         Como funciona
@@ -72,7 +64,7 @@ const steps = [
 
 <div class="ribbon" aria-hidden="true">
   <div class="ribbon-track">
-    {Array.from({ length: 4 }, () => <span>PESSOAS <Icon name="asterisk" /> IDEIAS <Icon name="asterisk" /> POSSIBILIDADES <Icon name="asterisk" /></span>)}
+    {Array.from({ length: 4 }, () => <span>OBSERVAR <Icon name="asterisk" /> PROPOR <Icon name="asterisk" /> PARTILHAR <Icon name="asterisk" /></span>)}
   </div>
 </div>
 
@@ -107,20 +99,10 @@ const steps = [
         animation-range: 0 2000px;
       }
 
-      .hero-decoration {
-        animation: decoration-spin linear both;
-      }
-
-      /* Regra à parte: o minificador juntaria a timeline ao atalho e invalidava-o */
-      .hero-title > .hero-decoration {
-        animation-timeline: scroll(root);
-        animation-range: 0 1200px;
-      }
     }
   }
 
   @keyframes ribbon-slide { to { translate: -700px 0; } }
-  @keyframes decoration-spin { to { rotate: 360deg; } }
 
   .hero {
     width: min(1440px, calc(100% - 112px));
@@ -132,7 +114,6 @@ const steps = [
 
   .hero-top {
     display: flex;
-    justify-content: flex-end;
   }
 
   .hero-intro {
@@ -145,7 +126,7 @@ const steps = [
 
   .hero-main {
     position: relative;
-    min-height: 440px;
+    min-height: 500px;
     margin-top: 35px;
   }
 
@@ -158,79 +139,13 @@ const steps = [
   h1 {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(76px, 10.7vw, 150px);
+    font-size: clamp(76px, 11.4vw, 164px);
     line-height: 0.84;
     letter-spacing: -0.095em;
     font-weight: 700;
   }
 
   .highlight { color: var(--color-primary); }
-
-  .hero-visual {
-    position: absolute;
-    z-index: 1;
-    width: 34%;
-    height: 330px;
-    right: 2%;
-    top: 10px;
-    transform: rotate(3deg);
-    background: var(--color-accent);
-    padding: 10px;
-  }
-
-  .hero-visual img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .image-note {
-    position: absolute;
-    left: 10px;
-    bottom: -27px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-
-  .image-index {
-    position: absolute;
-    top: -17px;
-    right: -15px;
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--color-primary);
-    color: white;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .hero-decoration {
-    position: absolute;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    pointer-events: none;
-  }
-
-  .decoration-one {
-    top: -55px;
-    right: 35%;
-    font-size: 75px;
-    color: var(--color-accent);
-    transform: rotate(-15deg);
-  }
-
-  .decoration-two {
-    right: 0;
-    bottom: 5px;
-    font-size: 75px;
-    color: var(--color-primary);
-    transform: rotate(15deg);
-  }
 
   .hero-bottom {
     display: flex;
@@ -302,21 +217,13 @@ const steps = [
 
   @media (max-width: 900px) {
     .hero-main { min-height: 390px; }
-    .hero-visual {
-      width: 38%;
-      height: 270px;
-      right: 1%;
-      top: 45px;
-    }
-    h1 { font-size: clamp(70px, 10.5vw, 105px); }
+    h1 { font-size: clamp(80px, 11.4vw, 103px); }
   }
 
   @media (max-width: 760px) {
     .hero { width: calc(100% - 40px); }
 
     .hero { padding-top: 35px; }
-
-    .hero-top { justify-content: flex-start; }
 
     .hero-intro { max-width: 320px; }
 
@@ -334,29 +241,7 @@ const steps = [
       letter-spacing: -0.09em;
     }
 
-    .hero-visual {
-      position: relative;
-      width: 82%;
-      height: 260px;
-      top: auto;
-      right: auto;
-      align-self: flex-end;
-      margin: 35px 12px 30px 0;
-    }
-
-    .decoration-one {
-      top: -38px;
-      right: 12%;
-      font-size: 55px;
-    }
-
-    .decoration-two {
-      top: calc(100% + 45px);
-      right: auto;
-      bottom: auto;
-      left: 0;
-      font-size: 40px;
-    }
+    h1 br { display: none; }
 
     .hero-bottom {
       align-items: flex-start;
@@ -387,6 +272,5 @@ const steps = [
 
   @media (max-width: 380px) {
     h1 { font-size: 55px; }
-    .hero-visual { height: 220px; }
   }
 </style>

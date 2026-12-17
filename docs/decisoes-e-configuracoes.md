@@ -24,6 +24,7 @@ D01 a D15 são de 20/11/2026.
 | D14 | A lista é um **radar de casos**, não uma fonte de verdade nem um directório | Evitar o "segundo directório" |
 | D15 | Marcar **"em curso" exige nome, perfil ou contacto válido e data**; só o perfil público aparece em dobem.ao; expira 30 dias após a última actualização | Firmar o compromisso e saber quem manifestou interesse, sem casos presos indefinidamente |
 | D16 | (17/12/2026) Documentos da iniciativa em `docs/`; princípios e funcionamento no spec, pendentes e candidatos neste registo; instruções para agentes só no `AGENTS.md` e no §20 do spec | Evitar repetições que acabam por divergir |
+| D17 | (17/12/2026) A organização pode pedir **alterações ou a retirada** de um caso de dobem.ao, sem justificação | A organização pesa mais (D05); como o contacto prévio não é obrigatório, tem de poder responder depois |
 
 ## 2. Radar de casos (folha de trabalho)
 

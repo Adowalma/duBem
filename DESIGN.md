@@ -37,6 +37,8 @@ A identidade utiliza:
 
 A tipografia deve criar hierarquia visual clara.
 
+Os títulos de destaque devem ser curtos, de preferência até cinco palavras. A explicação fica no texto de apoio.
+
 Os títulos podem ser expressivos e ocupar espaço, mas devem manter boa legibilidade e adaptar-se aos diferentes ecrãs.
 
 Evitar utilizar demasiados tamanhos, pesos ou famílias tipográficas sem necessidade.
@@ -87,6 +89,10 @@ Evitar imagens meramente decorativas ou que possam transmitir uma realidade dife
 Não utilizar fotografias de crianças ou beneficiários como elementos decorativos. Respeitar sempre a privacidade e o contexto das organizações.
 
 Nos casos de estudo, usar imagens de banco, ilustrações ou dados fictícios e mostrar de forma visível a etiqueta "Conceito independente, não oficial, sem afiliação à organização." (§10 do `docs/dobem-spec-v2.md`).
+
+No hero, a fotografia mostra pessoas adultas a criar ou a planear. O título sobrepõe-se à imagem de propósito: escolher fotografias com uma zona clara e calma onde o texto passa, sem rostos nem mãos por baixo.
+
+Creditar o autor e a licença quando a fotografia o exigir.
 
 ### Elementos gráficos
 
