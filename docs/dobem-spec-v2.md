@@ -445,15 +445,7 @@ case:
 
 ## 24. Em aberto
 
-| Tema | Estado |
-|---|---|
-| Marca "DoBem" em Angola | confirmar no IAPI |
-| Registo de dobem.ao | a fazer antes de divulgar |
-| Identidade visual | por criar, distinta do dobem.pt |
-| Landing page | por desenhar |
-| Primeiro caso | por escolher (candidatos: Portal do Voluntário, AVA, Mãos Livres) |
-| Ritmo do núcleo | definir o tempo semanal disponível |
-| Licença dos casos | por decidir (por exemplo: reutilizável com crédito) |
+Os pontos em aberto e os candidatos ao primeiro caso estão em [Decisões e configurações](decisoes-e-configuracoes.md), §3 e §4.
 
 ---
 
@@ -469,3 +461,4 @@ case:
 - **Novo:** elegibilidade e prioridade; dados e salvaguarda; regras de transferência; métricas de progresso e seguimento.
 - **Removido:** pipeline específico do piloto do Portal (§18 e §30 da v1).
 - **Novo:** Guia do Contribuidor de uma página; este spec fica para o núcleo e para os agentes.
+- **17/12/2026:** a lista de pontos em aberto (§24) passa para o registo de decisões.

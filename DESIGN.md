@@ -86,6 +86,8 @@ Evitar imagens meramente decorativas ou que possam transmitir uma realidade dife
 
 Não utilizar fotografias de crianças ou beneficiários como elementos decorativos. Respeitar sempre a privacidade e o contexto das organizações.
 
+Nos casos de estudo, usar imagens de banco, ilustrações ou dados fictícios e mostrar de forma visível a etiqueta "Conceito independente, não oficial, sem afiliação à organização." (§10 do `docs/dobem-spec-v2.md`).
+
 ### Elementos gráficos
 
 Elementos decorativos, símbolos e formas geométricas podem ser utilizados para dar personalidade à interface.

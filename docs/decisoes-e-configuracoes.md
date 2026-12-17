@@ -2,7 +2,9 @@
 
 Registo das decisões tomadas e das configurações em vigor. Actualizar sempre que uma decisão mudar, indicando a data e o motivo.
 
-## 1. Decisões (20/11/2026)
+## 1. Decisões
+
+D01 a D15 são de 20/11/2026.
 
 | # | Decisão | Motivo |
 |---|---|---|
@@ -21,6 +23,7 @@ Registo das decisões tomadas e das configurações em vigor. Actualizar sempre 
 | D13 | Lançamento pelo **perfil do fundador** → dobem.ao (landing em destaque) | Definir o padrão antes de abrir a contribuidores |
 | D14 | A lista é um **radar de casos**, não uma fonte de verdade nem um directório | Evitar o "segundo directório" |
 | D15 | Marcar **"em curso" exige nome, perfil ou contacto válido e data**; só o perfil público aparece em dobem.ao; expira 30 dias após a última actualização | Firmar o compromisso e saber quem manifestou interesse, sem casos presos indefinidamente |
+| D16 | (17/12/2026) Documentos da iniciativa em `docs/`; princípios e funcionamento no spec, pendentes e candidatos neste registo; instruções para agentes só no `AGENTS.md` e no §20 do spec | Evitar repetições que acabam por divergir |
 
 ## 2. Radar de casos (folha de trabalho)
 
@@ -36,9 +39,7 @@ Registo das decisões tomadas e das configurações em vigor. Actualizar sempre 
 **Excluído por regra:** responsáveis, telefones, e-mails e moradas.
 
 ### Valores dos campos
-- **Actividade actual:** Activa (evidência recente) · Precisa de confirmação (defeito) · Sem evidência encontrada · Inactiva (confirmado).
-  - "Activa" = evidência datada dos últimos ~18 meses (em 20/11/2026: 2025 ou 2026).
-  - "Inactiva" só com fonte.
+- **Actividade actual:** valores e definições no §5.2 do spec.
 - **Estado da pesquisa:** Por pesquisar · Pesquisado.
 - **Presença digital:** Site activo · Site citado (não verificado) · Só menções de terceiros · Nada encontrado.
 - **Validação:** Hipótese · Validada com a organização · Descartada.
@@ -52,29 +53,12 @@ Registo das decisões tomadas e das configurações em vigor. Actualizar sempre 
 | Associação Vitilindos de Angola (AVA) | Activa (2025), 160 membros, sem presença própria encontrada; atenção a dados de saúde |
 | Associação Mãos Livres | Actividade relevante, sem site encontrado; organização de direitos humanos, cuidado extra na publicação |
 
-## 4. Por fazer (fora do spec)
-- [ ] Registar dobem.ao.
+## 4. Em aberto e por fazer
+- [ ] Registar dobem.ao (antes de divulgar).
 - [ ] Testar #DoBemAO num rascunho do LinkedIn.
-- [ ] Confirmar a marca "DoBem" no IAPI.
-- [ ] Escolher o primeiro caso.
-- [ ] Desenhar a landing page de dobem.ao.
+- [ ] Confirmar no IAPI a marca "DoBem" em Angola.
+- [ ] Escolher o primeiro caso (candidatos no §3).
+- [ ] Confirmar que a identidade visual (`DESIGN.md`) é claramente distinta da do dobem.pt.
+- [ ] Completar a landing page: já há uma primeira versão no código; rever o conteúdo face ao §17 do spec.
 - [ ] Definir o tempo semanal disponível para a iniciativa.
-
-## 5. Instruções sugeridas para este projecto (colar em "Instruções do projecto")
-
-```text
-Este projecto é a DoBem AO (dobem.ao, #DoBemAO): uma iniciativa aberta que transforma necessidades
-de organizações angolanas sem fins lucrativos em casos de estudo e propostas digitais.
-O documento de referência é spec/dobem-spec-v2.md; o resumo para contribuidores é
-spec/guia-contribuidor.md; as decisões estão em spec/decisoes-e-configuracoes.md.
-
-Ao trabalhar neste projecto:
-- Distingue sempre FACTO (com fonte), HIPÓTESE e PROPOSTA. Sem contacto, a necessidade é hipótese.
-- Não copies dados pessoais das organizações (responsáveis, telefones, e-mails, moradas).
-- "Sem evidência" não é "inactiva"; regista a actividade com o ano e a fonte da evidência.
-- Prefere a menor complexidade razoável; as ferramentas escolhidas são pressupostos a validar.
-- Aplica a checklist de publicação antes de qualquer caso ir para dobem.ao.
-- A lista de organizações é um radar de casos, não um directório nem uma fonte de verdade.
-- O spec é discutível: se houver uma alternativa melhor, propõe-na e explica porquê.
-- Escreve em português de Angola/Portugal.
-```
+- [ ] Decidir a licença dos casos (por exemplo: reutilizável com crédito).

@@ -12,13 +12,15 @@ O desenvolvimento do website deve respeitar este propósito e a identidade do Do
 
 Antes de realizar alterações relevantes, consulta os documentos adequados:
 
-- `dobem-spec-v2.md` — define o propósito, os princípios, o funcionamento e os limites do DoBem AO.
+- `docs/dobem-spec-v2.md` — define o propósito, os princípios, o funcionamento e os limites do DoBem AO.
+- `docs/decisoes-e-configuracoes.md` — regista as decisões tomadas, o motivo de cada uma e as configurações em vigor.
+- `docs/guia-contribuidor.md` — resume, para os contribuidores, como participar e publicar um caso.
 - `ARCHITECTURE.md` — descreve a organização técnica e as convenções de implementação.
 - `DESIGN.md` — define a identidade visual, a experiência e a linguagem do website.
 
 Em caso de conflito:
 
-1. O `dobem-spec-v2.md` prevalece nas decisões relacionadas com o propósito e funcionamento da iniciativa.
+1. O `docs/dobem-spec-v2.md` prevalece nas decisões relacionadas com o propósito e funcionamento da iniciativa.
 2. O `DESIGN.md` orienta as decisões visuais e de experiência.
 3. O `ARCHITECTURE.md` orienta as decisões técnicas.
 
@@ -86,6 +88,8 @@ O conteúdo do website deve:
 Os casos apresentados publicamente devem corresponder a propostas efectivamente desenvolvidas e estar correctamente identificados.
 
 Não apresentar conteúdos fictícios, dados de demonstração ou projectos hipotéticos como iniciativas reais.
+
+Ao trabalhar em casos, no radar ou em conteúdo sobre organizações, seguir a checklist de publicação (§10), as regras de dados (§13) e a spec para agentes (§20) do `docs/dobem-spec-v2.md`.
 
 ## 7. Experiência e qualidade
 

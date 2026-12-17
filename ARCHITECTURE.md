@@ -54,6 +54,8 @@ A estrutura poderá evoluir à medida que forem adicionadas páginas e funcional
 
 Não criar pastas ou subestruturas antecipadamente sem uma necessidade real.
 
+A documentação da iniciativa está em `docs/`, na raiz do repositório. Não a colocar em `public/`: tudo o que aí está é publicado no site.
+
 ## 4. Responsabilidades
 
 ### 4.1. Pages — `src/pages/`
