@@ -26,6 +26,7 @@ const notes = {
 }[art];
 ---
 
+<div class="case-stage">
 <svg class="case-art" viewBox="0 0 720 460" aria-hidden="true">
   <g transform="rotate(-3 360 230)">
     {art === 'ficha' && (
@@ -81,8 +82,35 @@ const notes = {
     </g>
   ))}
 </svg>
+<span class="case-sketch">Esboço ilustrativo</span>
+</div>
 
 <style>
+  .case-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    background: #eaeae3;
+  }
+
+  .case-sketch {
+    position: absolute;
+    top: 18px;
+    left: 22px;
+    color: #62625c;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .case-stage { border-radius: 20px; }
+
+    .case-sketch {
+      position: static;
+      display: block;
+      padding: 0 16px 14px;
+    }
+  }
+
   .case-art {
     display: block;
     width: 100%;

@@ -34,7 +34,7 @@ import Icon from '../ui/Icon.astro';
         <article class="principle">
           <span class="principle-number">01</span>
           <div>
-            <h3>Para quem contribui</h3>
+            <h3><a href="/guia">Para quem contribui</a></h3>
             <p>
               Experiência com contextos reais e um caso para o portfólio,
               com a tua autoria.
@@ -46,7 +46,7 @@ import Icon from '../ui/Icon.astro';
         <article class="principle">
           <span class="principle-number">02</span>
           <div>
-            <h3>Para as organizações</h3>
+            <h3><a href="/organizacoes">Para as organizações</a></h3>
             <p>
               Uma proposta simples e adequada, que podem adoptar
               e continuar com autonomia.
@@ -168,6 +168,7 @@ import Icon from '../ui/Icon.astro';
   }
 
   .principle {
+    position: relative;
     display: grid;
     grid-template-columns: 35px 1fr 25px;
     align-items: start;
@@ -189,6 +190,15 @@ import Icon from '../ui/Icon.astro';
     font-size: 20px;
     letter-spacing: -0.04em;
   }
+
+  /* Torna toda a linha clicável */
+  .principle h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .principle:hover h3 { color: var(--color-primary); }
 
   .principle p {
     max-width: 360px;

@@ -1,0 +1,69 @@
+---
+// Cabeçalho das páginas interiores. O título vai no slot; <span> dá o destaque a azul.
+interface Props {
+  label: string;
+  intro?: string;
+}
+
+const { label, intro } = Astro.props;
+---
+
+<header class="page-header">
+  <p class="page-label">{label}</p>
+  <div class="page-heading">
+    <h1><slot /></h1>
+    {intro && <p class="page-intro">{intro}</p>}
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding: 60px 0 55px;
+    border-top: 1px solid #deded7;
+  }
+
+  .page-label {
+    margin: 0 0 45px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 7.4vw, 104px);
+    line-height: 0.94;
+    letter-spacing: -0.075em;
+    text-wrap: balance;
+  }
+
+  h1 :global(span) { color: var(--color-primary); }
+
+  .page-intro {
+    flex-shrink: 0;
+    width: min(370px, 100%);
+    margin: 0 0 5px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .page-header { padding: 40px 0; }
+
+    .page-label { margin-bottom: 30px; }
+
+    .page-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 25px;
+    }
+  }
+</style>

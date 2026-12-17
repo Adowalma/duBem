@@ -1,0 +1,274 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import CaseArt from '../../components/sections/CaseArt.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { cases, type Case } from '../../data/cases';
+
+export function getStaticPaths() {
+  return cases.map((item, index) => ({
+    params: { slug: item.slug },
+    props: { item, next: cases[(index + 1) % cases.length] },
+  }));
+}
+
+interface Props {
+  item: Case;
+  next: Case;
+}
+
+const { item, next } = Astro.props;
+
+// Perguntas do gate de contexto (docs/dobem-spec-v2.md, §7) que ficam em aberto em todos os casos
+const openQuestions = [
+  'Que objectivos tem?',
+  'Que ferramentas já usa?',
+  'Que recursos e limitações tem?',
+  'Que solução seria proporcional?',
+];
+
+// Marcar "em curso" exige nome, perfil ou contacto válido e data (D15)
+const subject = encodeURIComponent(`Quero estudar o caso: ${item.organization}`);
+const body = encodeURIComponent('Nome:\r\nPerfil ou contacto (LinkedIn, Behance, GitHub, portfólio...):\r\nData de início:\r\n');
+const studyLink = `mailto:ola@dobem.ao?subject=${subject}&body=${body}`;
+---
+
+<MainLayout
+  title={`${item.organization} — DoBem AO`}
+  description={`${item.hypothesis} Um caso para estudar, ainda por validar e sem afiliação à organização.`}
+>
+  <article class="page">
+    <header class="case-header">
+      <p class="breadcrumb"><a href="/casos">Casos</a> / {item.area}</p>
+      <h1>{item.organization}</h1>
+    </header>
+
+    <div class="case-intro">
+      <CaseArt art={item.art} />
+
+      <div class="case-summary">
+        <p class="case-label">Hipótese por validar</p>
+        <p class="case-question">{item.hypothesis}</p>
+
+        <div class="case-actions">
+          <Button href={studyLink}>Quero estudar este caso <span><Icon name="arrow-up-right" /></span></Button>
+          <Button href="/guia" variant="secondary">Ler o guia</Button>
+        </div>
+        <p class="case-hint">
+          Abre um e-mail para indicares nome, perfil e data de início. Assim o caso fica marcado como em curso.
+        </p>
+      </div>
+    </div>
+
+    <dl class="case-facts">
+      <div>
+        <dt>O que sabemos</dt>
+        <dd>
+          {item.context}
+          <small>
+            {item.source ? <a href={item.source.url}>Fonte: {item.source.label}</a> : 'Fonte por acrescentar.'}
+          </small>
+        </dd>
+      </div>
+
+      <div>
+        <dt>O que falta saber</dt>
+        <dd><ul>{openQuestions.map((question) => <li>{question}</li>)}</ul></dd>
+      </div>
+
+      <div>
+        <dt>Competências úteis</dt>
+        <dd>{item.skills.join(', ')}</dd>
+      </div>
+
+      {item.care && (
+        <div>
+          <dt>Cuidados a ter</dt>
+          <dd>{item.care}</dd>
+        </div>
+      )}
+
+      <div>
+        <dt>Estado</dt>
+        <dd>{item.status}</dd>
+      </div>
+    </dl>
+
+    <p class="case-disclaimer">
+      Conceito independente, não oficial, sem afiliação à organização.
+      És da organização? <a href="/organizacoes">Vê o que podes fazer.</a>
+    </p>
+
+    <a class="next-case" href={`/casos/${next.slug}`}>
+      <span>Caso seguinte</span>
+      <strong>{next.organization} <Icon name="arrow-up-right" /></strong>
+    </a>
+  </article>
+</MainLayout>
+
+<style>
+  .case-header {
+    padding: 60px 0 45px;
+    border-top: 1px solid #deded7;
+  }
+
+  .breadcrumb {
+    margin: 0 0 30px;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  .breadcrumb a {
+    color: var(--color-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  h1 {
+    max-width: 1000px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(42px, 6.4vw, 92px);
+    line-height: 0.96;
+    letter-spacing: -0.07em;
+    text-wrap: balance;
+  }
+
+  .case-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 64px;
+  }
+
+  .case-label {
+    margin: 0 0 10px;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  .case-question {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(27px, 2.9vw, 42px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+
+  .case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+  }
+
+  .case-hint {
+    max-width: 380px;
+    margin: 20px 0 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .case-facts { margin: 80px 0 0; }
+
+  .case-facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 32px;
+    padding: 26px 0;
+    border-top: 1px solid #deded7;
+  }
+
+  dt {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  dd {
+    max-width: 620px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  dd small {
+    display: block;
+    margin-top: 6px;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  dd small a { text-decoration: underline; }
+
+  dd ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .case-disclaimer {
+    margin: 0;
+    padding: 26px 0;
+    border-top: 1px solid #deded7;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .case-disclaimer a {
+    color: var(--color-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .next-case {
+    display: block;
+    margin-top: 60px;
+    padding: 36px 40px;
+    border-radius: 28px;
+    background: var(--color-accent);
+  }
+
+  .next-case span {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .next-case strong {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-family: var(--font-heading);
+    font-size: clamp(25px, 3vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+
+  @media (max-width: 900px) {
+    .case-header { padding: 40px 0 35px; }
+
+    .case-intro {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .case-facts { margin-top: 55px; }
+  }
+
+  @media (max-width: 600px) {
+    .case-facts > div {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .next-case { padding: 28px 24px; }
+  }
+</style>

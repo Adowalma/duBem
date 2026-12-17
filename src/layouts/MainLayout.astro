@@ -92,6 +92,13 @@ const {
 
   a { color: inherit; text-decoration: none; }
 
+  /* Contentor das páginas interiores */
+  .page {
+    width: min(1440px, calc(100% - 112px));
+    margin: 0 auto;
+    padding-bottom: 100px;
+  }
+
   /* Partilhado pelas secções ainda por preencher */
   .placeholder-section {
     min-height: 240px;
@@ -103,6 +110,11 @@ const {
   }
 
   @media (max-width: 760px) {
+    .page {
+      width: calc(100% - 40px);
+      padding-bottom: 70px;
+    }
+
     .placeholder-section { padding: 45px 20px; }
   }
 </style>

@@ -25,6 +25,7 @@ D01 a D15 são de 20/11/2026.
 | D15 | Marcar **"em curso" exige nome, perfil ou contacto válido e data**; só o perfil público aparece em dobem.ao; expira 30 dias após a última actualização | Firmar o compromisso e saber quem manifestou interesse, sem casos presos indefinidamente |
 | D16 | (17/12/2026) Documentos da iniciativa em `docs/`; princípios e funcionamento no spec, pendentes e candidatos neste registo; instruções para agentes só no `AGENTS.md` e no §20 do spec | Evitar repetições que acabam por divergir |
 | D17 | (17/12/2026) A organização pode pedir **alterações ou a retirada** de um caso de dobem.ao, sem justificação | A organização pesa mais (D05); como o contacto prévio não é obrigatório, tem de poder responder depois |
+| D18 | (17/12/2026) Páginas estáticas de apoio à landing: **casos, detalhe do caso, guia, organizações e 404**. O detalhe é uma página, não uma janela sobreposta | Fechar o fluxo sem criar plataforma nem contas; cada caso precisa de um link próprio para ser partilhado |
 
 ## 2. Radar de casos (folha de trabalho)
 
@@ -62,4 +63,6 @@ D01 a D15 são de 20/11/2026.
 - [ ] Confirmar que a identidade visual (`DESIGN.md`) é claramente distinta da do dobem.pt.
 - [ ] Completar a landing page: já há uma primeira versão no código; rever o conteúdo face ao §17 do spec.
 - [ ] Definir o tempo semanal disponível para a iniciativa.
+- [ ] Acrescentar a fonte pública do contexto de cada caso em `src/data/cases.ts`.
+- [ ] Criar os perfis de Instagram e LinkedIn e ligá-los no rodapé.
 - [ ] Decidir a licença dos casos (por exemplo: reutilizável com crédito).

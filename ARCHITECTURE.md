@@ -41,7 +41,8 @@ src/
 │   │   ├── HowItWorksSection.astro
 │   │   ├── CaseArt.astro
 │   │   ├── CasesSection.astro
-│   │   └── ContributeSection.astro
+│   │   ├── ContributeSection.astro
+│   │   └── PageHeader.astro
 │   │
 │   └── ui/
 │       ├── Button.astro
@@ -55,7 +56,13 @@ src/
 │   └── MainLayout.astro
 │
 └── pages/
-    └── index.astro
+    ├── index.astro
+    ├── casos/
+    │   ├── index.astro
+    │   └── [slug].astro
+    ├── guia.astro
+    ├── organizacoes.astro
+    └── 404.astro
 ```
 
 A estrutura poderá evoluir à medida que forem adicionadas páginas e funcionalidades.
@@ -77,6 +84,9 @@ Exemplos:
 - `index.astro` — página inicial (`/`).
 - `casos/index.astro` — listagem de casos (`/casos`).
 - `casos/[slug].astro` — página individual de um caso (`/casos/:slug`).
+- `guia.astro` — guia do contribuidor (`/guia`). O texto vem de `docs/guia-contribuidor.md`: alterar só aí. Há links para os títulos do guia, por isso, ao mudar um título, rever esses links.
+- `organizacoes.astro` — o que uma organização pode fazer (`/organizacoes`).
+- `404.astro` — página não encontrada.
 
 As páginas devem concentrar-se na composição do conteúdo e não acumular a implementação de todos os elementos visuais.
 
@@ -216,7 +226,7 @@ const items = [
 
 Quando os dados começarem a ser utilizados em diferentes páginas ou componentes, avaliar a necessidade de os centralizar.
 
-Os casos possíveis em destaque estão em `src/data/cases.ts`, para servirem a página inicial e a futura página `/casos`.
+Os casos possíveis em destaque estão em `src/data/cases.ts`, e servem a página inicial, `/casos` e `/casos/:slug`.
 
 Não introduzir uma camada de gestão de conteúdos sem necessidade.
 

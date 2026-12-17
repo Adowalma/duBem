@@ -1,10 +1,12 @@
 ---
 import Icon from '../ui/Icon.astro';
 const navigation = [
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Como funciona', href: '#como-funciona' },
-  { label: 'Casos', href: '#casos' },
+  { label: 'Sobre', href: '/#sobre', section: 'sobre' },
+  { label: 'Como funciona', href: '/#como-funciona', section: 'como-funciona' },
+  { label: 'Casos', href: '/casos', section: 'casos' },
+  { label: 'Guia', href: '/guia' },
 ];
+const { pathname } = Astro.url;
 ---
 
 <header class="site-header">
@@ -14,10 +16,14 @@ const navigation = [
   </a>
 
   <nav id="menu-principal" aria-label="Navegação principal">
-    {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    {navigation.map((item) => (
+      <a href={item.href} data-section={item.section} aria-current={pathname.startsWith(item.href) ? 'true' : undefined}>
+        {item.label}
+      </a>
+    ))}
   </nav>
 
-  <a href="#contribuir" class="nav-cta">
+  <a href="/#contribuir" class="nav-cta">
     Quero contribuir <span><Icon name="arrow-up-right" /></span>
   </a>
 
@@ -59,7 +65,7 @@ const navigation = [
   const spy = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        const link = header.querySelector(`nav a[href="#${entry.target.id}"]`);
+        const link = header.querySelector(`nav a[data-section="${entry.target.id}"]`);
         if (entry.isIntersecting) link?.setAttribute('aria-current', 'true');
         else link?.removeAttribute('aria-current');
       }
@@ -203,7 +209,7 @@ const navigation = [
       opacity: 0;
       translate: 0 -8px;
     }
-    to { max-height: 180px; }
+    to { max-height: 240px; }
   }
 
   @media (max-width: 380px) {

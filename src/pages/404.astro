@@ -1,0 +1,26 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<MainLayout title="Página não encontrada — DoBem AO">
+  <div class="page">
+    <PageHeader label="Erro 404" intro="O endereço pode ter mudado, ou o caso pode ter sido retirado.">
+      Esta página <span>não existe.</span>
+    </PageHeader>
+
+    <div class="actions">
+      <Button href="/casos">Ver os casos</Button>
+      <Button href="/" variant="secondary">Voltar ao início</Button>
+    </div>
+  </div>
+</MainLayout>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

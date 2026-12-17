@@ -37,10 +37,7 @@ import { cases } from '../../data/cases';
         </label>
 
         <article class="case-panel" aria-label={item.organization}>
-          <div class="case-stage">
-            <CaseArt art={item.art} />
-            <span class="case-sketch">Esboço ilustrativo</span>
-          </div>
+          <CaseArt art={item.art} />
 
           <div class="case-idea">
             <div>
@@ -48,7 +45,7 @@ import { cases } from '../../data/cases';
               <h3>{item.hypothesis}</h3>
             </div>
 
-            <Button href={`mailto:ola@dobem.ao?subject=${encodeURIComponent(`Quero estudar o caso: ${item.organization}`)}`}>
+            <Button href={`/casos/${item.slug}`}>
               Estudar este caso <span><Icon name="arrow-up-right" /></span>
             </Button>
           </div>
@@ -56,8 +53,7 @@ import { cases } from '../../data/cases';
       </div>
     ))}
 
-    {/* Passa a link para /casos quando a página da lista existir */}
-    <span class="all-cases">Ver todos os casos <small>EM BREVE</small></span>
+    <a class="all-cases" href="/casos">Ver todos os casos <Icon name="arrow-up-right" /></a>
   </div>
 </section>
 
@@ -201,21 +197,6 @@ import { cases } from '../../data/cases';
 
   .case:has(:checked) .case-panel { display: block; }
 
-  .case-stage {
-    position: relative;
-    overflow: hidden;
-    border-radius: 28px;
-    background: #eaeae3;
-  }
-
-  .case-sketch {
-    position: absolute;
-    top: 18px;
-    left: 22px;
-    color: #62625c;
-    font-size: 12px;
-  }
-
   .case-idea {
     display: flex;
     justify-content: space-between;
@@ -254,17 +235,13 @@ import { cases } from '../../data/cases';
   .all-cases {
     grid-column: 1;
     align-self: end;
-    padding-top: 26px;
-    color: var(--color-muted);
+    justify-self: start;
+    margin-top: 26px;
     font-size: 13px;
     font-weight: 700;
   }
 
-  .all-cases small {
-    margin-left: 8px;
-    font-size: 9px;
-    letter-spacing: 1.2px;
-  }
+  .all-cases:hover { color: var(--color-primary); }
 
   @media (max-width: 900px) {
     .cases-picker { display: block; }
@@ -275,18 +252,10 @@ import { cases } from '../../data/cases';
 
     .case:has(:checked) .case-option { border-bottom: 0; }
 
-    .all-cases { display: block; }
+    .all-cases { display: inline-block; }
   }
 
   @media (max-width: 600px) {
-    .case-stage { border-radius: 20px; }
-
-    .case-sketch {
-      position: static;
-      display: block;
-      padding: 0 16px 14px;
-    }
-
     .case-idea {
       flex-direction: column;
       align-items: flex-start;

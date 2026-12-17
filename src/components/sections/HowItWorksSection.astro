@@ -4,6 +4,7 @@ const steps = [
   {
     number: '01',
     title: 'Escolher',
+    href: '/casos',
     description:
       'Escolhes uma organização e uma necessidade que consigas observar.',
     tag: 'OBSERVAR',
@@ -11,6 +12,7 @@ const steps = [
   {
     number: '02',
     title: 'Compreender',
+    href: '/guia#como-contribuir-6-passos',
     description:
       'Pesquisas o contexto em fontes públicas e separas o que é facto do que é hipótese.',
     tag: 'INVESTIGAR',
@@ -18,6 +20,7 @@ const steps = [
   {
     number: '03',
     title: 'Propor',
+    href: '/guia#como-contribuir-6-passos',
     description:
       'Desenvolves o mínimo útil: um diagnóstico, um conceito ou um protótipo.',
     tag: 'CRIAR',
@@ -25,6 +28,7 @@ const steps = [
   {
     number: '04',
     title: 'Publicar',
+    href: '/guia#checklist-de-publicação',
     description:
       'Partilhas o caso no teu perfil, com a tua autoria e a hashtag #DoBemAO.',
     tag: 'PARTILHAR',
@@ -32,6 +36,7 @@ const steps = [
   {
     number: '05',
     title: 'Concretizar',
+    href: '/guia#se-a-organização-se-interessar',
     description:
       'Se a organização quiser, validas a proposta com ela e avançam em conjunto.',
     tag: 'COLABORAR',
@@ -60,18 +65,14 @@ const steps = [
 
   <div class="steps">
     {steps.map((step, index) => (
-      <article class:list={['step', { 'step-featured': index === 2 }]}>
+      <article class:list={['step', { 'step-featured': index === 0 }]}>
         <div class="step-top">
           <span class="step-number">{step.number}</span>
           <span class="step-tag">{step.tag}</span>
         </div>
 
         <div class="step-content">
-          <h3>
-            <button type="button" class="step-select" aria-pressed={index === 2 ? 'true' : 'false'}>
-              {step.title}
-            </button>
-          </h3>
+          <h3><a href={step.href}>{step.title}</a></h3>
           <p>{step.description}</p>
         </div>
 
@@ -90,40 +91,16 @@ const steps = [
   </div>
 </section>
 
-<script>
-  const steps = document.querySelectorAll<HTMLElement>('.step');
-
-  steps.forEach((active) => {
-    active.querySelector('.step-select')!.addEventListener('click', () => {
-      steps.forEach((step) => {
-        step.classList.toggle('step-featured', step === active);
-        step.querySelector('.step-select')!.setAttribute('aria-pressed', String(step === active));
-      });
-    });
-  });
-</script>
-
 <style>
-  .step-select {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    letter-spacing: inherit;
-    cursor: pointer;
-  }
-
   /* Torna todo o cartão clicável */
-  .step-select::after {
+  .step h3 a::after {
     content: '';
     position: absolute;
     inset: 0;
   }
 
   .step-arrow { transition: rotate 300ms ease; }
-  .step:hover .step-arrow { rotate: 15deg; }
-  .step.step-featured .step-arrow { rotate: 45deg; }
+  .step:hover .step-arrow { rotate: 45deg; }
   .step.step-featured p,
   .step.step-featured .step-tag { color: var(--color-dark); }
 

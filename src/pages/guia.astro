@@ -1,0 +1,115 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+// O texto vem do documento da iniciativa, para haver uma só versão do guia
+import { Content, getHeadings } from '../../docs/guia-contribuidor.md';
+
+const headings = getHeadings().filter((heading) => heading.depth === 2);
+---
+
+<MainLayout
+  title="Guia do contribuidor — DoBem AO"
+  description="Como escolher um caso, estudar o contexto, propor o mínimo útil e publicar com #DoBemAO."
+>
+  <div class="page">
+    <PageHeader label="Guia do contribuidor" intro="O essencial para escolheres um caso, o estudares e publicares a tua proposta.">
+      Como <span>contribuir.</span>
+    </PageHeader>
+
+    <div class="guide">
+      <nav aria-label="Índice do guia">
+        <ul>
+          {headings.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+        </ul>
+        <Button href="/casos">Escolher um caso <span><Icon name="arrow-up-right" /></span></Button>
+      </nav>
+
+      <div class="guide-text"><Content /></div>
+    </div>
+  </div>
+</MainLayout>
+
+<style>
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 64px;
+    padding-top: 45px;
+    border-top: 1px solid #deded7;
+  }
+
+  nav {
+    position: sticky;
+    top: 130px;
+  }
+
+  nav ul {
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav li a {
+    display: block;
+    padding: 7px 0;
+    color: var(--color-muted);
+    font-size: 14px;
+  }
+
+  nav li a:hover { color: var(--color-primary); }
+
+  nav :global(.button) { display: inline-block; }
+
+  .guide-text {
+    max-width: 680px;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* A página já tem título: esconde o do documento e a linha do domínio */
+  .guide-text :global(h1),
+  .guide-text :global(h1 + p) { display: none; }
+
+  .guide-text :global(h2) {
+    margin: 60px 0 16px;
+    font-family: var(--font-heading);
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    scroll-margin-top: 30px;
+  }
+
+  .guide-text :global(h1 + p + h2) { margin-top: 0; }
+
+  .guide-text :global(:is(ol, ul)) { padding-left: 22px; }
+
+  .guide-text :global(li) { margin-bottom: 12px; }
+
+  .guide-text :global(.contains-task-list) {
+    padding: 0;
+    list-style: none;
+  }
+
+  .guide-text :global(input[type='checkbox']) { margin: 0 8px 0 0; }
+
+  .guide-text :global(blockquote) {
+    margin: 50px 0 0;
+    padding: 26px 30px;
+    border-radius: 20px;
+    background: var(--color-accent);
+  }
+
+  .guide-text :global(blockquote p) { margin: 0; }
+
+  @media (max-width: 900px) {
+    .guide {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    nav { position: static; }
+  }
+</style>

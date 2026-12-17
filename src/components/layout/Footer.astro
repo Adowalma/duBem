@@ -19,19 +19,20 @@ import Icon from '../ui/Icon.astro';
       <div class="footer-column">
         <span class="footer-label">EXPLORAR</span>
 
-        <a href="#sobre">Sobre</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#casos">Casos possíveis</a>
-        <a href="#contribuir">Contribuir</a>
-        <a href="#organizacoes">Para organizações</a>
+        <a href="/#sobre">Sobre</a>
+        <a href="/#como-funciona">Como funciona</a>
+        <a href="/casos">Casos possíveis</a>
+        <a href="/guia">Guia do contribuidor</a>
+        <a href="/organizacoes">Para organizações</a>
       </div>
 
       <div class="footer-column">
         <span class="footer-label">CONTACTO</span>
 
         <a href="mailto:ola@dobem.ao">E-mail <span><Icon name="arrow-up-right" /></span></a>
-        <a href="#">Instagram <span><Icon name="arrow-up-right" /></span></a>
-        <a href="#">LinkedIn <span><Icon name="arrow-up-right" /></span></a>
+        {/* Passam a links quando os perfis existirem */}
+        <span class="footer-soon">Instagram, em breve</span>
+        <span class="footer-soon">LinkedIn, em breve</span>
       </div>
     </div>
   </div>
@@ -113,6 +114,11 @@ import Icon from '../ui/Icon.astro';
     font-size: 12px;
     text-decoration: none;
     transition: color 200ms ease;
+  }
+
+  .footer-soon {
+    color: #92918a;
+    font-size: 12px;
   }
 
   .footer-column a:hover {

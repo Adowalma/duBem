@@ -1,0 +1,95 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Button from '../components/ui/Button.astro';
+
+const mail = (subject: string) => `mailto:ola@dobem.ao?subject=${encodeURIComponent(subject)}`;
+
+// Regras em docs/dobem-spec-v2.md, §4, §10 e §14
+const options = [
+  {
+    title: 'Aproveitar uma proposta',
+    text: 'A ideia é validada convosco antes de avançar. Se for posta em prática, contas, domínio e dados ficam em nome da organização.',
+    action: 'Temos interesse',
+    subject: 'A nossa organização tem interesse numa proposta',
+  },
+  {
+    title: 'Pedir alterações',
+    text: 'Se algo não estiver certo ou precisar de mais cuidado, digam-nos o que deve mudar.',
+    action: 'Pedir alterações',
+    subject: 'Pedido de alteração de um caso',
+  },
+  {
+    title: 'Pedir a retirada',
+    text: 'Retiramos o caso de dobem.ao sem pedir justificação e passamos o pedido a quem o fez.',
+    action: 'Pedir a retirada',
+    subject: 'Pedido de retirada de um caso',
+  },
+];
+---
+
+<MainLayout
+  title="Para organizações — DoBem AO"
+  description="O que a tua organização pode fazer se encontrar um caso ou uma proposta sobre ela no DoBem AO."
+>
+  <div class="page">
+    <PageHeader
+      label="Para organizações"
+      intro="Os casos são conceitos independentes, feitos a partir de fontes públicas. Não implicam parceria nem aprovação."
+    >
+      A decisão <span>é vossa.</span>
+    </PageHeader>
+
+    <ul class="options">
+      {options.map((option) => (
+        <li>
+          <h2>{option.title}</h2>
+          <p>{option.text}</p>
+          <Button href={mail(option.subject)} variant="secondary">{option.action}</Button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</MainLayout>
+
+<style>
+  .options {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .options li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 170px;
+    align-items: center;
+    gap: 40px;
+    padding: 36px 0;
+    border-top: 1px solid #deded7;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(25px, 2.4vw, 34px);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+
+  .options p {
+    max-width: 470px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .options :global(.button) { text-align: center; }
+
+  @media (max-width: 760px) {
+    .options li {
+      grid-template-columns: 1fr;
+      justify-items: start;
+      gap: 16px;
+    }
+  }
+</style>

@@ -1,0 +1,165 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageHeader from '../../components/sections/PageHeader.astro';
+import CaseArt from '../../components/sections/CaseArt.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { cases } from '../../data/cases';
+
+const suggestion = `mailto:ola@dobem.ao?subject=${encodeURIComponent('Proponho uma organização')}`;
+---
+
+<MainLayout
+  title="Casos para estudar — DoBem AO"
+  description="Organizações angolanas sem fins lucrativos que podes estudar, com hipóteses ainda por validar."
+>
+  <div class="page">
+    <PageHeader
+      label="Casos"
+      intro="As ideias são hipóteses nossas, ainda por validar, sem afiliação às organizações."
+    >
+      Casos para <span>estudar.</span>
+    </PageHeader>
+
+    <ul class="case-list">
+      {cases.map((item) => (
+        <li class="case-item">
+          <CaseArt art={item.art} />
+          <div class="case-title">
+            <div>
+              <p>{item.area} · {item.status}</p>
+              <h2><a href={`/casos/${item.slug}`}>{item.organization}</a></h2>
+            </div>
+            <span class="case-arrow"><Icon name="arrow-up-right" /></span>
+          </div>
+          <p class="case-question">{item.hypothesis}</p>
+        </li>
+      ))}
+
+      <li class="case-suggest">
+        <h2>Tens outra organização em mente?</h2>
+        <p>Podes propor um caso que ainda não esteja aqui.</p>
+        <Button href={suggestion} variant="secondary">Propor organização</Button>
+      </li>
+    </ul>
+
+    <section class="published" id="propostas">
+      <h2>Propostas publicadas</h2>
+      <div>
+        <p>Ainda não há propostas publicadas. A primeira pode ser a tua.</p>
+        <Button href="/guia">Ler o guia <span><Icon name="arrow-up-right" /></span></Button>
+      </div>
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  .case-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 60px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case-item { position: relative; }
+
+  .case-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-top: 22px;
+  }
+
+  .case-title p {
+    margin: 0 0 8px;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(25px, 2.6vw, 38px);
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+
+  .case-item h2 { transition: color 180ms ease; }
+
+  .case-item:hover h2 { color: var(--color-primary); }
+
+  /* Torna todo o caso clicável */
+  .case-item h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+  }
+
+  .case-item h2 a:focus-visible { outline: none; }
+
+  .case-item h2 a:focus-visible::after {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 5px;
+  }
+
+  .case-arrow {
+    color: var(--color-primary);
+    font-size: 24px;
+  }
+
+  .case-question {
+    margin: 12px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .case-suggest {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px;
+    border: 1px dashed #b9b9b0;
+    border-radius: 28px;
+  }
+
+  .case-suggest p {
+    margin: 14px 0 28px;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  .published {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 90px;
+    padding-top: 40px;
+    border-top: 1px solid #deded7;
+  }
+
+  .published p {
+    margin: 6px 0 32px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 760px) {
+    .case-list,
+    .published { grid-template-columns: 1fr; }
+
+    .case-list { gap: 48px; }
+
+    .case-suggest { padding: 32px 24px; }
+
+    .published {
+      gap: 14px;
+      margin-top: 60px;
+    }
+  }
+</style>

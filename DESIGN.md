@@ -104,6 +104,7 @@ No entanto:
 - Não devem ser adicionados apenas para preencher espaços.
 - Devem manter coerência com a identidade.
 - Devem ser utilizados com moderação.
+- A seta indica sempre uma ligação. Não a usar como decoração.
 
 ### Cartões e separadores
 
