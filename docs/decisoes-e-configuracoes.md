@@ -25,7 +25,13 @@ D01 a D15 são de 20/11/2026.
 | D15 | Marcar **"em curso" exige nome, perfil ou contacto válido e data**; só o perfil público aparece em dobem.ao; expira 30 dias após a última actualização | Firmar o compromisso e saber quem manifestou interesse, sem casos presos indefinidamente |
 | D16 | (17/12/2026) Documentos da iniciativa em `docs/`; princípios e funcionamento no spec, pendentes e candidatos neste registo; instruções para agentes só no `AGENTS.md` e no §20 do spec | Evitar repetições que acabam por divergir |
 | D17 | (17/12/2026) A organização pode pedir **alterações ou a retirada** de um caso de dobem.ao, sem justificação | A organização pesa mais (D05); como o contacto prévio não é obrigatório, tem de poder responder depois |
-| D18 | (17/12/2026) Páginas estáticas de apoio à landing: **casos, detalhe do caso, guia, organizações e 404**. O detalhe é uma página, não uma janela sobreposta | Fechar o fluxo sem criar plataforma nem contas; cada caso precisa de um link próprio para ser partilhado |
+| D18 | (17/12/2026) Páginas estáticas de apoio à landing: **casos, detalhe do caso, guia, organizações e 404** (a página de organizações saiu com a D22). O detalhe é uma página, não uma janela sobreposta | Fechar o fluxo sem criar plataforma nem contas; cada caso precisa de um link próprio para ser partilhado |
+| D19 | (17/12/2026) Os casos **não têm ilustração própria** | Junto de um caso, o desenho parecia representar a organização ou uma solução existente; e desenhar um por caso não é sustentável |
+| D20 | (17/12/2026) A página inicial **dá contexto e não apresenta casos**: mostra exemplos ilustrados de proposta, com a necessidade geral a que respondem, e encaminha para `/casos`, onde fica a lista pedida no §17 do spec. A rever quando houver propostas publicadas | Primeiro perceber o que se pode propor, depois escolher a organização; ainda não há propostas que justifiquem destaque |
+| D21 | (17/12/2026) O site apresenta a iniciativa **pela afirmativa**, sem dizer o que ela não é. Mantém-se a etiqueta de conceito independente em cada caso | Negar uma ideia é pô-la na cabeça de quem lê |
+| D22 | (17/12/2026) A organização **entra em contacto directamente** a partir da landing e da página do caso; não há página própria para organizações | O texto da landing já diz o que pode fazer; a página era um passo a mais |
+| D23 | (17/12/2026) Para pegar num caso, o contribuidor deixa **nome e perfil ou contacto num formulário na página do caso**, com o link do post se já publicou. O estado é actualizado à mão | Não obrigar a escrever um e-mail; saber quem está em cada caso e acompanhar o percurso |
+| D24 | (17/12/2026) Cada caso apresenta os **links úteis** já encontrados no radar | Dar um ponto de partida a quem quer contribuir |
 
 ## 2. Radar de casos (folha de trabalho)
 
@@ -63,6 +69,6 @@ D01 a D15 são de 20/11/2026.
 - [ ] Confirmar que a identidade visual (`DESIGN.md`) é claramente distinta da do dobem.pt.
 - [ ] Completar a landing page: já há uma primeira versão no código; rever o conteúdo face ao §17 do spec.
 - [ ] Definir o tempo semanal disponível para a iniciativa.
-- [ ] Acrescentar a fonte pública do contexto de cada caso em `src/data/cases.ts`.
+- [ ] Escolher o serviço de formulários e definir `PUBLIC_FORM_ENDPOINT` no alojamento (D23).
 - [ ] Criar os perfis de Instagram e LinkedIn e ligá-los no rodapé.
 - [ ] Decidir a licença dos casos (por exemplo: reutilizável com crédito).

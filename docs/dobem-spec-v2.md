@@ -305,7 +305,7 @@ DIVIDIR → PRIORIZAR → CONTRIBUIÇÃO POSSÍVEL → INVESTIMENTO NECESSÁRIO
 
 1. Os primeiros casos saem no **perfil do fundador**, que define o padrão.
 2. Cada post tem um gancho para **dobem.ao** (por exemplo: "mais casos de estudo em dobem.ao").
-3. **dobem.ao**: uma landing page simples (o que é, o que não é, casos possíveis, casos publicados, como contribuir), em destaque no perfil.
+3. **dobem.ao**: uma landing page simples (o que é, casos possíveis, casos publicados, como contribuir), em destaque no perfil.
 4. Os contribuidores chegam, copiam o formato e publicam nos seus perfis.
 
 ---
@@ -465,3 +465,4 @@ Os pontos em aberto e os candidatos ao primeiro caso estão em [Decisões e conf
 - **Novo:** Guia do Contribuidor de uma página; este spec fica para o núcleo e para os agentes.
 - **17/12/2026:** a lista de pontos em aberto (§24) passa para o registo de decisões.
 - **17/12/2026:** a organização pode pedir alterações ou a retirada de um caso de dobem.ao (§10); "necessidades reais" passa a "necessidades observáveis".
+- **17/12/2026:** o site apresenta a iniciativa pela afirmativa (§17); o "não é" do §2 fica como referência interna.

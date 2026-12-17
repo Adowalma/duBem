@@ -39,10 +39,9 @@ src/
 │   │   ├── HeroVisual.astro
 │   │   ├── AboutSection.astro
 │   │   ├── HowItWorksSection.astro
-│   │   ├── CaseArt.astro
-│   │   ├── CasesSection.astro
 │   │   ├── ContributeSection.astro
-│   │   └── PageHeader.astro
+│   │   ├── PageHeader.astro
+│   │   └── ProposalExamples.astro
 │   │
 │   └── ui/
 │       ├── Button.astro
@@ -61,7 +60,6 @@ src/
     │   ├── index.astro
     │   └── [slug].astro
     ├── guia.astro
-    ├── organizacoes.astro
     └── 404.astro
 ```
 
@@ -85,7 +83,6 @@ Exemplos:
 - `casos/index.astro` — listagem de casos (`/casos`).
 - `casos/[slug].astro` — página individual de um caso (`/casos/:slug`).
 - `guia.astro` — guia do contribuidor (`/guia`). O texto vem de `docs/guia-contribuidor.md`: alterar só aí. Há links para os títulos do guia, por isso, ao mudar um título, rever esses links.
-- `organizacoes.astro` — o que uma organização pode fazer (`/organizacoes`).
 - `404.astro` — página não encontrada.
 
 As páginas devem concentrar-se na composição do conteúdo e não acumular a implementação de todos os elementos visuais.
@@ -118,7 +115,7 @@ Exemplos: `Header.astro` e `Footer.astro`.
 
 Secções que representam blocos de conteúdo de uma página.
 
-Exemplos: `HeroSection.astro`, `AboutSection.astro` e `CasesSection.astro`.
+Exemplos: `HeroSection.astro`, `AboutSection.astro` e `ProposalExamples.astro`.
 
 Cada secção deve manter a sua própria estrutura e estilos específicos, sempre que isso facilite a manutenção.
 
@@ -143,7 +140,7 @@ import MainLayout from '../layouts/MainLayout.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
 import AboutSection from '../components/sections/AboutSection.astro';
 import HowItWorksSection from '../components/sections/HowItWorksSection.astro';
-import CasesSection from '../components/sections/CasesSection.astro';
+import ProposalExamples from '../components/sections/ProposalExamples.astro';
 import ContributeSection from '../components/sections/ContributeSection.astro';
 ---
 
@@ -151,7 +148,7 @@ import ContributeSection from '../components/sections/ContributeSection.astro';
   <HeroSection />
   <AboutSection />
   <HowItWorksSection />
-  <CasesSection />
+  <ProposalExamples />
   <ContributeSection />
 </MainLayout>
 ```
@@ -226,9 +223,13 @@ const items = [
 
 Quando os dados começarem a ser utilizados em diferentes páginas ou componentes, avaliar a necessidade de os centralizar.
 
-Os casos possíveis em destaque estão em `src/data/cases.ts`, e servem a página inicial, `/casos` e `/casos/:slug`.
+Os casos possíveis estão em `src/data/cases.ts`, e servem `/casos` e `/casos/:slug`. Acrescentar um caso é só acrescentar dados: não exige ilustração nem componente próprio.
 
 Não introduzir uma camada de gestão de conteúdos sem necessidade.
+
+### Formulário do caso
+
+O site é estático. O formulário em `/casos/:slug` envia um POST para o endereço definido em `PUBLIC_FORM_ENDPOINT` (um serviço de formulários; ver `.env.example`). Sem essa variável, o botão fica desligado. O estado do caso é actualizado à mão em `cases.ts` e no radar.
 
 ## 7. Evolução da arquitectura
 

@@ -1,7 +1,6 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageHeader from '../../components/sections/PageHeader.astro';
-import CaseArt from '../../components/sections/CaseArt.astro';
 import Button from '../../components/ui/Button.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { cases } from '../../data/cases';
@@ -11,12 +10,12 @@ const suggestion = `mailto:ola@dobem.ao?subject=${encodeURIComponent('Proponho u
 
 <MainLayout
   title="Casos para estudar — DoBem AO"
-  description="Organizações angolanas sem fins lucrativos que podes estudar, com hipóteses ainda por validar."
+  description="Organizações angolanas sem fins lucrativos que podes estudar, cada uma com uma hipótese para começares."
 >
   <div class="page">
     <PageHeader
       label="Casos"
-      intro="As ideias são hipóteses nossas, ainda por validar, sem afiliação às organizações."
+      intro="Cada caso traz uma hipótese nossa: um ponto de partida para o teu estudo."
     >
       Casos para <span>estudar.</span>
     </PageHeader>
@@ -24,29 +23,31 @@ const suggestion = `mailto:ola@dobem.ao?subject=${encodeURIComponent('Proponho u
     <ul class="case-list">
       {cases.map((item) => (
         <li class="case-item">
-          <CaseArt art={item.art} />
-          <div class="case-title">
-            <div>
-              <p>{item.area} · {item.status}</p>
-              <h2><a href={`/casos/${item.slug}`}>{item.organization}</a></h2>
-            </div>
-            <span class="case-arrow"><Icon name="arrow-up-right" /></span>
+          <div>
+            <p class="case-meta">{item.area} · {item.status}</p>
+            <h2><a href={`/casos/${item.slug}`}>{item.organization}</a></h2>
           </div>
-          <p class="case-question">{item.hypothesis}</p>
+          <div>
+            <p class="case-meta">Hipótese por validar</p>
+            <p class="case-question">{item.hypothesis}</p>
+          </div>
+          <span class="case-arrow"><Icon name="arrow-up-right" /></span>
         </li>
       ))}
-
-      <li class="case-suggest">
-        <h2>Tens outra organização em mente?</h2>
-        <p>Podes propor um caso que ainda não esteja aqui.</p>
-        <Button href={suggestion} variant="secondary">Propor organização</Button>
-      </li>
     </ul>
+
+    <div class="case-suggest">
+      <div>
+        <h2>Tens outra organização em mente?</h2>
+        <p>Propõe-na como novo caso.</p>
+      </div>
+      <Button href={suggestion} variant="secondary">Propor organização</Button>
+    </div>
 
     <section class="published" id="propostas">
       <h2>Propostas publicadas</h2>
       <div>
-        <p>Ainda não há propostas publicadas. A primeira pode ser a tua.</p>
+        <p>A primeira pode ser a tua.</p>
         <Button href="/guia">Ler o guia <span><Icon name="arrow-up-right" /></span></Button>
       </div>
     </section>
@@ -55,26 +56,22 @@ const suggestion = `mailto:ola@dobem.ao?subject=${encodeURIComponent('Proponho u
 
 <style>
   .case-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 60px 32px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .case-item { position: relative; }
-
-  .case-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 20px;
-    margin-top: 22px;
+  .case-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    gap: 40px;
+    padding: 36px 0;
+    border-top: 1px solid #deded7;
   }
 
-  .case-title p {
-    margin: 0 0 8px;
+  .case-meta {
+    margin: 0 0 10px;
     color: var(--color-muted);
     font-size: 13px;
   }
@@ -97,39 +94,41 @@ const suggestion = `mailto:ola@dobem.ao?subject=${encodeURIComponent('Proponho u
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 28px;
   }
 
   .case-item h2 a:focus-visible { outline: none; }
 
   .case-item h2 a:focus-visible::after {
     outline: 2px solid var(--color-primary);
-    outline-offset: 5px;
+    outline-offset: -2px;
   }
 
   .case-arrow {
+    align-self: center;
     color: var(--color-primary);
     font-size: 24px;
   }
 
   .case-question {
-    margin: 12px 0 0;
-    font-size: 16px;
-    line-height: 1.5;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.4;
+    text-wrap: balance;
   }
 
   .case-suggest {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 40px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    margin-top: 24px;
+    padding: 36px 40px;
     border: 1px dashed #b9b9b0;
     border-radius: 28px;
   }
 
   .case-suggest p {
-    margin: 14px 0 28px;
+    margin: 10px 0 0;
     color: var(--color-muted);
     font-size: 15px;
   }
@@ -150,12 +149,26 @@ const suggestion = `mailto:ola@dobem.ao?subject=${encodeURIComponent('Proponho u
   }
 
   @media (max-width: 760px) {
-    .case-list,
     .published { grid-template-columns: 1fr; }
 
-    .case-list { gap: 48px; }
+    .case-item {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      padding: 28px 0;
+    }
 
-    .case-suggest { padding: 32px 24px; }
+    .case-item > div { grid-column: 1; }
+
+    .case-arrow {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+
+    .case-suggest {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 32px 24px;
+    }
 
     .published {
       gap: 14px;

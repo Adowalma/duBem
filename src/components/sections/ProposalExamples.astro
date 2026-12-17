@@ -1,122 +1,303 @@
 ---
-// Esboços da ideia de cada caso. São ilustrativos: não representam propostas existentes.
-// Só contorno, sem botões nem campos com texto, para não parecerem uma interface clicável.
-interface Props {
-  art: 'ficha' | 'comunidade' | 'apoio';
-}
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
 
-const { art } = Astro.props;
+// Formatos de proposta e a necessidade a que cada um responde, para dar contexto antes da lista de casos.
+// É um conjunto fixo e genérico: não associar estes desenhos a casos nem a organizações.
+// notes: linhas de texto, posição e traço até ao elemento do desenho
+const examples = [
+  {
+    id: 'ficha',
+    proposal: 'Uma ficha clara',
+    need: 'Para informação dispersa',
+    description: 'Junta o essencial num só sítio, fácil de encontrar e de manter.',
+    notes: [
+      { lines: ['Pesquisa', 'num só campo'], x: 548, y: 112, line: 'M536 112H462' },
+      { lines: ['Quem é, o que', 'faz e onde está'], x: 42, y: 262, line: 'M190 262H276' },
+    ],
+  },
+  {
+    id: 'conversa',
+    proposal: 'Um espaço de conversa',
+    need: 'Para dúvidas que se repetem',
+    description: 'Deixa perguntas e respostas à vista, para servirem a quem vier depois.',
+    notes: [
+      { lines: ['Perguntas de', 'quem precisa'], x: 44, y: 172, line: 'M176 172H232' },
+      { lines: ['Respostas de', 'quem percebe'], x: 558, y: 256, line: 'M546 256H486' },
+    ],
+  },
+  {
+    id: 'caminhos',
+    proposal: 'Uma página com caminhos',
+    need: 'Para quem procura apoio',
+    description: 'Começa numa pergunta simples e leva cada pessoa ao sítio certo.',
+    notes: [
+      { lines: ['Uma pergunta', 'para começar'], x: 48, y: 152, line: 'M188 152H312' },
+      { lines: ['Caminhos', 'claros'], x: 556, y: 262, line: 'M544 262H446' },
+    ],
+  },
+];
 
 const hexagon = 'M-13-92.5Q0-100 13-92.5L73.6-57.5Q86.6-50 86.6-35V35Q86.6 50 73.6 57.5L13 92.5Q0 100-13 92.5L-73.6 57.5Q-86.6 50-86.6 35V-35Q-86.6-50-73.6-57.5Z';
-
-// Notas à volta do desenho: linhas de texto, posição e traço até ao elemento
-const notes = {
-  ficha: [
-    { lines: ['Pesquisa', 'num só campo'], x: 548, y: 112, line: 'M536 112H462' },
-    { lines: ['Quem é, o que', 'faz e onde está'], x: 42, y: 262, line: 'M190 262H276' },
-  ],
-  comunidade: [
-    { lines: ['Histórias na', 'primeira pessoa'], x: 34, y: 172, line: 'M188 172H232' },
-    { lines: ['Respostas de', 'quem percebe'], x: 558, y: 256, line: 'M546 256H486' },
-  ],
-  apoio: [
-    { lines: ['Uma pergunta', 'para começar'], x: 48, y: 152, line: 'M188 152H312' },
-    { lines: ['Caminhos', 'claros'], x: 556, y: 262, line: 'M544 262H446' },
-  ],
-}[art];
 ---
 
-<div class="case-stage">
-<svg class="case-art" viewBox="0 0 720 460" aria-hidden="true">
-  <g transform="rotate(-3 360 230)">
-    {art === 'ficha' && (
-      <g>
-        <rect class="sheet" x="226" y="44" width="268" height="380" rx="10" />
-        <rect class="line" x="252" y="90" width="216" height="38" rx="19" />
-        <circle class="line" cx="274" cy="108" r="6" />
-        <path class="line" d="m279 113 5 5" />
-        <rect class="line" x="252" y="152" width="216" height="186" rx="12" />
-        <path class="lime" d={hexagon} transform="translate(294 200) scale(.28)" />
-        <path class="line" d="M334 192H440M334 210H404M276 254H444M276 274H420" />
-        <rect class="line" x="276" y="298" width="58" height="20" rx="10" />
-        <rect class="line" x="344" y="298" width="44" height="20" rx="10" />
-        <path class="line dashed" d="M252 424V374a12 12 0 0 1 12-12H456a12 12 0 0 1 12 12V424" />
-      </g>
-    )}
+<section class="examples" id="exemplos">
+  <div class="section-top">
+    <span class="section-label">03 — EXEMPLOS</span>
+    <span class="section-note">O MÍNIMO ÚTIL</span>
+  </div>
 
-    {art === 'comunidade' && (
-      <g>
-        <rect class="sheet" x="214" y="44" width="292" height="380" rx="10" />
-        <path class="line" d="M240 84H330M434 84H480" />
-        <path class="lime" d={hexagon} transform="translate(262 172) scale(.26)" />
-        <rect class="line" x="298" y="130" width="168" height="80" rx="14" />
-        <path class="line" d="M318 158H440M318 182H404" />
-        <path class="blue" d={hexagon} transform="translate(458 262) scale(.26)" />
-        <rect class="line" x="254" y="230" width="168" height="64" rx="14" />
-        <path class="line" d="M274 252H398M274 272H350" />
-        <path class="line" d={hexagon} transform="translate(262 350) scale(.26)" vector-effect="non-scaling-stroke" />
-        <rect class="line dashed" x="298" y="314" width="168" height="72" rx="14" />
-      </g>
-    )}
+  <div class="examples-heading" data-reveal>
+    <h2>O que podes <br /><span>propor.</span></h2>
+    <p>
+      Uma ideia pequena já pode ser útil. Escolhe um exemplo
+      e vê como pode ajudar.
+    </p>
+  </div>
 
-    {art === 'apoio' && (
-      <g>
-        <rect class="sheet" x="254" y="36" width="212" height="392" rx="28" />
-        <path class="line" d="M340 58H380" />
-        <path class="lime" d={hexagon} transform="translate(360 142) scale(.46)" />
-        <path class="line" d="M351 133a9 9 0 1 1 13 8c-3 2-4 4-4 8M360 158v.5" />
-        <rect class="line" x="280" y="212" width="160" height="42" rx="10" />
-        <rect class="line" x="280" y="266" width="160" height="42" rx="10" />
-        <rect class="line" x="280" y="320" width="160" height="42" rx="10" />
-        <path class="line" d="M298 233H372M298 287H356M298 341H384M280 392H400" />
-      </g>
-    )}
-  </g>
+  <div class="examples-picker" style={`--examples: ${examples.length}`}>
+    <div class="options" role="radiogroup" aria-label="Escolhe um exemplo de proposta">
+      {examples.map((item, index) => (
+        <div class="example">
+          <label class="option">
+            <input type="radio" name="exemplo" value={item.id} checked={index === 0} />
+            <span class="need">{item.need}</span>
+            <span class="proposal">{item.proposal}</span>
+          </label>
 
-  {notes.map((note) => (
-    <g>
-      <path class="leader" d={note.line} />
-      {note.lines.map((text, index) => (
-        <text x={note.x} y={note.y - 5 + index * 23}>{text}</text>
+          <figure class="sketch">
+            <div class="stage">
+              <svg viewBox="0 0 720 460" aria-hidden="true">
+                <g transform="rotate(-3 360 230)">
+                  {item.id === 'ficha' && (
+                    <g>
+                      <rect class="sheet" x="226" y="44" width="268" height="380" rx="10" />
+                      <rect class="line" x="252" y="90" width="216" height="38" rx="19" />
+                      <circle class="line" cx="274" cy="108" r="6" />
+                      <path class="line" d="m279 113 5 5" />
+                      <rect class="line" x="252" y="152" width="216" height="186" rx="12" />
+                      <path class="lime" d={hexagon} transform="translate(294 200) scale(.28)" />
+                      <path class="line" d="M334 192H440M334 210H404M276 254H444M276 274H420" />
+                      <rect class="line" x="276" y="298" width="58" height="20" rx="10" />
+                      <rect class="line" x="344" y="298" width="44" height="20" rx="10" />
+                      <path class="line dashed" d="M252 424V374a12 12 0 0 1 12-12H456a12 12 0 0 1 12 12V424" />
+                    </g>
+                  )}
+
+                  {item.id === 'conversa' && (
+                    <g>
+                      <rect class="sheet" x="214" y="44" width="292" height="380" rx="10" />
+                      <path class="line" d="M240 84H330M434 84H480" />
+                      <path class="lime" d={hexagon} transform="translate(262 172) scale(.26)" />
+                      <rect class="line" x="298" y="130" width="168" height="80" rx="14" />
+                      <path class="line" d="M318 158H440M318 182H404" />
+                      <path class="blue" d={hexagon} transform="translate(458 262) scale(.26)" />
+                      <rect class="line" x="254" y="230" width="168" height="64" rx="14" />
+                      <path class="line" d="M274 252H398M274 272H350" />
+                      <path class="line" d={hexagon} transform="translate(262 350) scale(.26)" vector-effect="non-scaling-stroke" />
+                      <rect class="line dashed" x="298" y="314" width="168" height="72" rx="14" />
+                    </g>
+                  )}
+
+                  {item.id === 'caminhos' && (
+                    <g>
+                      <rect class="sheet" x="254" y="36" width="212" height="392" rx="28" />
+                      <path class="line" d="M340 58H380" />
+                      <path class="lime" d={hexagon} transform="translate(360 142) scale(.46)" />
+                      <path class="line" d="M351 133a9 9 0 1 1 13 8c-3 2-4 4-4 8M360 158v.5" />
+                      <rect class="line" x="280" y="212" width="160" height="42" rx="10" />
+                      <rect class="line" x="280" y="266" width="160" height="42" rx="10" />
+                      <rect class="line" x="280" y="320" width="160" height="42" rx="10" />
+                      <path class="line" d="M298 233H372M298 287H356M298 341H384M280 392H400" />
+                    </g>
+                  )}
+                </g>
+
+                <g class="notes">
+                  {item.notes.map((note) => (
+                    <g>
+                      <path class="leader" d={note.line} pathLength="1" />
+                      {note.lines.map((text, line) => (
+                        <text x={note.x} y={note.y - 5 + line * 23}>{text}</text>
+                      ))}
+                    </g>
+                  ))}
+                </g>
+              </svg>
+            </div>
+
+            <figcaption>{item.description}</figcaption>
+          </figure>
+        </div>
       ))}
-    </g>
-  ))}
-</svg>
-<span class="case-sketch">Esboço ilustrativo</span>
-</div>
+    </div>
+
+    <div class="all-cases">
+      <Button href="/casos">Ver todos os casos <span><Icon name="arrow-up-right" /></span></Button>
+    </div>
+  </div>
+</section>
 
 <style>
-  .case-stage {
+  .examples {
+    width: min(1440px, calc(100% - 112px));
+    margin: 0 auto;
+    padding: 100px 0 85px;
+    border-top: 1px solid #deded7;
+  }
+
+  .section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .section-label,
+  .section-note {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  .section-note { color: var(--color-muted); }
+
+  .examples-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin: 65px 0 55px;
+  }
+
+  .examples-heading h2 {
+    flex-shrink: 0;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(55px, 9vw, 120px);
+    line-height: 0.85;
+    letter-spacing: -0.085em;
+  }
+
+  .examples-heading h2 span { color: var(--color-primary); }
+
+  .examples-heading > p {
+    max-width: 370px;
+    margin: 0 0 5px;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* Propostas à esquerda, um só esboço à direita. As duas colunas partilham as linhas da grelha, para a
+     última linha da lista coincidir com o fundo do painel, e o botão com a legenda.
+     Em ecrãs pequenos, o esboço abre por baixo da proposta. */
+  .examples-picker {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    grid-template-rows: repeat(var(--examples), auto) auto;
+    column-gap: 72px;
+  }
+
+  .options,
+  .example { display: contents; }
+
+  .option {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    grid-column: 1;
+    padding: 34px 0;
+    border-bottom: 1px solid #deded7;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: color 180ms ease;
+  }
+
+  .example:first-child .option {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .proposal {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(25px, 2.5vw, 36px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+
+  .need {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  .option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .option:hover { color: var(--color-dark); }
+
+  /* A preto, para o azul ficar só no título. A linha mantém-se discreta. */
+  .option:has(:checked) { color: var(--color-dark); }
+
+  .option:has(:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 6px;
+  }
+
+  .sketch {
+    display: none;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin: 0;
+  }
+
+  .example:has(:checked) .sketch {
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    grid-row: 1 / -2;
     overflow: hidden;
     border-radius: 28px;
     background: #eaeae3;
   }
 
-  .case-sketch {
-    position: absolute;
-    top: 18px;
-    left: 22px;
-    color: #62625c;
-    font-size: 12px;
-  }
-
-  @media (max-width: 600px) {
-    .case-stage { border-radius: 20px; }
-
-    .case-sketch {
-      position: static;
-      display: block;
-      padding: 0 16px 14px;
-    }
-  }
-
-  .case-art {
+  svg {
     display: block;
     width: 100%;
     height: auto;
-    pointer-events: none;
     user-select: none;
+  }
+
+  figcaption {
+    grid-row: -2;
+    align-self: center;
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .all-cases {
+    display: flex;
+    grid-column: 1;
+    grid-row: -2;
+    align-self: center;
+    justify-self: start;
+    margin-top: 24px;
   }
 
   text {
@@ -140,5 +321,63 @@ const notes = {
 
   .dashed { stroke-dasharray: 2 7; }
 
-  .leader { stroke: var(--color-primary); }
+  .leader {
+    stroke: var(--color-primary);
+    stroke-dasharray: 1;
+  }
+
+  /* Ao escolher, o desenho entra e os traços ligam cada nota ao seu elemento */
+  @media (prefers-reduced-motion: no-preference) {
+    .sketch { animation: sketch-in 300ms ease-out; }
+    .leader { animation: leader-in 450ms 150ms ease-out backwards; }
+  }
+
+  @keyframes sketch-in { from { opacity: 0; } }
+  @keyframes leader-in { from { stroke-dashoffset: 1; } }
+
+  @media (max-width: 900px) {
+    .examples-picker,
+    .options,
+    .example { display: block; }
+
+    .option { display: block; }
+
+    .example:has(:checked) .sketch { display: block; }
+
+    .option:has(:checked) { border-color: transparent; }
+
+    .sketch { padding-bottom: 36px; }
+
+    .option { padding: 26px 0; }
+
+    .all-cases { margin-top: 32px; }
+  }
+
+  @media (max-width: 760px) {
+    .examples {
+      width: calc(100% - 40px);
+      padding: 70px 0;
+    }
+
+    .section-note { display: none; }
+
+    .examples-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 25px;
+      margin: 50px 0 40px;
+    }
+  }
+
+  /* As notas ficariam ilegíveis: amplia o desenho e deixa a explicação à legenda */
+  @media (max-width: 600px) {
+    .notes { display: none; }
+
+    .stage { border-radius: 20px; }
+
+    svg {
+      width: 150%;
+      margin-left: -25%;
+    }
+  }
 </style>

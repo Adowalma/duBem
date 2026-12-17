@@ -1,6 +1,5 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
-import CaseArt from '../../components/sections/CaseArt.astro';
 import Button from '../../components/ui/Button.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { cases, type Case } from '../../data/cases';
@@ -27,15 +26,14 @@ const openQuestions = [
   'Que solução seria proporcional?',
 ];
 
-// Marcar "em curso" exige nome, perfil ou contacto válido e data (D15)
-const subject = encodeURIComponent(`Quero estudar o caso: ${item.organization}`);
-const body = encodeURIComponent('Nome:\r\nPerfil ou contacto (LinkedIn, Behance, GitHub, portfólio...):\r\nData de início:\r\n');
-const studyLink = `mailto:ola@dobem.ao?subject=${subject}&body=${body}`;
+// Destino do formulário (ARCHITECTURE.md, §6). Sem ele, o envio fica desligado
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
+const contact = `mailto:ola@dobem.ao?subject=${encodeURIComponent(`Sou da organização: ${item.organization}`)}`;
 ---
 
 <MainLayout
   title={`${item.organization} — DoBem AO`}
-  description={`${item.hypothesis} Um caso para estudar, ainda por validar e sem afiliação à organização.`}
+  description={`${item.hypothesis} Uma hipótese por validar, aberta a quem a quiser estudar.`}
 >
   <article class="page">
     <header class="case-header">
@@ -44,18 +42,18 @@ const studyLink = `mailto:ola@dobem.ao?subject=${subject}&body=${body}`;
     </header>
 
     <div class="case-intro">
-      <CaseArt art={item.art} />
-
-      <div class="case-summary">
+      <div>
         <p class="case-label">Hipótese por validar</p>
         <p class="case-question">{item.hypothesis}</p>
+      </div>
 
+      <div>
         <div class="case-actions">
-          <Button href={studyLink}>Quero estudar este caso <span><Icon name="arrow-up-right" /></span></Button>
+          <Button href="#participar">Vou estudar este caso <span><Icon name="arrow-up-right" /></span></Button>
           <Button href="/guia" variant="secondary">Ler o guia</Button>
         </div>
         <p class="case-hint">
-          Abre um e-mail para indicares nome, perfil e data de início. Assim o caso fica marcado como em curso.
+          Deixa o teu nome e um contacto para sabermos que já há alguém neste caso.
         </p>
       </div>
     </div>
@@ -65,9 +63,15 @@ const studyLink = `mailto:ola@dobem.ao?subject=${subject}&body=${body}`;
         <dt>O que sabemos</dt>
         <dd>
           {item.context}
-          <small>
-            {item.source ? <a href={item.source.url}>Fonte: {item.source.label}</a> : 'Fonte por acrescentar.'}
-          </small>
+        </dd>
+      </div>
+
+      <div>
+        <dt>Links úteis</dt>
+        <dd>
+          <ul class="case-links">
+            {item.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener">{link.label}</a></li>)}
+          </ul>
         </dd>
       </div>
 
@@ -94,9 +98,37 @@ const studyLink = `mailto:ola@dobem.ao?subject=${subject}&body=${body}`;
       </div>
     </dl>
 
+    <section class="join" id="participar">
+      <div>
+        <h2>Estás neste caso?</h2>
+        <p>
+          Diz-nos quem és, para marcarmos o caso como em curso e acompanharmos o percurso.
+          Se já publicaste, junta o link. Em dobem.ao só aparece o perfil público.
+        </p>
+      </div>
+
+      <form action={endpoint} method="post">
+        <input type="hidden" name="caso" value={item.organization} />
+        <label>
+          Nome
+          <input name="nome" autocomplete="name" required />
+        </label>
+        <label>
+          Perfil ou e-mail
+          <input name="contacto" placeholder="LinkedIn, Behance, GitHub, portfólio ou e-mail" required />
+        </label>
+        <label>
+          Link do post (se já publicaste)
+          <input name="post" type="url" placeholder="https://" />
+        </label>
+        <button type="submit" disabled={!endpoint}>Enviar</button>
+        {!endpoint && <p>O envio ainda não está ligado.</p>}
+      </form>
+    </section>
+
     <p class="case-disclaimer">
       Conceito independente, não oficial, sem afiliação à organização.
-      És da organização? <a href="/organizacoes">Vê o que podes fazer.</a>
+      És da organização? <a href={contact}>Entra em contacto.</a>
     </p>
 
     <a class="next-case" href={`/casos/${next.slug}`}>
@@ -137,24 +169,29 @@ const studyLink = `mailto:ola@dobem.ao?subject=${subject}&body=${body}`;
 
   .case-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
     gap: 64px;
+    padding: 48px;
+    border-radius: 28px;
+    background: var(--color-primary);
+    color: white;
   }
 
+  .case-intro :global(.button:focus-visible) { outline-color: white; }
+
   .case-label {
-    margin: 0 0 10px;
-    color: var(--color-muted);
+    margin: 0 0 14px;
     font-size: 13px;
   }
 
   .case-question {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(27px, 2.9vw, 42px);
+    font-size: clamp(32px, 4.4vw, 64px);
     font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -0.055em;
+    line-height: 1.02;
+    letter-spacing: -0.06em;
     text-wrap: balance;
   }
 
@@ -162,13 +199,11 @@ const studyLink = `mailto:ola@dobem.ao?subject=${subject}&body=${body}`;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 34px;
   }
 
   .case-hint {
     max-width: 380px;
     margin: 20px 0 0;
-    color: var(--color-muted);
     font-size: 13px;
     line-height: 1.6;
   }
@@ -209,6 +244,76 @@ const studyLink = `mailto:ola@dobem.ao?subject=${subject}&body=${body}`;
   dd ul {
     margin: 0;
     padding-left: 18px;
+  }
+
+  .case-links a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .join {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 32px;
+    padding: 40px 0 60px;
+    border-top: 1px solid #deded7;
+    scroll-margin-top: 30px;
+  }
+
+  .join h2 {
+    margin: 0 0 12px;
+    font-family: var(--font-heading);
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+
+  .join p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  form {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+    max-width: 620px;
+  }
+
+  label {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  input {
+    padding: 13px 16px;
+    border: 1px solid #b9b9b0;
+    border-radius: 12px;
+    background: white;
+    font: inherit;
+    font-weight: 400;
+  }
+
+  form button {
+    padding: 14px 30px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .case-disclaimer {
@@ -257,13 +362,20 @@ const studyLink = `mailto:ola@dobem.ao?subject=${subject}&body=${body}`;
 
     .case-intro {
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: 40px;
     }
 
     .case-facts { margin-top: 55px; }
+
+    .join { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 600px) {
+    .case-intro {
+      padding: 28px 24px;
+      border-radius: 20px;
+    }
+
     .case-facts > div {
       grid-template-columns: 1fr;
       gap: 8px;

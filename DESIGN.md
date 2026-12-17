@@ -90,6 +90,12 @@ Não utilizar fotografias de crianças ou beneficiários como elementos decorati
 
 Nos casos de estudo, usar imagens de banco, ilustrações ou dados fictícios e mostrar de forma visível a etiqueta "Conceito independente, não oficial, sem afiliação à organização." (§10 do `docs/dobem-spec-v2.md`).
 
+Antes de haver uma proposta publicada, o caso apresenta-se só com texto (organização, hipótese e competências). Não criar uma ilustração para cada caso: parece mostrar uma solução que ainda não existe e não é sustentável à medida que surgem casos.
+
+A página inicial dá contexto e encaminha para `/casos`; não apresenta casos. Os esboços de `ProposalExamples.astro` mostram formatos de proposta e a necessidade geral a que respondem, nunca uma organização.
+
+O fundo da página mantém-se claro entre secções: a cor fica dentro das peças e o fundo escuro a toda a largura é só do rodapé.
+
 No hero, a fotografia mostra pessoas adultas a criar ou a planear. O título sobrepõe-se à imagem de propósito: escolher fotografias com uma zona clara e calma onde o texto passa, sem rostos nem mãos por baixo.
 
 Creditar o autor e a licença quando a fotografia o exigir.
@@ -161,6 +167,8 @@ A comunicação deve manter um tom:
 
 Utilizar português de Portugal, respeitando a realidade e o contexto angolano.
 
+Apresentar o DoBem AO pela afirmativa: dizer o que é, o que faz e o que a pessoa pode fazer. Não o definir pelo que não é ("não somos uma agência"), porque isso põe na cabeça de quem lê precisamente a ideia que se quer evitar. Excepção: a etiqueta obrigatória dos casos (§10 do spec) e as regras práticas do guia.
+
 Evitar:
 
 - Linguagem excessivamente institucional.
@@ -170,6 +178,18 @@ Evitar:
 - Termos técnicos sem necessidade.
 
 O conteúdo deve explicar o que está a ser apresentado sem exagerar a importância ou o alcance de uma iniciativa.
+
+Na página inicial, cada secção responde a uma só pergunta, para se completarem sem se repetirem:
+
+| Secção        | Pergunta                                                        |
+| ------------- | --------------------------------------------------------------- |
+| Hero          | O que me convidam a fazer?                                      |
+| Sobre         | O que é e quem ganha?                                           |
+| Como funciona | Que passos sigo e qual depende da organização?                  |
+| Exemplos      | Que forma pode ter uma proposta?                                |
+| Participa     | Em que condições participo? E se eu for de uma organização?     |
+
+A vantagem para os dois lados (o que ganha quem contribui e o que ganha a organização) é o principal argumento: pode e deve aparecer em mais do que uma secção. Nos restantes textos, verificar se outra secção já o diz.
 
 ## 8. Consistência entre páginas
 
