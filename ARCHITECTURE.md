@@ -39,6 +39,7 @@ src/
 │   │   ├── HeroVisual.astro
 │   │   ├── AboutSection.astro
 │   │   ├── HowItWorksSection.astro
+│   │   ├── CaseArt.astro
 │   │   ├── CasesSection.astro
 │   │   └── ContributeSection.astro
 │   │

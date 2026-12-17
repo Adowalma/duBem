@@ -1,12 +1,14 @@
 ---
+import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+import CaseArt from './CaseArt.astro';
 import { cases } from '../../data/cases';
 ---
 
 <section class="cases" id="casos">
   <div class="section-top">
     <span class="section-label">03 — CASOS POSSÍVEIS</span>
-    <span class="section-note">PARA ESTUDAR E PROPOR</span>
+    <span class="section-note">COMEÇA PELO PASSO 01</span>
   </div>
 
   <div class="cases-heading" data-reveal>
@@ -18,41 +20,42 @@ import { cases } from '../../data/cases';
     </p>
   </div>
 
-  <div class="cases-grid">
-    {cases.map((item) => (
-      <article class="case-card">
-        <div class="case-top">
-          <span class="case-area">{item.area}</span>
-          <span class="case-status">{item.status}</span>
-        </div>
+  <div class="cases-picker" role="radiogroup" aria-label="Escolhe um caso" style={`--cases: ${cases.length}`}>
+    {cases.map((item, index) => (
+      <div class="case">
+        <label class="case-option">
+          <input type="radio" name="caso" value={item.id} checked={index === 0} />
+          <span class="case-area">
+            {item.area}
+            {item.status !== 'Sem proposta ainda' && <> · {item.status}</>}
+          </span>
+          <span class="case-name">{item.organization}</span>
+          <span class="case-toggle" aria-hidden="true">
+            <span class="toggle-off">Ver ideia</span>
+            <span class="toggle-on">A ver</span>
+          </span>
+        </label>
 
-        <h3>{item.organization}</h3>
-        <p class="case-context">{item.context}</p>
+        <article class="case-panel" aria-label={item.organization}>
+          <div class="case-stage">
+            <CaseArt art={item.art} />
+            <span class="case-sketch">Esboço ilustrativo</span>
+          </div>
 
-        <p class="case-hypothesis">
-          <strong>Hipótese</strong>
-          {item.hypothesis}
-        </p>
+          <div class="case-idea">
+            <div>
+              <p class="case-label">Hipótese por validar</p>
+              <h3>{item.hypothesis}</h3>
+            </div>
 
-        <div class="case-bottom">
-          <p class="case-skills">
-            <span>Competências úteis</span>
-            {item.skills.join(' · ')}
-          </p>
-
-          <a
-            class="case-link"
-            href={`mailto:ola@dobem.ao?subject=${encodeURIComponent(`Quero estudar o caso: ${item.organization}`)}`}
-            aria-label={`Escolher o caso ${item.organization}`}
-          >
-            <Icon name="arrow-up-right" />
-          </a>
-        </div>
-      </article>
+            <Button href={`mailto:ola@dobem.ao?subject=${encodeURIComponent(`Quero estudar o caso: ${item.organization}`)}`}>
+              Estudar este caso <span><Icon name="arrow-up-right" /></span>
+            </Button>
+          </div>
+        </article>
+      </div>
     ))}
-  </div>
 
-  <div class="cases-footer">
     {/* Passa a link para /casos quando a página da lista existir */}
     <span class="all-cases">Ver todos os casos <small>EM BREVE</small></span>
   </div>
@@ -108,111 +111,150 @@ import { cases } from '../../data/cases';
     line-height: 1.8;
   }
 
-  .cases-grid {
+  /* Nomes à esquerda, um só painel à direita. Em ecrãs pequenos, o painel abre por baixo do nome. */
+  .cases-picker {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    grid-template-rows: repeat(var(--cases), auto) 1fr;
+    column-gap: 72px;
   }
 
-  .case-card {
-    display: flex;
-    flex-direction: column;
-    min-height: 390px;
-    padding: 26px;
-    background: #eaeae3;
-    transition: background 180ms ease;
-  }
+  .case { display: contents; }
 
-  .case-card:hover { background: var(--color-accent); }
-
-  .case-card:hover :is(.case-status, .case-skills span) { color: var(--color-dark); }
-
-  .case-top,
-  .case-bottom {
-    display: flex;
-    justify-content: space-between;
+  .case-option {
+    position: relative;
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 12px;
+    gap: 8px 24px;
+    padding: 26px 0;
+    border-bottom: 1px solid #deded7;
+    cursor: pointer;
+  }
+
+  .case:first-child .case-option { padding-top: 0; }
+
+  .case-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .case-option:has(:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 6px;
   }
 
   .case-area {
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .case-status {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12px;
+    grid-column: 1 / -1;
     color: var(--color-muted);
-  }
-
-  .case-status::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-primary);
-  }
-
-  .case-card h3 {
-    margin: 45px 0 12px;
-    font-family: var(--font-heading);
-    font-size: clamp(25px, 2.3vw, 32px);
-    line-height: 1.05;
-    letter-spacing: -0.05em;
-  }
-
-  .case-context,
-  .case-hypothesis {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  .case-hypothesis { margin: 20px 0 30px; }
-
-  .case-hypothesis strong {
-    display: block;
-    color: var(--color-primary);
-    font-size: 12px;
-  }
-
-  .case-bottom { margin-top: auto; }
-
-  .case-skills {
-    margin: 0;
     font-size: 13px;
+  }
+
+  .case-name {
+    font-family: var(--font-heading);
+    font-size: clamp(25px, 2.7vw, 40px);
     font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+    transition: color 180ms ease;
   }
 
-  .case-skills span {
-    display: block;
-    font-size: 11px;
-    font-weight: 400;
-    color: var(--color-muted);
+  .case-option:has(:checked) .case-name { color: var(--color-primary); }
+
+  .case-toggle {
+    min-width: 88px;
+    padding: 11px 16px;
+    border: 1px solid #b9b9b0;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    transition: background 180ms ease, border-color 180ms ease;
   }
 
-  .case-link {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
+  .case-option:hover .case-toggle {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  .case-option:has(:checked) .case-toggle {
+    border-color: var(--color-primary);
     background: var(--color-primary);
     color: white;
-    font-size: 19px;
   }
 
-  .cases-footer {
+  .toggle-on,
+  .case-option:has(:checked) .toggle-off { display: none; }
+
+  .case-option:has(:checked) .toggle-on { display: inline; }
+
+  .case-panel {
+    display: none;
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  .case:has(:checked) .case-panel { display: block; }
+
+  .case-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    background: #eaeae3;
+  }
+
+  .case-sketch {
+    position: absolute;
+    top: 18px;
+    left: 22px;
+    color: #62625c;
+    font-size: 12px;
+  }
+
+  .case-idea {
     display: flex;
-    justify-content: flex-end;
-    margin-top: 30px;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-top: 24px;
+  }
+
+  .case-label {
+    margin: 0 0 6px;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  .case-idea h3 {
+    max-width: 400px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 1.9vw, 27px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .case-idea :global(.button) { flex-shrink: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .case-panel { animation: case-in 350ms ease-out; }
+  }
+
+  @keyframes case-in {
+    from { opacity: 0; translate: 0 10px; }
   }
 
   .all-cases {
+    grid-column: 1;
+    align-self: end;
+    padding-top: 26px;
     color: var(--color-muted);
     font-size: 13px;
     font-weight: 700;
@@ -225,11 +267,31 @@ import { cases } from '../../data/cases';
   }
 
   @media (max-width: 900px) {
-    .cases-grid { grid-template-columns: 1fr; }
+    .cases-picker { display: block; }
 
-    .case-card { min-height: 0; }
+    .case { display: block; }
 
-    .case-card h3 { margin-top: 30px; }
+    .case-panel { padding: 24px 0 40px; }
+
+    .case:has(:checked) .case-option { border-bottom: 0; }
+
+    .all-cases { display: block; }
+  }
+
+  @media (max-width: 600px) {
+    .case-stage { border-radius: 20px; }
+
+    .case-sketch {
+      position: static;
+      display: block;
+      padding: 0 16px 14px;
+    }
+
+    .case-idea {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
   }
 
   @media (max-width: 760px) {

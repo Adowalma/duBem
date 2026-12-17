@@ -1,0 +1,116 @@
+---
+// Esboços da ideia de cada caso. São ilustrativos: não representam propostas existentes.
+// Só contorno, sem botões nem campos com texto, para não parecerem uma interface clicável.
+interface Props {
+  art: 'ficha' | 'comunidade' | 'apoio';
+}
+
+const { art } = Astro.props;
+
+const hexagon = 'M-13-92.5Q0-100 13-92.5L73.6-57.5Q86.6-50 86.6-35V35Q86.6 50 73.6 57.5L13 92.5Q0 100-13 92.5L-73.6 57.5Q-86.6 50-86.6 35V-35Q-86.6-50-73.6-57.5Z';
+
+// Notas à volta do desenho: linhas de texto, posição e traço até ao elemento
+const notes = {
+  ficha: [
+    { lines: ['Pesquisa', 'num só campo'], x: 548, y: 112, line: 'M536 112H462' },
+    { lines: ['Quem é, o que', 'faz e onde está'], x: 42, y: 262, line: 'M190 262H276' },
+  ],
+  comunidade: [
+    { lines: ['Histórias na', 'primeira pessoa'], x: 34, y: 172, line: 'M188 172H232' },
+    { lines: ['Respostas de', 'quem percebe'], x: 558, y: 256, line: 'M546 256H486' },
+  ],
+  apoio: [
+    { lines: ['Uma pergunta', 'para começar'], x: 48, y: 152, line: 'M188 152H312' },
+    { lines: ['Caminhos', 'claros'], x: 556, y: 262, line: 'M544 262H446' },
+  ],
+}[art];
+---
+
+<svg class="case-art" viewBox="0 0 720 460" aria-hidden="true">
+  <g transform="rotate(-3 360 230)">
+    {art === 'ficha' && (
+      <g>
+        <rect class="sheet" x="226" y="44" width="268" height="380" rx="10" />
+        <rect class="line" x="252" y="90" width="216" height="38" rx="19" />
+        <circle class="line" cx="274" cy="108" r="6" />
+        <path class="line" d="m279 113 5 5" />
+        <rect class="line" x="252" y="152" width="216" height="186" rx="12" />
+        <path class="lime" d={hexagon} transform="translate(294 200) scale(.28)" />
+        <path class="line" d="M334 192H440M334 210H404M276 254H444M276 274H420" />
+        <rect class="line" x="276" y="298" width="58" height="20" rx="10" />
+        <rect class="line" x="344" y="298" width="44" height="20" rx="10" />
+        <path class="line dashed" d="M252 424V374a12 12 0 0 1 12-12H456a12 12 0 0 1 12 12V424" />
+      </g>
+    )}
+
+    {art === 'comunidade' && (
+      <g>
+        <rect class="sheet" x="214" y="44" width="292" height="380" rx="10" />
+        <path class="line" d="M240 84H330M434 84H480" />
+        <path class="lime" d={hexagon} transform="translate(262 172) scale(.26)" />
+        <rect class="line" x="298" y="130" width="168" height="80" rx="14" />
+        <path class="line" d="M318 158H440M318 182H404" />
+        <path class="blue" d={hexagon} transform="translate(458 262) scale(.26)" />
+        <rect class="line" x="254" y="230" width="168" height="64" rx="14" />
+        <path class="line" d="M274 252H398M274 272H350" />
+        <path class="line" d={hexagon} transform="translate(262 350) scale(.26)" vector-effect="non-scaling-stroke" />
+        <rect class="line dashed" x="298" y="314" width="168" height="72" rx="14" />
+      </g>
+    )}
+
+    {art === 'apoio' && (
+      <g>
+        <rect class="sheet" x="254" y="36" width="212" height="392" rx="28" />
+        <path class="line" d="M340 58H380" />
+        <path class="lime" d={hexagon} transform="translate(360 142) scale(.46)" />
+        <path class="line" d="M351 133a9 9 0 1 1 13 8c-3 2-4 4-4 8M360 158v.5" />
+        <rect class="line" x="280" y="212" width="160" height="42" rx="10" />
+        <rect class="line" x="280" y="266" width="160" height="42" rx="10" />
+        <rect class="line" x="280" y="320" width="160" height="42" rx="10" />
+        <path class="line" d="M298 233H372M298 287H356M298 341H384M280 392H400" />
+      </g>
+    )}
+  </g>
+
+  {notes.map((note) => (
+    <g>
+      <path class="leader" d={note.line} />
+      {note.lines.map((text, index) => (
+        <text x={note.x} y={note.y - 5 + index * 23}>{text}</text>
+      ))}
+    </g>
+  ))}
+</svg>
+
+<style>
+  .case-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  text {
+    fill: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  .sheet { fill: white; }
+  .lime { fill: var(--color-accent); }
+  .blue { fill: var(--color-primary); }
+
+  .line,
+  .leader {
+    fill: none;
+    stroke: #8a8a83;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .dashed { stroke-dasharray: 2 7; }
+
+  .leader { stroke: var(--color-primary); }
+</style>
