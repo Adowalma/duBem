@@ -140,15 +140,6 @@ Evitar elementos que provoquem deslocamento horizontal indesejado.
 
 Botões e links devem ter áreas de interacção adequadas e estados visuais perceptíveis.
 
-### Movimento e interacção
-
-O movimento deve ser discreto e ajudar a perceber o que é interactivo.
-
-- Entrada suave e simples nos blocos principais.
-- Ligados ao deslocamento, apenas a faixa verde e a rotação dos símbolos. Sem efeitos que sigam o cursor. Em navegadores sem suporte para animações ligadas ao scroll, ficam estáticos.
-- Respeitar a preferência de movimento reduzido (`prefers-reduced-motion`).
-- O conteúdo deve continuar legível sem JavaScript.
-
 ## 7. Linguagem e comunicação
 
 A comunicação deve manter um tom:
@@ -166,4 +157,40 @@ Evitar:
 - Linguagem excessivamente institucional.
 - Expressões genéricas de marketing.
 - Promessas de impacto que não possam ser demonstradas.
-- Textos longos quando uma
+- Textos longos quando uma explicação simples é suficiente.
+- Termos técnicos sem necessidade.
+
+O conteúdo deve explicar o que está a ser apresentado sem exagerar a importância ou o alcance de uma iniciativa.
+
+## 8. Consistência entre páginas
+
+As páginas devem partilhar a mesma identidade visual, mas não precisam de utilizar exactamente a mesma composição.
+
+É importante manter consistência em:
+
+- Tipografia.
+- Paleta de cores.
+- Botões.
+- Navegação.
+- Espaçamentos.
+- Tratamento de títulos.
+- Estilo de imagens.
+- Comportamento responsivo.
+
+Cada página pode ter uma composição própria, desde que continue reconhecível como parte do DoBem AO.
+
+## 9. Critérios para alterações
+
+Antes de introduzir uma alteração visual, avaliar:
+
+1. Resolve um problema de comunicação ou usabilidade?
+2. Está alinhada com a identidade existente?
+3. Melhora a hierarquia ou a compreensão?
+4. Pode ser resolvida reutilizando componentes existentes?
+5. Introduz complexidade visual desnecessária?
+
+Não alterar elementos apenas para tornar a interface diferente.
+
+## 10. Princípio fundamental
+
+**O design deve dar clareza e personalidade ao DoBem AO, sem competir com aquilo que o projecto procura comunicar.**
