@@ -22,46 +22,21 @@ Não adicionar novas tecnologias ou bibliotecas sem uma necessidade concreta.
 
 ## 3. Estrutura de pastas
 
-A organização actual do código segue esta estrutura:
+O código segue esta estrutura:
 
 ```text
 src/
-├── assets/
-│   └── hero/
-│
+├── assets/       imagens usadas pelos componentes
 ├── components/
-│   ├── layout/
-│   │   ├── Header.astro
-│   │   └── Footer.astro
-│   │
-│   ├── sections/
-│   │   ├── HeroSection.astro
-│   │   ├── HeroVisual.astro
-│   │   ├── AboutSection.astro
-│   │   ├── HowItWorksSection.astro
-│   │   ├── ContributeSection.astro
-│   │   ├── PageHeader.astro
-│   │   └── ProposalExamples.astro
-│   │
-│   └── ui/
-│       ├── Button.astro
-│       ├── Icon.astro
-│       └── SectionHeading.astro
-│
-├── data/
-│   └── cases.ts
-│
-├── layouts/
-│   └── MainLayout.astro
-│
-└── pages/
-    ├── index.astro
-    ├── casos/
-    │   ├── index.astro
-    │   └── [slug].astro
-    ├── guia.astro
-    └── 404.astro
+│   ├── layout/   elementos partilhados, como cabeçalho e rodapé
+│   ├── sections/ secções das páginas
+│   └── ui/       elementos de interface reutilizáveis
+├── data/         conteúdos usados em várias páginas
+├── layouts/      estruturas gerais das páginas
+└── pages/        páginas e rotas
 ```
+
+Este documento descreve pastas e convenções, sem listar ficheiros. Só muda quando a estrutura ou uma convenção mudar; acrescentar um ficheiro a uma pasta existente não o exige.
 
 A estrutura poderá evoluir à medida que forem adicionadas páginas e funcionalidades.
 
@@ -77,13 +52,7 @@ Responsáveis pelas páginas e rotas do website.
 
 O Astro utiliza o sistema de encaminhamento baseado em ficheiros, pelo que a localização e o nome dos ficheiros determinam as respectivas rotas.
 
-Exemplos:
-
-- `index.astro` — página inicial (`/`).
-- `casos/index.astro` — listagem de casos (`/casos`).
-- `casos/[slug].astro` — página individual de um caso (`/casos/:slug`).
-- `guia.astro` — guia do contribuidor (`/guia`). O texto vem de `docs/guia-contribuidor.md`: alterar só aí. Há links para os títulos do guia, por isso, ao mudar um título, rever esses links.
-- `404.astro` — página não encontrada.
+Por exemplo, `casos/index.astro` corresponde a `/casos` e `casos/[slug].astro` a `/casos/:slug`.
 
 As páginas devem concentrar-se na composição do conteúdo e não acumular a implementação de todos os elementos visuais.
 
@@ -224,6 +193,8 @@ const items = [
 Quando os dados começarem a ser utilizados em diferentes páginas ou componentes, avaliar a necessidade de os centralizar.
 
 Os casos possíveis estão em `src/data/cases.ts`, e servem `/casos` e `/casos/:slug`. Acrescentar um caso é só acrescentar dados: não exige ilustração nem componente próprio.
+
+O texto de `/guia` vem de `docs/guia-contribuidor.md`: alterar só aí. Há links para os títulos do guia, por isso, ao mudar um título, rever esses links.
 
 Não introduzir uma camada de gestão de conteúdos sem necessidade.
 
