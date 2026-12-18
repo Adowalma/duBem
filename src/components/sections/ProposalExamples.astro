@@ -7,33 +7,33 @@ import Icon from '../ui/Icon.astro';
 // notes: linhas de texto, posição e traço até ao elemento do desenho
 const examples = [
   {
-    id: 'ficha',
-    proposal: 'Uma ficha clara',
+    id: 'website',
+    proposal: 'Um website ou um rebranding',
+    need: 'Para comunicar melhor online',
+    description: 'Apresenta a organização com clareza, para quem a procura perceber depressa o que faz e como apoiar.',
+    notes: [
+      { lines: ['Quem é, num', 'só olhar'], x: 48, y: 152, line: 'M188 152H312' },
+      { lines: ['Caminhos', 'claros'], x: 556, y: 262, line: 'M544 262H446' },
+    ],
+  },
+  {
+    id: 'dados',
+    proposal: 'Um formulário ou uma folha de Excel',
     need: 'Para informação dispersa',
-    description: 'Junta o essencial num só sítio, fácil de encontrar e de manter.',
+    description: 'Reúne os dados num só sítio e automatiza o que hoje se repete à mão.',
     notes: [
       { lines: ['Pesquisa', 'num só campo'], x: 548, y: 112, line: 'M536 112H462' },
-      { lines: ['Quem é, o que', 'faz e onde está'], x: 42, y: 262, line: 'M190 262H276' },
+      { lines: ['Campos certos,', 'sempre iguais'], x: 42, y: 262, line: 'M190 262H276' },
     ],
   },
   {
-    id: 'conversa',
-    proposal: 'Um espaço de conversa',
-    need: 'Para dúvidas que se repetem',
-    description: 'Deixa perguntas e respostas à vista, para servirem a quem vier depois.',
+    id: 'imagem',
+    proposal: 'Uma sessão fotográfica ou um vídeo',
+    need: 'Para ter imagens credíveis',
+    description: 'Regista o trabalho real da organização, com imagens que dão confiança a quem a conhece pela primeira vez.',
     notes: [
-      { lines: ['Perguntas de', 'quem precisa'], x: 44, y: 172, line: 'M176 172H232' },
-      { lines: ['Respostas de', 'quem percebe'], x: 558, y: 256, line: 'M546 256H486' },
-    ],
-  },
-  {
-    id: 'caminhos',
-    proposal: 'Uma página com caminhos',
-    need: 'Para quem procura apoio',
-    description: 'Começa numa pergunta simples e leva cada pessoa ao sítio certo.',
-    notes: [
-      { lines: ['Uma pergunta', 'para começar'], x: 48, y: 152, line: 'M188 152H312' },
-      { lines: ['Caminhos', 'claros'], x: 556, y: 262, line: 'M544 262H446' },
+      { lines: ['O trabalho', 'tal como é'], x: 48, y: 172, line: 'M188 172H262' },
+      { lines: ['Legenda e', 'crédito'], x: 556, y: 330, line: 'M544 330H452' },
     ],
   },
 ];
@@ -50,8 +50,8 @@ const hexagon = 'M-13-92.5Q0-100 13-92.5L73.6-57.5Q86.6-50 86.6-35V35Q86.6 50 73
   <div class="examples-heading" data-reveal>
     <h2>O que podes <br /><span>propor.</span></h2>
     <p>
-      Uma ideia pequena já pode ser útil. Escolhe um exemplo
-      e vê como pode ajudar.
+      Uma ideia pequena já pode ser útil. Escolhe um caso
+      e vê como podes ajudar.
     </p>
   </div>
 
@@ -69,7 +69,7 @@ const hexagon = 'M-13-92.5Q0-100 13-92.5L73.6-57.5Q86.6-50 86.6-35V35Q86.6 50 73
             <div class="stage">
               <svg viewBox="0 0 720 460" aria-hidden="true">
                 <g transform="rotate(-3 360 230)">
-                  {item.id === 'ficha' && (
+                  {item.id === 'dados' && (
                     <g>
                       <rect class="sheet" x="226" y="44" width="268" height="380" rx="10" />
                       <rect class="line" x="252" y="90" width="216" height="38" rx="19" />
@@ -84,22 +84,19 @@ const hexagon = 'M-13-92.5Q0-100 13-92.5L73.6-57.5Q86.6-50 86.6-35V35Q86.6 50 73
                     </g>
                   )}
 
-                  {item.id === 'conversa' && (
+                  {item.id === 'imagem' && (
                     <g>
-                      <rect class="sheet" x="214" y="44" width="292" height="380" rx="10" />
-                      <path class="line" d="M240 84H330M434 84H480" />
-                      <path class="lime" d={hexagon} transform="translate(262 172) scale(.26)" />
-                      <rect class="line" x="298" y="130" width="168" height="80" rx="14" />
-                      <path class="line" d="M318 158H440M318 182H404" />
-                      <path class="blue" d={hexagon} transform="translate(458 262) scale(.26)" />
-                      <rect class="line" x="254" y="230" width="168" height="64" rx="14" />
-                      <path class="line" d="M274 252H398M274 272H350" />
-                      <path class="line" d={hexagon} transform="translate(262 350) scale(.26)" vector-effect="non-scaling-stroke" />
-                      <rect class="line dashed" x="298" y="314" width="168" height="72" rx="14" />
+                      <rect class="sheet" x="226" y="44" width="268" height="380" rx="10" />
+                      <path class="line" d="M252 102V82a12 12 0 0 1 12-12H284M436 70H456a12 12 0 0 1 12 12V102M468 238V258a12 12 0 0 1-12 12H436M284 270H264a12 12 0 0 1-12-12V238" />
+                      <path class="lime" d={hexagon} transform="translate(360 170) scale(.5)" />
+                      <path class="line" d="M252 304H420M252 328H372" />
+                      <rect class="line" x="252" y="358" width="64" height="46" rx="8" />
+                      <rect class="line" x="328" y="358" width="64" height="46" rx="8" />
+                      <rect class="line dashed" x="404" y="358" width="64" height="46" rx="8" />
                     </g>
                   )}
 
-                  {item.id === 'caminhos' && (
+                  {item.id === 'website' && (
                     <g>
                       <rect class="sheet" x="254" y="36" width="212" height="392" rx="28" />
                       <path class="line" d="M340 58H380" />
