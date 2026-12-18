@@ -1,0 +1,227 @@
+---
+// Propostas publicadas por quem estudou um caso (D29, D31). Vêm das participações com link do post,
+// as mais recentes primeiro. A pesquisa e a paginação são feitas no cliente; sem JavaScript, a lista aparece inteira.
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import Pagination from '../components/ui/Pagination.astro';
+import SearchField from '../components/ui/SearchField.astro';
+import EmptyResult from '../components/ui/EmptyResult.astro';
+import { cases } from '../data/cases';
+import { proposals } from '../data/participations';
+import { searchText } from '../scripts/search';
+
+const published = proposals().map((entry) => ({
+  ...entry,
+  organization: cases.find((item) => item.slug === entry.caso)?.organization ?? entry.caso,
+}));
+---
+
+<MainLayout
+  title="Propostas publicadas — DoBem AO"
+  description="Propostas digitais publicadas por quem estudou um caso de uma organização angolana sem fins lucrativos."
+>
+  <div class="page">
+    <PageHeader label="Propostas" intro="O que quem estudou um caso já publicou. Cada proposta abre no perfil de quem a fez.">
+      Propostas <span>publicadas.</span>
+    </PageHeader>
+
+    {published.length > 0 ? (
+      <>
+        <div class="proposal-tools">
+          <SearchField label="Pesquisar propostas" placeholder="Pesquisar por pessoa, organização ou tema" />
+          <p class="proposal-count" aria-live="polite" data-count>{published.length} propostas</p>
+        </div>
+        <ul class="proposal-list">
+          {published.map((entry) => (
+            <li data-search={searchText(entry.organization, entry.nome, entry.resumo)}>
+              <a href={entry.post} target="_blank" rel="noopener">
+                <span class="proposal-case">{entry.organization}</span>
+                <strong>{entry.nome}</strong>
+                {entry.resumo && <em>{entry.resumo}</em>}
+                <span class="proposal-arrow"><Icon name="arrow-up-right" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <EmptyResult message="Sem propostas para esta pesquisa. Experimenta outra palavra." reset="Ver todas as propostas" />
+        <Pagination label="Páginas de propostas" />
+      </>
+    ) : (
+      <p class="proposal-empty">A primeira pode ser a tua.</p>
+    )}
+
+    <div class="proposal-next">
+      <Button href="/casos">Escolher um caso <span><Icon name="arrow-up-right" /></span></Button>
+      <Button href="/guia" variant="secondary">Ler o guia</Button>
+    </div>
+  </div>
+</MainLayout>
+
+<script>
+  // Pesquisa e paginação no cliente, com o estado no endereço (?q=&pagina=), como em /casos
+  import { pagination, pageFromUrl, updateUrl } from '../scripts/pagination';
+  import { matches } from '../scripts/search';
+
+  const PAGE_SIZE = 12;
+  const tools = document.querySelector<HTMLElement>('.proposal-tools');
+
+  // Sem propostas, a página mostra só a mensagem e não há nada para ligar
+  if (tools) {
+    const search = tools.querySelector<HTMLInputElement>('input')!;
+    const count = tools.querySelector<HTMLElement>('[data-count]')!;
+    const items = [...document.querySelectorAll<HTMLElement>('.proposal-list li')];
+    const empty = document.querySelector<HTMLElement>('.empty-result')!;
+    const renderPages = pagination(document.querySelector<HTMLElement>('.pagination')!, goTo);
+
+    const state = { query: new URLSearchParams(location.search).get('q') ?? '', page: pageFromUrl() };
+    search.value = state.query;
+
+    function render() {
+      const found = items.filter((item) => matches(item.dataset.search!, state.query));
+      const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
+      state.page = Math.min(Math.max(1, state.page), pages);
+      const start = (state.page - 1) * PAGE_SIZE;
+      const visible = new Set(found.slice(start, start + PAGE_SIZE));
+
+      items.forEach((item) => { item.hidden = !visible.has(item); });
+      count.textContent = `${found.length} ${found.length === 1 ? 'proposta' : 'propostas'}`;
+      empty.hidden = found.length > 0;
+      renderPages(state.page, pages);
+      updateUrl({ q: state.query.trim(), pagina: state.page > 1 ? String(state.page) : '' });
+    }
+
+    // Ao mudar de página, volta ao topo da lista se ela já tiver saído do ecrã
+    function goTo(page: number) {
+      state.page = page;
+      render();
+      if (tools!.getBoundingClientRect().top < 0) tools!.scrollIntoView();
+    }
+
+    search.addEventListener('input', () => {
+      state.query = search.value;
+      state.page = 1;
+      render();
+    });
+
+    empty.querySelector('[data-reset]')!.addEventListener('click', () => {
+      state.query = '';
+      search.value = '';
+      goTo(1);
+      search.focus();
+    });
+
+    render();
+  }
+</script>
+
+<style>
+  /* Sem JavaScript, a pesquisa não aparece e a lista surge inteira */
+  .proposal-tools {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 28px 0 32px;
+  }
+
+  :global(.js) .proposal-tools { display: flex; }
+
+  .proposal-count {
+    margin: 0 0 0 auto;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  .proposal-list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #deded7;
+    list-style: none;
+  }
+
+  .proposal-list li { border-bottom: 1px solid #deded7; }
+
+  .proposal-list li[hidden] { display: none; }
+
+  .proposal-list a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      'case resumo arrow'
+      'name resumo arrow';
+    align-items: center;
+    column-gap: 40px;
+    row-gap: 6px;
+    padding: 26px 0;
+  }
+
+  .proposal-case {
+    grid-area: case;
+    align-self: end;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  .proposal-list strong {
+    grid-area: name;
+    align-self: start;
+    font-family: var(--font-heading);
+    font-size: clamp(23px, 2.2vw, 30px);
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    transition: color 180ms ease;
+  }
+
+  .proposal-list a:hover strong { color: var(--color-primary); }
+
+  .proposal-list em {
+    grid-area: resumo;
+    font-size: 16px;
+    font-style: normal;
+    line-height: 1.5;
+  }
+
+  .proposal-arrow {
+    grid-area: arrow;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-dark);
+    font-size: 16px;
+    transition: rotate 300ms ease;
+  }
+
+  .proposal-list a:hover .proposal-arrow { rotate: 45deg; }
+
+  .proposal-empty {
+    margin: 0;
+    padding: 40px 0;
+    border-top: 1px solid #deded7;
+    font-size: 18px;
+  }
+
+  .proposal-next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 48px;
+  }
+
+  @media (max-width: 760px) {
+    .proposal-list a {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'case arrow'
+        'name arrow'
+        'resumo arrow';
+      padding: 22px 0;
+    }
+
+    .proposal-list em { margin-top: 6px; }
+  }
+</style>

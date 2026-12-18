@@ -3,13 +3,11 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import PageHeader from '../../components/sections/PageHeader.astro';
 import Button from '../../components/ui/Button.astro';
 import Icon from '../../components/ui/Icon.astro';
+import Pagination from '../../components/ui/Pagination.astro';
+import SearchField from '../../components/ui/SearchField.astro';
+import EmptyResult from '../../components/ui/EmptyResult.astro';
 import { cases } from '../../data/cases';
-import { proposals } from '../../data/participations';
-
-const published = proposals().map((entry) => ({
-  ...entry,
-  organization: cases.find((item) => item.slug === entry.caso)?.organization ?? entry.caso,
-}));
+import { searchText } from '../../scripts/search';
 
 const suggestion = `mailto:ola@dobem.ao?subject=${encodeURIComponent('Proponho uma organização')}`;
 
@@ -29,19 +27,24 @@ const areas = [...new Set(cases.map((item) => item.area))].sort((a, b) => a.loca
       Casos para <span>estudar.</span>
     </PageHeader>
 
-    <div class="case-filter" role="group" aria-label="Filtrar por área">
-      <button type="button" aria-pressed="true" data-area="">Todos</button>
-      {areas.map((area) => <button type="button" aria-pressed="false" data-area={area}>{area}</button>)}
-      <p class="case-count" aria-live="polite"><span data-count>{cases.length}</span> casos</p>
-      <div class="case-views" role="group" aria-label="Forma de apresentação">
-        <button type="button" aria-pressed="true" data-view="blocks" aria-label="Ver em blocos" title="Ver em blocos"><Icon name="grid" /></button>
-        <button type="button" aria-pressed="false" data-view="list" aria-label="Ver em lista" title="Ver em lista"><Icon name="list-ul" /></button>
+    <div class="case-tools">
+      <div class="case-tools-top">
+        <SearchField label="Pesquisar casos" placeholder="Pesquisar por organização, área ou competência" />
+        <p class="case-count" aria-live="polite" data-count>{cases.length} casos</p>
+        <div class="case-views" role="group" aria-label="Forma de apresentação">
+          <button type="button" aria-pressed="true" data-view="blocks" aria-label="Ver em blocos" title="Ver em blocos"><Icon name="grid" /></button>
+          <button type="button" aria-pressed="false" data-view="list" aria-label="Ver em lista" title="Ver em lista"><Icon name="list-ul" /></button>
+        </div>
+      </div>
+      <div class="case-filter" role="group" aria-label="Filtrar por área">
+        <button type="button" aria-pressed="true" data-area="">Todos</button>
+        {areas.map((area) => <button type="button" aria-pressed="false" data-area={area}>{area}</button>)}
       </div>
     </div>
 
     <ul class="case-grid" data-view="blocks">
       {cases.map((item) => (
-        <li class="case-card" data-area={item.area}>
+        <li class="case-card" data-area={item.area} data-search={searchText(item.organization, item.area, item.context, ...item.observations, ...item.skills)}>
           <p class="case-meta">{item.area}</p>
           <h2><a href={`/casos/${item.slug}`}>{item.organization}</a></h2>
           <div class="case-pre">
@@ -52,6 +55,10 @@ const areas = [...new Set(cases.map((item) => item.area))].sort((a, b) => a.loca
       ))}
     </ul>
 
+    <EmptyResult message="Sem casos para esta pesquisa. Experimenta outra palavra ou outra área." reset="Ver todos os casos" />
+
+    <Pagination label="Páginas de casos" />
+
     <div class="case-suggest">
       <div>
         <h2>Tens outra organização em mente?</h2>
@@ -59,72 +66,114 @@ const areas = [...new Set(cases.map((item) => item.area))].sort((a, b) => a.loca
       </div>
       <Button href={suggestion} variant="secondary">Propor organização</Button>
     </div>
-
-    <section class="published" id="propostas">
-      <h2>Propostas publicadas</h2>
-      <div>
-        {published.length > 0 ? (
-          <ul class="published-list">
-            {published.map((entry) => (
-              <li>
-                <a href={entry.post} target="_blank" rel="noopener">
-                  <span>{entry.organization}</span>
-                  <strong>{entry.nome} <Icon name="arrow-up-right" /></strong>
-                  {entry.resumo && <em>{entry.resumo}</em>}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>A primeira pode ser a tua.</p>
-        )}
-        <Button href="/guia">Ler o guia <span><Icon name="arrow-up-right" /></span></Button>
-      </div>
-    </section>
   </div>
 </MainLayout>
 
 <script>
-  // Filtro por área e forma de apresentação. Sem JavaScript, os controlos ficam escondidos
-  // e os casos aparecem todos, em blocos
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.case-filter [data-area]');
+  // Pesquisa, filtro por área, paginação e forma de apresentação, tudo no cliente: o site é estático
+  // e a lista chega inteira. O estado fica no endereço (?q=&area=&pagina=), para se poder partilhar.
+  // Sem JavaScript, os controlos ficam escondidos e os casos aparecem todos, em blocos
+  import { pagination, pageFromUrl, updateUrl } from '../../scripts/pagination';
+  import { matches } from '../../scripts/search';
+
+  const PAGE_SIZE = 12; // divisível por 3, 2 e 1 colunas
+
+  const tools = document.querySelector<HTMLElement>('.case-tools')!;
+  const search = document.querySelector<HTMLInputElement>('.search-field input')!;
+  const areaButtons = document.querySelectorAll<HTMLButtonElement>('.case-filter [data-area]');
   const viewButtons = document.querySelectorAll<HTMLButtonElement>('.case-views button');
-  const grid = document.querySelector<HTMLElement>('.case-grid');
-  const cards = document.querySelectorAll<HTMLElement>('.case-card');
-  const count = document.querySelector<HTMLElement>('[data-count]');
+  const grid = document.querySelector<HTMLElement>('.case-grid')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('.case-card')];
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const empty = document.querySelector<HTMLElement>('.empty-result')!;
+  const renderPages = pagination(document.querySelector<HTMLElement>('.pagination')!, goTo);
+
+  const params = new URLSearchParams(location.search);
+  const state = {
+    query: params.get('q') ?? '',
+    area: params.get('area') ?? '',
+    page: pageFromUrl(),
+  };
+  if (![...areaButtons].some((button) => button.dataset.area === state.area)) state.area = '';
+  search.value = state.query;
+
+  function render() {
+    const found = cards.filter((card) =>
+      (!state.area || card.dataset.area === state.area) && matches(card.dataset.search!, state.query));
+
+    const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
+    state.page = Math.min(Math.max(1, state.page), pages);
+    const start = (state.page - 1) * PAGE_SIZE;
+    const visible = new Set(found.slice(start, start + PAGE_SIZE));
+
+    cards.forEach((card) => { card.hidden = !visible.has(card); });
+    count.textContent = `${found.length} ${found.length === 1 ? 'caso' : 'casos'}`;
+    empty.hidden = found.length > 0;
+    areaButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.area === state.area)));
+
+    renderPages(state.page, pages);
+    updateUrl({ q: state.query.trim(), area: state.area, pagina: state.page > 1 ? String(state.page) : '' });
+  }
+
+  // Ao mudar de página, volta ao topo da lista se ela já tiver saído do ecrã
+  function goTo(page: number) {
+    state.page = page;
+    render();
+    if (tools.getBoundingClientRect().top < 0) tools.scrollIntoView();
+  }
+
+  search.addEventListener('input', () => {
+    state.query = search.value;
+    state.page = 1;
+    render();
+  });
+
+  areaButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      state.area = button.dataset.area ?? '';
+      state.page = 1;
+      render();
+    });
+  });
+
+  empty.querySelector('[data-reset]')!.addEventListener('click', () => {
+    Object.assign(state, { query: '', area: '', page: 1 });
+    search.value = '';
+    render();
+    search.focus();
+  });
 
   viewButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      if (grid) grid.dataset.view = button.dataset.view;
+      grid.dataset.view = button.dataset.view;
       viewButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
     });
   });
 
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const area = button.dataset.area;
-      let visible = 0;
-
-      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-      cards.forEach((card) => {
-        card.hidden = Boolean(area) && card.dataset.area !== area;
-        if (!card.hidden) visible += 1;
-      });
-      if (count) count.textContent = String(visible);
-    });
-  });
+  render();
 </script>
 
 <style>
-  .case-filter {
+  .case-tools {
     display: none;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    gap: 16px;
     padding: 28px 0 32px;
   }
 
-  :global(.js) .case-filter { display: flex; }
+  :global(.js) .case-tools { display: grid; }
+
+  .case-tools-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .case-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
 
   .case-filter button[data-area] {
     padding: 9px 18px;
@@ -345,62 +394,11 @@ const areas = [...new Set(cases.map((item) => item.area))].sort((a, b) => a.loca
     font-size: 15px;
   }
 
-  .published {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    margin-top: 90px;
-    padding-top: 40px;
-    border-top: 1px solid #deded7;
-  }
-
-  .published p {
-    margin: 6px 0 32px;
-    font-size: 16px;
-    line-height: 1.6;
-  }
-
-  .published-list {
-    margin: 6px 0 32px;
-    padding: 0;
-    list-style: none;
-  }
-
-  .published-list a {
-    display: grid;
-    gap: 4px;
-    padding: 16px 0;
-    border-bottom: 1px solid #deded7;
-  }
-
-  .published-list span {
-    color: var(--color-muted);
-    font-size: 13px;
-  }
-
-  .published-list strong {
-    font-family: var(--font-heading);
-    font-size: 22px;
-    letter-spacing: -0.04em;
-    transition: color 180ms ease;
-  }
-
-  .published-list em {
-    color: var(--color-muted);
-    font-size: 14px;
-    font-style: normal;
-    line-height: 1.5;
-  }
-
-  .published-list a:hover strong { color: var(--color-primary); }
-
   @media (max-width: 1050px) {
     .case-grid[data-view='blocks'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (max-width: 760px) {
-    .published { grid-template-columns: 1fr; }
-
     .case-grid[data-view='blocks'] { grid-template-columns: 1fr; }
 
     [data-view='blocks'] .case-card {
@@ -420,17 +418,17 @@ const areas = [...new Set(cases.map((item) => item.area))].sort((a, b) => a.loca
 
     [data-view='list'] .case-pre { margin-top: 8px; }
 
-    .case-count { margin-left: auto; }
+    /* A pesquisa ocupa a linha inteira; a contagem e as vistas passam para baixo */
+    .case-tools-top { flex-wrap: wrap; }
+
+    .case-count { margin-left: 0; }
+
+    .case-views { margin-left: auto; }
 
     .case-suggest {
       flex-direction: column;
       align-items: flex-start;
       padding: 32px 24px;
-    }
-
-    .published {
-      gap: 14px;
-      margin-top: 60px;
     }
   }
 </style>

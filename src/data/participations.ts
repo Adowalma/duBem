@@ -49,8 +49,11 @@ export function participantsOf(slug: string) {
     .sort((a, b) => Number(Boolean(b.post)) - Number(Boolean(a.post)) || b.actualizado.localeCompare(a.actualizado));
 }
 
+// Mais recentes primeiro
 export function proposals() {
-  return all().filter((entry) => entry.post);
+  return all()
+    .filter((entry) => entry.post)
+    .sort((a, b) => b.actualizado.localeCompare(a.actualizado));
 }
 
 export type CaseStatus = 'Aberto a propostas' | 'Em estudo' | 'Com proposta';

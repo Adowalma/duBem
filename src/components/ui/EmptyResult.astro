@@ -1,0 +1,45 @@
+---
+// Mensagem de lista sem resultados, com um botão para limpar a pesquisa.
+// Começa escondida; a página mostra-a e liga o botão [data-reset]
+interface Props {
+  message: string;
+  reset: string; // texto do botão
+}
+
+const { message, reset } = Astro.props;
+---
+
+<div class="empty-result" hidden>
+  <p>{message}</p>
+  <button type="button" data-reset>{reset}</button>
+</div>
+
+<style>
+  .empty-result {
+    padding: 48px 0;
+    border-bottom: 1px solid #deded7;
+    text-align: center;
+  }
+
+  .empty-result[hidden] { display: none; }
+
+  p {
+    margin: 0 0 16px;
+    color: var(--color-muted);
+    font-size: 16px;
+  }
+
+  button {
+    padding: 9px 18px;
+    border: 1px solid var(--color-dark);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-dark);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  button:hover { background: white; }
+</style>

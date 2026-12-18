@@ -192,7 +192,9 @@ const items = [
 
 Quando os dados começarem a ser utilizados em diferentes páginas ou componentes, avaliar a necessidade de os centralizar.
 
-Os casos possíveis estão em `src/data/cases.ts`, e servem `/casos` e `/casos/:slug`. Acrescentar um caso é só acrescentar dados: não exige ilustração nem componente próprio.
+Os casos possíveis estão em `src/data/cases.ts`, e servem `/casos` e `/casos/:slug`. Acrescentar um caso é só acrescentar dados: não exige ilustração nem componente próprio. A lista chega inteira à página; a pesquisa, o filtro por área e a paginação são feitos no cliente, com o estado no endereço (`?q=&area=&pagina=`). A pesquisa e a paginação são partilhadas por `/casos` e `/propostas`: os componentes `SearchField`, `EmptyResult` e `Pagination` (em `components/ui/`) e os scripts `src/scripts/search.ts` e `src/scripts/pagination.ts`.
+
+Dados fictícios, quando servem para testar, ficam num ficheiro próprio e só entram com `import.meta.env.DEV`: um build nunca os inclui.
 
 O texto de `/guia` vem de `docs/guia-contribuidor.md`: alterar só aí. Há links para os títulos do guia, por isso, ao mudar um título, rever esses links.
 
@@ -202,7 +204,7 @@ Não introduzir uma camada de gestão de conteúdos sem necessidade.
 
 O site é estático. O formulário em `/casos/:slug` envia um POST (`caso` com o slug, `nome`, `contacto`, `post` e, opcional, `resumo` da proposta com até 160 caracteres, que só aparece no formulário depois do link e só se guarda com ele) para o endereço definido em `PUBLIC_FORM_ENDPOINT` (um serviço de formulários; ver `.env.example`). Sem essa variável, o botão fica desligado. Com JavaScript, a página envia sem sair dela (`Accept: application/json`) e mostra o resultado num modal (`Modal.astro` + `src/scripts/modal.ts`). O serviço responde `{ envio, ate, motivo, actual }`: `envio` é `novo`, `renovado`, `proposta`, `proposta-actualizada`, `resumo-actualizado` (mesmo link, resumo novo), `mantido`, `conflito` ou `erro`; `ate` é a data ISO do fim do prazo; `motivo` (com erro) é `campos`, `contacto`, `post` ou `servidor`. Com `conflito` (a pessoa já tem outro link de proposta), `actual` traz o link registado: a página pergunta se substitui ou mantém e reenvia com `decisao=substituir|manter`, e nada é gravado antes da resposta. Sem JavaScript, o serviço volta à página com os mesmos valores no endereço (`?envio=…`) e o link novo substitui o anterior. Um serviço que responda sem JSON mostra só "Recebido". O formulário fica limpo: antes de enviar só aparecem erros, junto ao campo; o resto do feedback vem depois do envio.
 
-Quem está em cada caso fica em `src/data/participations.ts`, só com o que pode ser público (nome e perfil público); o e-mail fica no radar. É actualizado à mão a partir dos envios. Daí saem a lista "Neste caso", as "Propostas publicadas" de `/casos` e o **estado do caso**, que é calculado e não se escreve: com post é "Com proposta", com alguém em curso há menos de 30 dias é "Em estudo", senão "Aberto a propostas". A conta dos 30 dias é feita no build.
+Quem está em cada caso fica em `src/data/participations.ts`, só com o que pode ser público (nome e perfil público); o e-mail fica no radar. É actualizado à mão a partir dos envios. Daí saem a lista "Neste caso", as propostas publicadas em `/propostas` (as mais recentes primeiro) e o **estado do caso**, que é calculado e não se escreve: com post é "Com proposta", com alguém em curso há menos de 30 dias é "Em estudo", senão "Aberto a propostas". A conta dos 30 dias é feita no build.
 
 Em `npm run dev`, o formulário funciona sem configurar nada: um plugin do Vite (`scripts/form-local.mjs`, só em dev) recebe o envio em `/participar`. Os envios ficam em `src/data/participations.local.json`, fora do git, e juntam-se aos reais só em `npm run dev` (um build nunca os inclui). Depois de alterar `scripts/form-local.mjs`, reiniciar o `npm run dev`: o Node mantém a versão antiga em memória.
 

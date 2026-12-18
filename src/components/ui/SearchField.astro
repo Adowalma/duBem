@@ -1,0 +1,53 @@
+---
+// Campo de pesquisa das listas. O comportamento fica na página (src/scripts/search.ts)
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string; // nome acessível do campo
+  placeholder: string;
+}
+
+const { label, placeholder } = Astro.props;
+---
+
+<label class="search-field">
+  <Icon name="search" />
+  <input type="search" aria-label={label} placeholder={placeholder} autocomplete="off" />
+</label>
+
+<style>
+  .search-field {
+    display: flex;
+    flex: 0 1 460px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px;
+    border: 1px solid #b9b9b0;
+    border-radius: 999px;
+    background: white;
+    color: var(--color-muted);
+  }
+
+  /* O foco fica no campo inteiro, com o mesmo contorno do resto do site */
+  .search-field:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-dark);
+    font: inherit;
+    font-size: 15px;
+  }
+
+  input:focus { outline: none; }
+
+  @media (max-width: 760px) {
+    .search-field { flex-basis: 100%; }
+  }
+</style>
