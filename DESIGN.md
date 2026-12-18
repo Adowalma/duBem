@@ -90,7 +90,7 @@ Não utilizar fotografias de crianças ou beneficiários como elementos decorati
 
 Nos casos de estudo, usar imagens de banco, ilustrações ou dados fictícios e mostrar de forma visível a etiqueta "Conceito independente, não oficial, sem afiliação à organização." (§10 do `docs/dobem-spec-v2.md`).
 
-Antes de haver uma proposta publicada, o caso apresenta-se só com texto (organização, hipótese e competências). Não criar uma ilustração para cada caso: parece mostrar uma solução que ainda não existe e não é sustentável à medida que surgem casos.
+Antes de haver uma proposta publicada, o caso apresenta-se só com texto (organização, o que observámos e competências). Não criar uma ilustração para cada caso: parece mostrar uma solução que ainda não existe e não é sustentável à medida que surgem casos.
 
 A página inicial dá contexto e encaminha para `/casos`; não apresenta casos. Os esboços de `ProposalExamples.astro` mostram formatos de proposta e a necessidade geral a que respondem, nunca uma organização.
 

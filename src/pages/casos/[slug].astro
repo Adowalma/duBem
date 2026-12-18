@@ -33,18 +33,19 @@ const contact = `mailto:ola@dobem.ao?subject=${encodeURIComponent(`Sou da organi
 
 <MainLayout
   title={`${item.organization} — DoBem AO`}
-  description={`${item.hypothesis} Uma hipótese por validar, aberta a quem a quiser estudar.`}
+  description={`${item.observations.join(' ')} Um ponto de partida, aberto a quem o quiser estudar.`}
 >
   <article class="page">
     <header class="case-header">
-      <p class="breadcrumb"><a href="/casos">Casos</a> / {item.area}</p>
+      <p class="breadcrumb"><a href="/casos">Casos de estudo</a> / {item.area}</p>
       <h1>{item.organization}</h1>
     </header>
 
     <div class="case-intro">
       <div>
-        <p class="case-label">Hipótese por validar</p>
-        <p class="case-question">{item.hypothesis}</p>
+        <p class="case-label">O que observámos</p>
+        <ul class="case-obs">{item.observations.map((line) => <li>{line}</li>)}</ul>
+        <p class="case-note">Um ponto de partida: confirma-o, ajusta-o ou segue outro caminho.</p>
       </div>
 
       <div>
@@ -185,14 +186,29 @@ const contact = `mailto:ola@dobem.ao?subject=${encodeURIComponent(`Sou da organi
     font-size: 13px;
   }
 
-  .case-question {
+  /* Uma observação por linha, separadas por traços finos, para se ler de relance */
+  .case-obs {
     margin: 0;
+    padding: 0;
+    list-style: none;
     font-family: var(--font-heading);
-    font-size: clamp(32px, 4.4vw, 64px);
+    font-size: clamp(22px, 2.8vw, 38px);
     font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.06em;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
     text-wrap: balance;
+  }
+
+  .case-obs li {
+    padding: 14px 0;
+    border-top: 1px solid rgb(255 255 255 / 0.3);
+  }
+
+  .case-note {
+    max-width: 460px;
+    margin: 22px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   .case-actions {
