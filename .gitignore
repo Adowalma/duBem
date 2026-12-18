@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# participações de teste do formulário local
+src/data/participations.local.json

@@ -12,7 +12,6 @@ export interface Case {
   observations: string[]; // o que observámos, em frases curtas; dizem o que falta, sem apontar a solução
   skills: string[];
   care?: string; // cuidados na publicação (spec, §10 e §13)
-  status: 'Aberto a propostas' | 'Em estudo' | 'Com proposta';
 }
 
 export const cases: Case[] = [
@@ -31,7 +30,6 @@ export const cases: Case[] = [
       'Siglas repetidas e sectores que divergem da actividade.',
     ],
     skills: ['Dados', 'UX/UI'],
-    status: 'Aberto a propostas',
   },
   {
     id: 'ORG-429',
@@ -49,7 +47,6 @@ export const cases: Case[] = [
     ],
     skills: ['Websites', 'Comunicação'],
     care: 'Envolve dados de saúde. Usa só dados fictícios e prevê recolher o mínimo necessário.',
-    status: 'Aberto a propostas',
   },
   {
     id: 'ORG-200',
@@ -69,7 +66,6 @@ export const cases: Case[] = [
     ],
     skills: ['Websites', 'Conteúdo'],
     care: 'É uma organização de direitos humanos. Antes de publicar, pergunta-te: correria mal se a organização visse isto?',
-    status: 'Aberto a propostas',
   },
   {
     id: 'ORG-007',
@@ -85,7 +81,6 @@ export const cases: Case[] = [
       'Actividade noticiada em 2024 e 2025.',
     ],
     skills: ['Websites', 'Comunicação'],
-    status: 'Aberto a propostas',
   },
   {
     id: 'ORG-338',
@@ -103,6 +98,5 @@ export const cases: Case[] = [
     ],
     skills: ['UX/UI', 'Websites'],
     care: 'Apoia jovens. Não uses fotografias nem dados de pessoas apoiadas.',
-    status: 'Aberto a propostas',
   },
 ];

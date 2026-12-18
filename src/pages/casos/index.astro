@@ -4,6 +4,12 @@ import PageHeader from '../../components/sections/PageHeader.astro';
 import Button from '../../components/ui/Button.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { cases } from '../../data/cases';
+import { proposals } from '../../data/participations';
+
+const published = proposals().map((entry) => ({
+  ...entry,
+  organization: cases.find((item) => item.slug === entry.caso)?.organization ?? entry.caso,
+}));
 
 const suggestion = `mailto:ola@dobem.ao?subject=${encodeURIComponent('Proponho uma organização')}`;
 
@@ -57,7 +63,21 @@ const areas = [...new Set(cases.map((item) => item.area))].sort((a, b) => a.loca
     <section class="published" id="propostas">
       <h2>Propostas publicadas</h2>
       <div>
-        <p>A primeira pode ser a tua.</p>
+        {published.length > 0 ? (
+          <ul class="published-list">
+            {published.map((entry) => (
+              <li>
+                <a href={entry.post} target="_blank" rel="noopener">
+                  <span>{entry.organization}</span>
+                  <strong>{entry.nome} <Icon name="arrow-up-right" /></strong>
+                  {entry.resumo && <em>{entry.resumo}</em>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>A primeira pode ser a tua.</p>
+        )}
         <Button href="/guia">Ler o guia <span><Icon name="arrow-up-right" /></span></Button>
       </div>
     </section>
@@ -339,6 +359,40 @@ const areas = [...new Set(cases.map((item) => item.area))].sort((a, b) => a.loca
     font-size: 16px;
     line-height: 1.6;
   }
+
+  .published-list {
+    margin: 6px 0 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .published-list a {
+    display: grid;
+    gap: 4px;
+    padding: 16px 0;
+    border-bottom: 1px solid #deded7;
+  }
+
+  .published-list span {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  .published-list strong {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    letter-spacing: -0.04em;
+    transition: color 180ms ease;
+  }
+
+  .published-list em {
+    color: var(--color-muted);
+    font-size: 14px;
+    font-style: normal;
+    line-height: 1.5;
+  }
+
+  .published-list a:hover strong { color: var(--color-primary); }
 
   @media (max-width: 1050px) {
     .case-grid[data-view='blocks'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }

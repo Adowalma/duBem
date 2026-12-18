@@ -92,6 +92,8 @@ Nos casos de estudo, usar imagens de banco, ilustrações ou dados fictícios e 
 
 Antes de haver uma proposta publicada, o caso apresenta-se só com texto (organização, o que observámos e competências). Não criar uma ilustração para cada caso: parece mostrar uma solução que ainda não existe e não é sustentável à medida que surgem casos.
 
+A página do caso mostra só o essencial e usa as células de "Como funciona": linhas finas, etiqueta pequena em maiúsculas no topo e conteúdo em baixo. Três células: o que observámos, o que sabemos (com fontes) e uma célula lima que leva ao formulário. O cuidado de publicação, quando existe, vai na nota com asterisco. As perguntas em aberto (objectivos, ferramentas, recursos, solução proporcional) são iguais em todos os casos e não se repetem na página. A assinatura são dois hexágonos do mosaico do hero (`Hexagon.astro`) junto ao título; o caso seguinte é uma linha, como na lista de casos.
+
 A página inicial dá contexto e encaminha para `/casos`; não apresenta casos. Os esboços de `ProposalExamples.astro` mostram formatos de proposta e a necessidade geral a que respondem, nunca uma organização.
 
 O fundo da página mantém-se claro entre secções: a cor fica dentro das peças e o fundo escuro a toda a largura é só do rodapé.
@@ -130,6 +132,7 @@ Actualmente, destacam-se:
 
 - `Button.astro`: botões com variantes `primary` e `secondary`.
 - `SectionHeading.astro`: estrutura de títulos de secção.
+- `Modal.astro`: feedback e confirmações, no padrão que as pessoas conhecem (ícone, título, texto, um ou dois botões). O ícone vive dentro do hexágono: lima com visto quando correu bem, azul com ponto de interrogação para perguntas, vermelho (`#b3261e`) com cruz para erros. O vermelho é só para erros, aqui e nos campos do formulário.
 - Componentes de layout e secções: estrutura principal da página.
 
 Antes de criar um novo componente visual, verificar se já existe um componente com responsabilidade semelhante.

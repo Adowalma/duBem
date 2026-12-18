@@ -1,0 +1,154 @@
+---
+// Modal de feedback no padrão que as pessoas já conhecem (ícone, título, texto, botões),
+// com a identidade do DoBem: o ícone vive dentro do hexágono. Abre-se com modal() de src/scripts/modal.ts.
+import Hexagon from './Hexagon.astro';
+---
+
+<dialog class="modal" aria-labelledby="modal-titulo" aria-describedby="modal-texto">
+  <div class="modal-icon" aria-hidden="true">
+    <Hexagon />
+    <svg class="symbol" data-tipo="ok" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" pathLength="1" /></svg>
+    <svg class="symbol" data-tipo="erro" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" pathLength="1" /></svg>
+    <svg class="symbol" data-tipo="pergunta" viewBox="0 0 24 24">
+      <path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.3-1.5 2.4M12 17.5v.5" pathLength="1" />
+    </svg>
+  </div>
+  <h2 id="modal-titulo"></h2>
+  <p id="modal-texto"></p>
+  <a class="modal-link" target="_blank" rel="noopener" hidden></a>
+  <form method="dialog" class="modal-actions">
+    <button value="confirmar" class="modal-confirm" autofocus></button>
+    <button value="cancelar" class="modal-cancel" hidden></button>
+  </form>
+</dialog>
+
+<style>
+  .modal {
+    width: min(440px, calc(100% - 40px));
+    padding: 36px 32px 28px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--color-background);
+    color: var(--color-dark);
+    text-align: center;
+  }
+
+  .modal[open] { animation: modal-in 220ms ease-out; }
+
+  .modal::backdrop { background: rgb(25 25 25 / 0.55); }
+
+  /* Ícone: hexágono da identidade com o símbolo desenhado por cima */
+  .modal-icon {
+    position: relative;
+    width: 64px;
+    height: 74px;
+    margin: 0 auto 20px;
+  }
+
+  .modal-icon > :global(svg:first-child) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .modal[data-tipo='ok'] .modal-icon { color: var(--color-accent); }
+
+  .modal[data-tipo='erro'] .modal-icon { color: #b3261e; }
+
+  .modal[data-tipo='pergunta'] .modal-icon { color: var(--color-primary); }
+
+  .symbol {
+    position: absolute;
+    inset: 22px 17px;
+    display: none;
+    fill: none;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .modal[data-tipo='ok'] .symbol[data-tipo='ok'] { display: block; stroke: var(--color-dark); }
+
+  .modal[data-tipo='erro'] .symbol[data-tipo='erro'],
+  .modal[data-tipo='pergunta'] .symbol[data-tipo='pergunta'] { display: block; stroke: white; }
+
+  .modal[open] .symbol { animation: draw 380ms 160ms ease-out forwards; }
+
+  h2 {
+    margin: 0 0 10px;
+    font-family: var(--font-heading);
+    font-size: 27px;
+    line-height: 1.05;
+    letter-spacing: -0.06em;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .modal-link {
+    display: block;
+    margin-top: 12px;
+    color: var(--color-primary);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .modal-link[hidden] { display: none; }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .modal-actions button {
+    padding: 13px 26px;
+    border: 1px solid var(--color-dark);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .modal-confirm {
+    background: var(--color-dark);
+    color: white;
+  }
+
+  .modal-cancel {
+    background: transparent;
+    color: var(--color-dark);
+  }
+
+  .modal-actions button[hidden] { display: none; }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal[open],
+    .modal[open] .symbol { animation: none; }
+
+    .symbol { stroke-dashoffset: 0; }
+  }
+</style>

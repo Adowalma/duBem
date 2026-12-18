@@ -1,8 +1,10 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
-import Button from '../../components/ui/Button.astro';
 import Icon from '../../components/ui/Icon.astro';
+import Hexagon from '../../components/ui/Hexagon.astro';
+import Modal from '../../components/ui/Modal.astro';
 import { cases, type Case } from '../../data/cases';
+import { participantsOf, statusOf } from '../../data/participations';
 
 export function getStaticPaths() {
   return cases.map((item, index) => ({
@@ -17,17 +19,13 @@ interface Props {
 }
 
 const { item, next } = Astro.props;
+const people = participantsOf(item.slug);
+const status = statusOf(item.slug);
+const date = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'short' });
 
-// Perguntas do gate de contexto (docs/dobem-spec-v2.md, §7) que ficam em aberto em todos os casos
-const openQuestions = [
-  'Que objectivos tem?',
-  'Que ferramentas já usa?',
-  'Que recursos e limitações tem?',
-  'Que solução seria proporcional?',
-];
-
-// Destino do formulário (ARCHITECTURE.md, §6). Sem ele, o envio fica desligado
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
+// Destino do formulário (ARCHITECTURE.md, §6). Em dev, vai para o formulário local;
+// em produção, sem PUBLIC_FORM_ENDPOINT, o envio fica desligado
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || (import.meta.env.DEV ? '/participar' : undefined);
 const contact = `mailto:ola@dobem.ao?subject=${encodeURIComponent(`Sou da organização: ${item.organization}`)}`;
 ---
 
@@ -37,93 +35,122 @@ const contact = `mailto:ola@dobem.ao?subject=${encodeURIComponent(`Sou da organi
 >
   <article class="page">
     <header class="case-header">
-      <p class="breadcrumb"><a href="/casos">Casos de estudo</a> / {item.area}</p>
-      <h1>{item.organization}</h1>
+      <div class="case-top">
+        <p><a href="/casos">Casos de estudo</a> / {item.area}</p>
+        <p class="case-status" data-status={status}>{status}</p>
+      </div>
+
+      <div class="case-title">
+        <h1>{item.organization}</h1>
+        <div class="case-mark" aria-hidden="true">
+          <span class="lime"><Hexagon /></span>
+          <span class="blue"><Hexagon /></span>
+        </div>
+      </div>
     </header>
 
-    <div class="case-intro">
-      <div>
-        <p class="case-label">O que observámos</p>
-        <ul class="case-obs">{item.observations.map((line) => <li>{line}</li>)}</ul>
-        <p class="case-note">Um ponto de partida: confirma-o, ajusta-o ou segue outro caminho.</p>
-      </div>
+    <!-- A ficha usa as células de "Como funciona": linhas finas, etiqueta no topo, conteúdo em baixo -->
+    <div class="case-cells">
+      <section class="cell cell-obs">
+        <h2 class="cell-tag">O QUE OBSERVÁMOS</h2>
+        <ol>{item.observations.map((line) => <li>{line}</li>)}</ol>
+      </section>
 
-      <div>
-        <div class="case-actions">
-          <Button href="#participar">Vou estudar este caso <span><Icon name="arrow-up-right" /></span></Button>
-          <Button href="/guia" variant="secondary">Ler o guia</Button>
+      <section class="cell">
+        <h2 class="cell-tag">O QUE SABEMOS</h2>
+        <div>
+          <p>{item.context}</p>
+          <ul class="cell-links">
+            {item.links.map((link) => (
+              <li><a href={link.url} target="_blank" rel="noopener">{link.label} <Icon name="arrow-up-right" /></a></li>
+            ))}
+          </ul>
         </div>
-        <p class="case-hint">
-          Deixa o teu nome e um contacto para sabermos que já há alguém neste caso.
-        </p>
-      </div>
+      </section>
+
+      <a class="cell cell-cta" href="#participar">
+        <span class="cell-tag">PARA QUEM SABE</span>
+        <span>
+          <span class="cell-skills">{item.skills.join(' · ')}</span>
+          <strong>Vou estudar este caso</strong>
+        </span>
+        <span class="cell-arrow"><Icon name="arrow-up-right" /></span>
+      </a>
     </div>
 
-    <dl class="case-facts">
-      <div>
-        <dt>O que sabemos</dt>
-        <dd>
-          {item.context}
-        </dd>
-      </div>
-
-      <div>
-        <dt>Links úteis</dt>
-        <dd>
-          <ul class="case-links">
-            {item.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener">{link.label}</a></li>)}
-          </ul>
-        </dd>
-      </div>
-
-      <div>
-        <dt>O que falta saber</dt>
-        <dd><ul>{openQuestions.map((question) => <li>{question}</li>)}</ul></dd>
-      </div>
-
-      <div>
-        <dt>Competências úteis</dt>
-        <dd>{item.skills.join(', ')}</dd>
-      </div>
-
-      {item.care && (
-        <div>
-          <dt>Cuidados a ter</dt>
-          <dd>{item.care}</dd>
-        </div>
-      )}
-
-      <div>
-        <dt>Estado</dt>
-        <dd>{item.status}</dd>
-      </div>
-    </dl>
+    <div class="case-note">
+      <span class="note-symbol"><Icon name="asterisk" /></span>
+      <p>
+        Um ponto de partida: confirma-o, ajusta-o ou segue outro caminho. O <a href="/guia">guia</a> mostra como.
+        {item.care && <> {item.care}</>}
+      </p>
+    </div>
 
     <section class="join" id="participar">
       <div>
-        <h2>Estás neste caso?</h2>
+        <h2>Estás neste <span>caso?</span></h2>
         <p>
-          Diz-nos quem és, para marcarmos o caso como em curso e acompanharmos o percurso.
+          Diz-nos quem és, para marcarmos o caso como em curso.
           Se já publicaste, junta o link. Em dobem.ao só aparece o perfil público.
         </p>
+
+        <!-- Quem está no caso: duas propostas para o mesmo caso são bem-vindas (spec, §5.4) -->
+        <h3 class="cell-tag people-tag">NESTE CASO</h3>
+        {people.length > 0 ? (
+          <ul class="people">
+            {people.map((person) => (
+              <li>
+                <div class="person-row">
+                {person.perfil ? (
+                  <a class="person" href={person.perfil} target="_blank" rel="noopener">{person.nome} <Icon name="arrow-up-right" /></a>
+                ) : (
+                  <span class="person">{person.nome}</span>
+                )}
+                {person.post ? (
+                  <a class="person-post" href={person.post} target="_blank" rel="noopener">Ver proposta <Icon name="arrow-up-right" /></a>
+                ) : (
+                  <span class="person-since">Em curso desde {date.format(new Date(person.desde))}</span>
+                )}
+                </div>
+                {person.post && person.resumo && <p class="person-summary">{person.resumo}</p>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="people-empty">Ainda ninguém. Podes ser a primeira pessoa.</p>
+        )}
       </div>
 
-      <form action={endpoint} method="post">
-        <input type="hidden" name="caso" value={item.organization} />
-        <label>
-          Nome
-          <input name="nome" autocomplete="name" required />
-        </label>
-        <label>
-          Perfil ou e-mail
-          <input name="contacto" placeholder="LinkedIn, Behance, GitHub, portfólio ou e-mail" required />
-        </label>
-        <label>
-          Link do post (se já publicaste)
-          <input name="post" type="url" placeholder="https://" />
-        </label>
+      <form action={endpoint} method="post" class="join-form">
+        <input type="hidden" name="caso" value={item.slug} />
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" autocomplete="name" required aria-describedby="nome-erro" />
+          <small class="field-error" id="nome-erro" hidden>Escreve o teu nome.</small>
+        </div>
+        <div class="field">
+          <label for="contacto">Perfil ou e-mail</label>
+          <input
+            id="contacto"
+            name="contacto"
+            placeholder="LinkedIn, Behance, GitHub, portfólio ou e-mail"
+            required
+            aria-describedby="contacto-erro"
+          />
+          <small class="field-error" id="contacto-erro" hidden>Indica um link de perfil (https://…) ou um e-mail.</small>
+        </div>
+        <div class="field">
+          <label for="post">Link do post <span>(se já publicaste)</span></label>
+          <input id="post" name="post" type="url" placeholder="https://" aria-describedby="post-erro" />
+          <small class="field-error" id="post-erro" hidden>Usa o link completo do post, a começar por https://.</small>
+        </div>
+        <!-- Só aparece com o link do post (o script esconde-o até lá) -->
+        <div class="field field-summary">
+          <label for="resumo">Resumo da proposta <span>(opcional)</span></label>
+          <textarea id="resumo" name="resumo" rows="2" maxlength="160" placeholder="Em uma frase, o que propões"></textarea>
+        </div>
         <button type="submit" disabled={!endpoint}>Enviar</button>
-        {!endpoint && <p>O envio ainda não está ligado.</p>}
+        {!endpoint && <p class="form-off">O envio ainda não está ligado.</p>}
       </form>
     </section>
 
@@ -133,159 +160,423 @@ const contact = `mailto:ola@dobem.ao?subject=${encodeURIComponent(`Sou da organi
     </p>
 
     <a class="next-case" href={`/casos/${next.slug}`}>
-      <span>Caso seguinte</span>
-      <strong>{next.organization} <Icon name="arrow-up-right" /></strong>
+      <span class="cell-tag">CASO SEGUINTE</span>
+      <strong>{next.organization}</strong>
+      <span class="cell-arrow"><Icon name="arrow-up-right" /></span>
     </a>
   </article>
+
+  <Modal />
 </MainLayout>
 
-<style>
-  .case-header {
-    padding: 60px 0 45px;
-    border-top: 1px solid #deded7;
+<script>
+  import { modal, type ModalOptions } from '../../scripts/modal';
+
+  interface Result {
+    envio: string; // novo · renovado · proposta · proposta-actualizada · mantido · conflito · erro · recebido
+    ate?: string;
+    motivo?: string;
+    actual?: string;
   }
 
-  .breadcrumb {
-    margin: 0 0 30px;
+  const KEY = 'dobem-envio';
+  const form = document.querySelector<HTMLFormElement>('.join-form');
+
+  function messageFor(result: Result): ModalOptions | undefined {
+    const until = result.ate
+      ? new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long' }).format(new Date(result.ate))
+      : 'daqui a 30 dias';
+    const ok = (titulo: string, texto: string): ModalOptions => ({ tipo: 'ok', titulo, texto, confirmar: 'Continuar' });
+    const erro = (titulo: string, texto: string): ModalOptions => ({ tipo: 'erro', titulo, texto, confirmar: 'Tentar de novo' });
+
+    const messages: Record<string, ModalOptions> = {
+      novo: ok(
+        'Estás neste caso!',
+        `O teu nome já aparece em "Neste caso". Tens até ${until} para dar novidades: um post, um rascunho partilhado ou uma mensagem. Sem novidades, o caso volta a ficar livre, e podes renová-lo quando quiseres.`,
+      ),
+      renovado: ok(
+        'Dados actualizados.',
+        `Já estavas neste caso com este contacto. Renovámos o prazo: tens até ${until} para dar novidades.`,
+      ),
+      proposta: ok('Proposta registada. Obrigado!', 'A tua proposta já aparece neste caso e em Propostas publicadas.'),
+      'proposta-actualizada': ok(
+        'Link actualizado.',
+        'Substituímos o link anterior pelo novo. É este que aparece neste caso e em Propostas publicadas.',
+      ),
+      'resumo-actualizado': ok('Resumo actualizado.', 'O link da proposta é o mesmo; o resumo novo já aparece neste caso.'),
+      mantido: ok('Ficou o link que já lá estava.', 'A tua proposta continua igual, e os teus dados foram renovados.'),
+      recebido: ok('Recebido, obrigado!', 'Vamos actualizar o caso em breve.'),
+      campos: erro('Faltam dados.', 'Preenche o nome e um perfil ou e-mail e envia de novo.'),
+      contacto: erro('O contacto não é válido.', 'Indica um link de perfil (https://…) ou um e-mail.'),
+      post: erro('O link do post não é válido.', 'Usa o link completo do post, a começar por https://.'),
+      servidor: erro('Não foi possível enviar.', 'Os teus dados continuam no formulário: tenta de novo daqui a pouco.'),
+    };
+
+    return messages[result.envio === 'erro' ? result.motivo ?? 'servidor' : result.envio];
+  }
+
+  // 1. Resultado do último envio: guardado antes de recarregar (com JavaScript)
+  //    ou no endereço (?envio=…), quando o formulário foi enviado sem JavaScript
+  const params = new URLSearchParams(location.search);
+  const stored = sessionStorage.getItem(KEY);
+  const pending: Result | null = stored
+    ? JSON.parse(stored)
+    : params.has('envio')
+      ? (Object.fromEntries(params) as unknown as Result)
+      : null;
+
+  sessionStorage.removeItem(KEY);
+  // Sem os parâmetros no endereço, recarregar a página não repete a mensagem
+  if (params.has('envio')) history.replaceState(null, '', location.pathname + location.hash);
+  const pendingMessage = pending && messageFor(pending);
+  if (pendingMessage) modal(pendingMessage);
+
+  // 2. Validação antes de enviar, com a mensagem junto ao campo
+  const isUrl = (value: string) => /^https?:\/\/\S+\.\S+/.test(value);
+  const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  const rules: Record<string, (value: string) => boolean> = {
+    nome: (value) => value.length > 0,
+    contacto: (value) => isUrl(value) || isEmail(value),
+    post: (value) => value === '' || isUrl(value),
+  };
+
+  function check(input: HTMLInputElement) {
+    const valid = rules[input.name](input.value.trim());
+    input.setAttribute('aria-invalid', String(!valid));
+    document.getElementById(`${input.name}-erro`)!.hidden = valid;
+    return valid;
+  }
+
+  // 3. Envio sem sair da página, para poder perguntar antes de substituir um link
+  if (form) {
+    form.noValidate = true;
+    const inputs = Object.keys(rules).map((name) => form.elements.namedItem(name) as HTMLInputElement);
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.textContent;
+
+    const busy = (on: boolean) => {
+      button.disabled = on;
+      button.textContent = on ? 'A enviar…' : label;
+    };
+
+    async function send(decisao?: 'substituir' | 'manter'): Promise<Result> {
+      const data = new URLSearchParams(new FormData(form!) as unknown as Record<string, string>);
+      if (decisao) data.set('decisao', decisao);
+      const response = await fetch(form!.action, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      // Um serviço que não responda em JSON aceitou o envio, mas não diz o que aconteceu
+      return response.headers.get('content-type')?.includes('json') ? response.json() : { envio: 'recebido' };
+    }
+
+    // O resumo só faz sentido com o link do post
+    const postInput = form.elements.namedItem('post') as HTMLInputElement;
+    const summary = form.querySelector<HTMLElement>('.field-summary')!;
+    const toggleSummary = () => (summary.hidden = postInput.value.trim() === '');
+    postInput.addEventListener('input', toggleSummary);
+    toggleSummary();
+
+    // Depois de um erro, a mensagem desaparece assim que o campo fica certo
+    inputs.forEach((input) =>
+      input.addEventListener('input', () => {
+        if (input.getAttribute('aria-invalid') === 'true') check(input);
+      }),
+    );
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const invalid = inputs.filter((input) => !check(input));
+      if (invalid.length > 0) {
+        invalid[0].focus();
+        return;
+      }
+
+      busy(true);
+      try {
+        let result = await send();
+
+        if (result.envio === 'conflito') {
+          const choice = await modal({
+            tipo: 'pergunta',
+            titulo: 'Já tens uma proposta neste caso.',
+            texto: 'Queres substituir o link registado pelo novo?',
+            link: result.actual,
+            confirmar: 'Substituir',
+            cancelar: 'Manter o actual',
+          });
+          // Fechou sem escolher: nada é gravado
+          if (!choice) return busy(false);
+          result = await send(choice === 'confirmar' ? 'substituir' : 'manter');
+        }
+
+        if (result.envio === 'erro') {
+          busy(false);
+          modal(messageFor(result)!);
+          return;
+        }
+
+        // Recarrega para a lista "Neste caso" e o estado mostrarem o envio; a mensagem aparece a seguir
+        sessionStorage.setItem(KEY, JSON.stringify(result));
+        location.reload();
+      } catch {
+        busy(false);
+        modal(messageFor({ envio: 'erro', motivo: 'servidor' })!);
+      }
+    });
+  }
+</script>
+
+<style>
+  .case-header { padding: 40px 0 48px; }
+
+  .case-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
     color: var(--color-muted);
     font-size: 13px;
   }
 
-  .breadcrumb a {
+  .case-top p { margin: 0; }
+
+  .case-top a {
     color: var(--color-dark);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
+  .case-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-dark);
+  }
+
+  .case-status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+
+  .case-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-top: 56px;
+  }
+
   h1 {
-    max-width: 1000px;
+    max-width: 900px;
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(42px, 6.4vw, 92px);
-    line-height: 0.96;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 0.95;
     letter-spacing: -0.07em;
     text-wrap: balance;
   }
 
-  .case-intro {
+  /* Dois hexágonos do mosaico do hero, como assinatura */
+  .case-mark {
+    position: relative;
+    flex-shrink: 0;
+    width: 96px;
+    height: 116px;
+  }
+
+  .case-mark span {
+    position: absolute;
+    width: 58px;
+  }
+
+  .case-mark :global(svg) { display: block; }
+
+  .case-mark .lime { top: 0; left: 0; color: var(--color-accent); }
+
+  .case-mark .blue { top: 49px; left: 34px; color: var(--color-primary); }
+
+  /* Células */
+  .case-cells {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: end;
-    gap: 64px;
-    padding: 48px;
-    border-radius: 28px;
-    background: var(--color-primary);
-    color: white;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    border-top: 1px solid #deded7;
+    border-bottom: 1px solid #deded7;
   }
 
-  .case-intro :global(.button:focus-visible) { outline-color: white; }
-
-  .case-label {
-    margin: 0 0 14px;
-    font-size: 13px;
+  .cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 280px;
+    padding: 22px 22px 24px;
+    border-right: 1px solid #deded7;
   }
 
-  /* Uma observação por linha, separadas por traços finos, para se ler de relance */
-  .case-obs {
+  .cell:first-child { border-left: 1px solid #deded7; }
+
+  .cell-tag {
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  .cell-obs ol {
     margin: 0;
     padding: 0;
     list-style: none;
+    counter-reset: obs;
     font-family: var(--font-heading);
-    font-size: clamp(22px, 2.8vw, 38px);
+    font-size: clamp(22px, 2.3vw, 32px);
     font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.045em;
+    line-height: 1.12;
+    letter-spacing: -0.05em;
+  }
+
+  .cell-obs li {
+    position: relative;
+    padding-left: 40px;
+    counter-increment: obs;
     text-wrap: balance;
   }
 
-  .case-obs li {
-    padding: 14px 0;
-    border-top: 1px solid rgb(255 255 255 / 0.3);
-  }
+  .cell-obs li + li { margin-top: 16px; }
 
-  .case-note {
-    max-width: 460px;
-    margin: 22px 0 0;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  .case-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .case-hint {
-    max-width: 380px;
-    margin: 20px 0 0;
+  .cell-obs li::before {
+    content: '0' counter(obs);
+    position: absolute;
+    top: 0.5em;
+    left: 0;
+    color: var(--color-primary);
     font-size: 13px;
-    line-height: 1.6;
+    letter-spacing: 0;
   }
 
-  .case-facts { margin: 80px 0 0; }
-
-  .case-facts > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 32px;
-    padding: 26px 0;
-    border-top: 1px solid #deded7;
-  }
-
-  dt {
-    font-family: var(--font-heading);
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-  }
-
-  dd {
-    max-width: 620px;
+  .cell p {
     margin: 0;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.6;
   }
 
-  dd small {
-    display: block;
-    margin-top: 6px;
-    color: var(--color-muted);
+  .cell-links {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
     font-size: 13px;
+    line-height: 1.5;
   }
 
-  dd small a { text-decoration: underline; }
+  .cell-links li + li { margin-top: 6px; }
 
-  dd ul {
-    margin: 0;
-    padding-left: 18px;
-  }
-
-  .case-links a {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .cell-links a {
+    color: var(--color-primary);
     overflow-wrap: anywhere;
   }
 
+  .cell-links a:hover { text-decoration: underline; }
+
+  /* A célula em destaque, como o passo "Publicar" */
+  .cell-cta {
+    background: var(--color-accent);
+    color: var(--color-dark);
+  }
+
+  .cell-cta .cell-tag { color: var(--color-dark); }
+
+  .cell-skills {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .cell-cta strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 25px;
+    line-height: 1.05;
+    letter-spacing: -0.06em;
+  }
+
+  .cell-arrow {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: var(--color-primary);
+    font-size: 20px;
+    transition: rotate 300ms ease;
+  }
+
+  .cell-cta .cell-arrow { color: var(--color-dark); }
+
+  .cell-cta:hover .cell-arrow,
+  .next-case:hover .cell-arrow { rotate: 45deg; }
+
+  .cell-cta:focus-visible,
+  .next-case:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  .case-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    max-width: 600px;
+    margin: 28px 0 0 auto;
+  }
+
+  .note-symbol {
+    color: var(--color-primary);
+    font-size: 22px;
+  }
+
+  .case-note p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .case-note a {
+    color: var(--color-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Formulário */
   .join {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 32px;
-    padding: 40px 0 60px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    margin-top: 96px;
+    padding: 48px 0 64px;
     border-top: 1px solid #deded7;
     scroll-margin-top: 30px;
   }
 
   .join h2 {
-    margin: 0 0 12px;
+    margin: 0 0 18px;
     font-family: var(--font-heading);
-    font-size: 30px;
-    line-height: 1.1;
-    letter-spacing: -0.05em;
+    font-size: clamp(38px, 4.4vw, 60px);
+    line-height: 0.95;
+    letter-spacing: -0.07em;
   }
 
+  .join h2 span { color: var(--color-primary); }
+
   .join p {
+    max-width: 400px;
     margin: 0;
     color: var(--color-muted);
     font-size: 14px;
@@ -296,31 +587,51 @@ const contact = `mailto:ola@dobem.ao?subject=${encodeURIComponent(`Sou da organi
     display: grid;
     justify-items: start;
     gap: 18px;
-    max-width: 620px;
   }
 
-  label {
+  .field {
     display: grid;
     gap: 6px;
     width: 100%;
+  }
+
+  .field[hidden] { display: none; }
+
+  label {
     font-size: 14px;
     font-weight: 600;
   }
+
+  label span {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+
+  .field-error {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #b3261e;
+    font-weight: 600;
+  }
+
+  input[aria-invalid='true'] { border-color: #b3261e; }
 
   input {
     padding: 13px 16px;
     border: 1px solid #b9b9b0;
     border-radius: 12px;
-    background: white;
+    background: transparent;
     font: inherit;
     font-weight: 400;
   }
+
+  input:focus { background: white; }
 
   form button {
     padding: 14px 30px;
     border: 0;
     border-radius: 999px;
-    background: var(--color-primary);
+    background: var(--color-dark);
     color: white;
     font: inherit;
     font-weight: 700;
@@ -328,16 +639,90 @@ const contact = `mailto:ola@dobem.ao?subject=${encodeURIComponent(`Sou da organi
   }
 
   form button:disabled {
-    opacity: 0.5;
+    opacity: 0.4;
     cursor: not-allowed;
   }
 
+  .form-off { font-size: 13px; }
+
+  .case-status[data-status='Em estudo']::before { background: var(--color-accent); outline: 1px solid var(--color-dark); }
+
+  .case-status[data-status='Com proposta']::before { background: var(--color-dark); }
+
+  /* Lista de quem está no caso: linhas finas, como a lista de casos */
+  .people-tag { margin-top: 40px; }
+
+  .people {
+    max-width: 440px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .people li {
+    padding: 14px 0;
+    border-top: 1px solid #deded7;
+  }
+
+  .person-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .join .person-summary {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  textarea {
+    padding: 13px 16px;
+    border: 1px solid #b9b9b0;
+    border-radius: 12px;
+    background: transparent;
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+  }
+
+  textarea:focus { background: white; }
+
+  .person {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  a.person:hover { color: var(--color-primary); }
+
+  .person :global(svg) { font-size: 14px; }
+
+  .person-since {
+    color: var(--color-muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .person-post {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .join .people-empty { margin-top: 12px; }
+
   .case-disclaimer {
     margin: 0;
-    padding: 26px 0;
+    padding: 24px 0;
     border-top: 1px solid #deded7;
     color: var(--color-muted);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.6;
   }
 
@@ -348,55 +733,67 @@ const contact = `mailto:ola@dobem.ao?subject=${encodeURIComponent(`Sou da organi
     text-underline-offset: 4px;
   }
 
+  /* Caso seguinte: uma linha da lista de casos */
   .next-case {
-    display: block;
-    margin-top: 60px;
-    padding: 36px 40px;
-    border-radius: 28px;
-    background: var(--color-accent);
-  }
-
-  .next-case span {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 13px;
+    position: relative;
+    display: grid;
+    gap: 10px;
+    padding: 28px 60px 32px 0;
+    border-top: 1px solid #deded7;
+    border-bottom: 1px solid #deded7;
   }
 
   .next-case strong {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
     font-family: var(--font-heading);
-    font-size: clamp(25px, 3vw, 42px);
+    font-size: clamp(25px, 2.6vw, 38px);
     line-height: 1.05;
     letter-spacing: -0.055em;
+    transition: color 180ms ease;
   }
 
-  @media (max-width: 900px) {
-    .case-header { padding: 40px 0 35px; }
+  .next-case:hover strong { color: var(--color-primary); }
 
-    .case-intro {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-
-    .case-facts { margin-top: 55px; }
-
-    .join { grid-template-columns: 1fr; }
+  .next-case .cell-arrow {
+    top: 50%;
+    right: 0;
+    translate: 0 -50%;
+    font-size: 24px;
   }
 
-  @media (max-width: 600px) {
-    .case-intro {
-      padding: 28px 24px;
-      border-radius: 20px;
+  @media (max-width: 1050px) {
+    .case-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .cell-obs {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid #deded7;
     }
 
-    .case-facts > div {
+    .cell:nth-child(2) { border-left: 1px solid #deded7; }
+  }
+
+  @media (max-width: 760px) {
+    .case-header { padding: 32px 0 36px; }
+
+    .case-title { margin-top: 36px; }
+
+    .case-mark { display: none; }
+
+    .case-cells { grid-template-columns: 1fr; }
+
+    .cell {
+      min-height: 0;
+      gap: 28px;
+      border-left: 1px solid #deded7;
+    }
+
+    .cell + .cell { border-top: 1px solid #deded7; }
+
+    .cell-obs { border-bottom: 0; }
+
+    .join {
       grid-template-columns: 1fr;
-      gap: 8px;
+      gap: 32px;
+      margin-top: 64px;
     }
-
-    .next-case { padding: 28px 24px; }
   }
 </style>
